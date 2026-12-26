@@ -726,4 +726,47 @@ description={"Convertir une distance entre kilomètres et miles."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Pieds, pouces et moitiés : pourquoi les unités impériales avaient du sens",
+    description: "D’où viennent les unités impériales, pourquoi il était pratique de mesurer avec des pieds, des pouces et des grains d’orge, et pourquoi le pouce se divise encore en moitiés, quarts et huitièmes.",
+    content: (
+      <>
+<p>{"Les pieds, les pouces et les livres peuvent sembler arbitraires à côté du système métrique. Ils n’ont pas été conçus comme un système unique. Ils sont nés du travail quotidien, où la meilleure mesure était celle qu’on avait sous la main et qu’on pouvait diviser sans calcul."}</p>
+
+<ArticleSection title={"Comment le système impérial est né"}>
+<p>{"Les unités sont bien plus anciennes que le nom. Elles viennent de mesures romaines, anglo-saxonnes et anglaises du Moyen Âge : le mot « mile » vient du latin mille passus, mille doubles pas, et « inch » (pouce) de uncia, un douzième."}</p>
+<p>{"Avec le temps, un même nom pouvait désigner des tailles différentes selon la ville ou la marchandise. Les souverains ont fixé des étalons pour rendre le commerce et l’impôt plus justes, et la loi britannique sur les poids et mesures de 1824 les a réunis dans le système impérial. Elle a surtout mis de l’ordre dans des unités déjà en usage."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Pourquoi mesurer avec le corps et des objets ?"}>
+<p>{"Avant les règles précises et bon marché, une unité utile devait être facile à trouver et à se représenter :"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Pouce :"}</strong>{" environ la largeur d’un pouce. Une règle anglaise médiévale le définissait aussi comme trois grains d’orge mis bout à bout."}</li>
+<li><strong>{"Pied :"}</strong>{" à peu près la longueur d’un pied, commode pour arpenter une pièce ou un terrain."}</li>
+<li><strong>{"Yard :"}</strong>{" trois pieds, proche d’une grande enjambée."}</li>
+<li><strong>{"Furlong :"}</strong>{" la « longueur d’un sillon », une distance liée au labour avec des bœufs."}</li>
+<li><strong>{"Acre :"}</strong>{" environ ce qu’un attelage de bœufs pouvait labourer en un jour."}</li>
+</ul>
+<p>{"Les corps diffèrent, et ces mesures n’étaient donc pas assez précises à elles seules pour le commerce. D’où les étalons officiels. La référence familière reste utile : la plupart des gens peuvent estimer une longueur en pieds ou en largeurs de pouce sans outil. Aujourd’hui, le pouce vaut exactement 25,4 mm."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Pourquoi des moitiés, des quarts et des huitièmes ?"}>
+<p>{"Partager en deux est l’une des opérations les plus faciles à réussir à l’œil. Juger si deux parts sont égales est bien plus simple que de marquer un dixième ou un cinquième. On peut aussi le vérifier concrètement : plier en deux une ficelle ou une bande de papier, ou répartir une marchandise entre les deux plateaux d’une balance jusqu’à l’équilibre."}</p>
+<p>{"En répétant l’opération, on obtient des quarts, des huitièmes et des seizièmes, et beaucoup de règles en pouces sont encore graduées ainsi. Chaque nouveau trait tombe au milieu d’un intervalle : un artisan pouvait donc créer des divisions fines à partir d’une seule longueur connue. On retrouve ces doublements et ces moitiés dans le gallon, qui se divise en 4 quarts ou 8 pintes, et dans les 16 onces d’une livre."}</p>
+<p>{"Toutes les étapes ne sont pas des puissances de deux. Un pied compte 12 pouces, ce qui se divise exactement en moitiés, tiers, quarts et sixièmes, une autre forme de commodité. Un yard vaut 3 pieds et un mile 1 760 yards."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Le revers de la médaille"}>
+<p>{"Ce qui se divise facilement à la main ne se calcule pas toujours facilement. Additionner 3/8 et 5/16 de pouce demande plus de travail que d’additionner deux longueurs en millimètres, et convertir des miles en pouces oblige à retenir plusieurs facteurs. Le système métrique privilégie le calcul : chaque étape est une puissance de dix. Les anciennes unités privilégient l’estimation et le partage dans le monde physique."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="fr"
+href="/cm-inches"
+title={"Convertir des centimètres en pouces"}
+description={"Convertir une longueur entre centimètres et pouces."}
+/>
+</>
+    ),
+  },
 };

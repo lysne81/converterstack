@@ -726,4 +726,47 @@ description={"Eine bestimmte Strecke zwischen Kilometern und Meilen umrechnen."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Fuß, Zoll und Hälften: Warum imperiale Einheiten sinnvoll waren",
+    description: "Woher die imperialen Einheiten stammen, warum das Messen mit Füßen, Daumen und Gerstenkörnern praktisch war und warum Zoll noch heute in Halbe, Viertel und Achtel geteilt werden.",
+    content: (
+      <>
+<p>{"Fuß, Zoll und Pfund wirken neben dem metrischen System willkürlich. Sie wurden nicht als ein System entworfen. Sie sind aus der täglichen Arbeit entstanden, in der das beste Maß jenes war, das man zur Hand hatte und ohne Rechnen teilen konnte."}</p>
+
+<ArticleSection title={"Wie das imperiale System entstand"}>
+<p>{"Die Einheiten sind viel älter als der Name. Sie gehen auf römische, angelsächsische und mittelalterliche englische Maße zurück: Das Wort „Meile“ kommt vom lateinischen mille passus, tausend Doppelschritte, und „inch“ (Zoll) von uncia, ein Zwölftel."}</p>
+<p>{"Mit der Zeit konnte derselbe Name je nach Stadt oder Ware verschiedene Größen bezeichnen. Herrscher erließen Normen, um Handel und Besteuerung gerechter zu machen, und das britische Maß- und Gewichtsgesetz von 1824 fasste sie zum imperialen System zusammen. Es ordnete vor allem Einheiten, die ohnehin schon üblich waren."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Warum mit Körperteilen und Gegenständen messen?"}>
+<p>{"Bevor es billige, genaue Lineale gab, musste eine brauchbare Einheit leicht verfügbar und leicht vorstellbar sein:"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Zoll:"}</strong>{" etwa die Breite eines Daumens. Eine mittelalterliche englische Regel definierte ihn auch als drei hintereinandergelegte Gerstenkörner."}</li>
+<li><strong>{"Fuß:"}</strong>{" ungefähr die Länge eines Fußes, praktisch zum Abschreiten eines Raums oder Grundstücks."}</li>
+<li><strong>{"Yard:"}</strong>{" drei Fuß, etwa ein großer Schritt."}</li>
+<li><strong>{"Furlong:"}</strong>{" eine „Furchenlänge“, die mit dem Pflügen mit Ochsen verbundene Strecke."}</li>
+<li><strong>{"Acre:"}</strong>{" ungefähr die Fläche, die ein Ochsengespann an einem Tag pflügen konnte."}</li>
+</ul>
+<p>{"Körper sind verschieden, deshalb waren diese Maße allein für den Handel nicht genau genug. Darum folgten amtliche Normen. Der vertraute Bezug hilft trotzdem: Die meisten können eine Länge in Fuß oder Daumenbreiten ohne Werkzeug schätzen. Heute ist der Zoll auf genau 25,4 mm festgelegt."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Warum Halbe, Viertel und Achtel?"}>
+<p>{"Halbieren gehört zu dem, was man mit bloßem Auge am leichtesten genau hinbekommt. Zu beurteilen, ob zwei Teile gleich sind, ist viel einfacher, als ein Zehntel oder Fünftel abzumessen. Man kann es auch praktisch prüfen: eine Schnur oder einen Papierstreifen in der Mitte falten oder Ware auf die beiden Schalen einer Balkenwaage verteilen, bis sie im Gleichgewicht sind."}</p>
+<p>{"Wiederholt man das Halbieren, erhält man Viertel, Achtel und Sechzehntel, und so sind viele Zoll-Lineale bis heute unterteilt. Jeder neue Strich liegt in der Mitte eines Abstands, sodass ein Handwerker aus einer bekannten Länge feine Teilungen herstellen konnte. Dasselbe Verdoppeln und Halbieren steckt in der Gallone, die in 4 Quart oder 8 Pints zerfällt, und in den 16 Unzen eines Pfunds."}</p>
+<p>{"Nicht jeder Schritt ist eine Zweierpotenz. Ein Fuß hat 12 Zoll und lässt sich glatt in Hälften, Drittel, Viertel und Sechstel teilen, was auf andere Weise nützlich ist. Ein Yard hat 3 Fuß und eine Meile 1.760 Yards."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Der Kompromiss"}>
+<p>{"Was sich von Hand leicht teilen lässt, lässt sich nicht immer leicht berechnen. 3/8 Zoll und 5/16 Zoll zu addieren macht mehr Mühe, als zwei Längen in Millimetern zusammenzuzählen, und um Meilen in Zoll umzurechnen, muss man sich mehrere Faktoren merken. Das metrische System ist aufs Rechnen ausgelegt: Jeder Schritt ist eine Zehnerpotenz. Die älteren Einheiten eignen sich zum Schätzen und zum Aufteilen in der greifbaren Welt."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="de"
+href="/cm-inches"
+title={"Zentimeter in Zoll umrechnen"}
+description={"Eine bestimmte Länge zwischen Zentimetern und Zoll umrechnen."}
+/>
+</>
+    ),
+  },
 };

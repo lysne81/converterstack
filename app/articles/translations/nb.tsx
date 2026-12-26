@@ -774,4 +774,47 @@ description={"Regn om en bestemt avstand mellom kilometer og engelske mil."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Fot, tommer og halveringer: derfor ga de britiske enhetene mening",
+    description: "Hvor de britiske enhetene kom fra, hvorfor det var praktisk å måle med føtter, tomler og byggkorn, og hvorfor tommer fortsatt deles i halve, fjerdedeler og åttedeler.",
+    content: (
+      <>
+<p>{"Fot, tommer og pund kan virke tilfeldige sammenlignet med det metriske systemet. De ble ikke utformet som ett system. De vokste fram av hverdagsarbeidet, der det beste målet var det du hadde for hånden og kunne dele uten å regne."}</p>
+
+<ArticleSection title={"Slik ble det britiske målesystemet til"}>
+<p>{"Enhetene er mye eldre enn systemet. De bygger på romerske, angelsaksiske og engelske middelaldermål: Ordet «mile» kommer fra latin mille passus, tusen dobbeltskritt, og «inch» (tomme) fra uncia, en tolvtedel."}</p>
+<p>{"Over tid kunne samme navn bety ulike størrelser, alt etter by eller vareslag. Herskere innførte standarder for å gjøre handel og skattlegging mer rettferdig, og den britiske mål- og vektloven fra 1824 samlet dem i «imperial»-systemet. Loven ryddet for det meste opp i enheter folk allerede brukte."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Hvorfor måle med kroppen og gjenstander?"}>
+<p>{"Før det fantes billige, nøyaktige linjaler, måtte en nyttig enhet være lett å få tak i og lett å se for seg:"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Tomme:"}</strong>{" omtrent bredden av en tommelfinger. En engelsk middelalderregel definerte den også som tre byggkorn lagt etter hverandre."}</li>
+<li><strong>{"Fot:"}</strong>{" omtrent lengden av en fot, praktisk når du skritter opp et rom eller en tomt."}</li>
+<li><strong>{"Yard:"}</strong>{" tre fot, nær et langt skritt."}</li>
+<li><strong>{"Furlong:"}</strong>{" en «furelengde», avstanden man forbandt med pløying med okser."}</li>
+<li><strong>{"Acre:"}</strong>{" omtrent det et okseforspann kunne pløye på en dag."}</li>
+</ul>
+<p>{"Kropper er ulike, så målene var ikke nøyaktige nok for handel alene. Derfor kom det offisielle standarder. Den kjente referansen hjelper likevel: De fleste kan anslå en lengde i fot eller tommelbredder uten verktøy. I dag er en tomme definert som nøyaktig 25,4 mm."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Hvorfor halve, fjerdedeler og åttedeler?"}>
+<p>{"Å halvere er noe av det enkleste å gjøre nøyaktig på øyemål. Det er mye lettere å se om to deler er like, enn å merke av en tidel eller en femtedel. Du kan også kontrollere det fysisk: Brett en snor eller en papirstrimmel i to, eller fordel varer mellom de to skålene på en skålvekt til de står i vater."}</p>
+<p>{"Gjentar du halveringen, får du fjerdedeler, åttedeler og sekstendedeler, og slik er mange tommestokker fortsatt merket. Hvert nytt merke står midt i et mellomrom, så en håndverker kunne lage fine inndelinger ut fra én kjent lengde. Den samme doblingen og halveringen finnes i gallonen, som deles i 4 quart eller 8 pint, og i de 16 unsene i et pund."}</p>
+<p>{"Ikke alle trinn er en toerpotens. En fot har 12 tommer, som går opp i halve, tredjedeler, fjerdedeler og sjettedeler, og det er nyttig på en annen måte. En yard har 3 fot, og en engelsk mil har 1760 yard."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Ulempen"}>
+<p>{"Det som er lett å dele for hånd, er ikke alltid lett å regne med. Å legge sammen 3/8 og 5/16 tomme er mer arbeid enn å legge sammen to lengder i millimeter, og for å gjøre engelske mil om til tommer må du huske flere faktorer. Det metriske systemet er laget for regning: Hvert trinn er en tierpotens. De eldre enhetene er gode til å anslå og dele ting i den fysiske verden."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="nb"
+href="/cm-inches"
+title={"Regn om centimeter til tommer"}
+description={"Regn om en bestemt lengde mellom centimeter og tommer."}
+/>
+</>
+    ),
+  },
 };

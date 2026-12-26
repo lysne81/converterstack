@@ -1491,6 +1491,123 @@ const ARTICLES: ArticleDefinition[] = [
     ),
   },
   {
+    slug: "why-imperial-units-make-sense",
+    title: "Feet, Inches and Halves: Why Imperial Units Made Sense",
+    description:
+      "Where the imperial units came from, why measuring with feet, thumbs and barleycorns was practical, and why inches are still divided into halves, quarters and eighths.",
+    publishedAt: "2026-12-26",
+    status: "published",
+    category: "measurement-systems",
+    relatedRoutes: ["/cm-inches", "/m-ft"],
+    relatedArticleSlugs: [
+      "metric-vs-imperial-why-the-us-is-different",
+      "history-of-the-metric-system",
+    ],
+    content: (
+      <>
+        <p>
+          Feet, inches and pounds can look arbitrary next to the metric
+          system. They were not designed as one system. They grew out of
+          everyday work, where the best measure was one you had at hand and
+          could divide without calculating.
+        </p>
+
+        <ArticleSection title="How the imperial system came about">
+          <p>
+            The units are much older than the name. They draw on Roman,
+            Anglo-Saxon and medieval English measures: the word
+            &quot;mile&quot; comes from the Latin <em>mille passus</em>, a
+            thousand paces, and &quot;inch&quot; from <em>uncia</em>, a
+            twelfth part.
+          </p>
+          <p>
+            Over time, the same name could mean different sizes depending on
+            the town or the goods being traded. Rulers issued standards to
+            make trade and taxation fairer, and the British Weights and
+            Measures Act of 1824 gathered them into the imperial system. It
+            mostly tidied up units people already used.
+          </p>
+        </ArticleSection>
+
+        <ArticleSection title="Why measure with bodies and objects?">
+          <p>
+            Before cheap, accurate rulers, a useful unit had to be easy to
+            find and easy to picture:
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              <strong>Inch:</strong> about the width of a thumb. A medieval
+              English rule also defined it as three barleycorns laid end to
+              end.
+            </li>
+            <li>
+              <strong>Foot:</strong> roughly the length of a foot, handy for
+              pacing out a room or a plot.
+            </li>
+            <li>
+              <strong>Yard:</strong> three feet, close to a long stride.
+            </li>
+            <li>
+              <strong>Furlong:</strong> a &quot;furrow long&quot;, the
+              distance linked to ploughing with oxen.
+            </li>
+            <li>
+              <strong>Acre:</strong> roughly what an ox team could plough in a
+              day.
+            </li>
+          </ul>
+          <p>
+            Bodies differ, so these were not precise enough for trade on their
+            own. That is why official standards followed. The familiar
+            reference still helps: most people can estimate a length in feet
+            or thumb widths without a tool. Today the inch is defined as
+            exactly 25.4 mm.
+          </p>
+        </ArticleSection>
+
+        <ArticleSection title="Why halves, quarters and eighths?">
+          <p>
+            Halving is one of the easiest things to do accurately by eye.
+            Judging whether two parts are equal is much easier than marking
+            off a tenth or a fifth. You can also check it physically: fold a
+            string or a strip of paper in two, or split goods between the two
+            pans of a balance until they are level.
+          </p>
+          <p>
+            Repeat the halving and you get quarters, eighths and sixteenths,
+            which is how many inch rulers are still marked. Each new mark sits
+            in the middle of a gap, so a craftsman could make fine divisions
+            from one known length. The same doubling and halving shows up in
+            the gallon, which splits into 4 quarts or 8 pints, and in the 16
+            ounces of a pound.
+          </p>
+          <p>
+            Not every step is a power of two. A foot has 12 inches, which
+            divides evenly into halves, thirds, quarters and sixths, useful in
+            a different way. A yard has 3 feet and a mile has 1,760 yards.
+          </p>
+        </ArticleSection>
+
+        <ArticleSection title="The trade-off">
+          <p>
+            What is easy to divide by hand is not always easy to calculate.
+            Adding 3/8 inch to 5/16 inch takes more work than adding two
+            lengths in millimeters, and converting miles to inches means
+            remembering several factors. The metric system favours
+            calculation: every step is a power of ten. The older units favour
+            estimating and sharing things out in the physical world.
+          </p>
+        </ArticleSection>
+
+        <ConverterLink
+          href="/cm-inches"
+          title="Convert centimeters to inches"
+          description="Convert a specific length between centimeters and inches."
+        />
+      </>
+    ),
+  },
+  {
     slug: "example-conversion-guide",
     title: "Example conversion guide",
     description:

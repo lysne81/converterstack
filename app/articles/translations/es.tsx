@@ -726,4 +726,47 @@ description={"Convierte distancias entre kilómetros y millas."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Pies, pulgadas y mitades: por qué las unidades imperiales tenían sentido",
+    description: "De dónde vienen las unidades imperiales, por qué era práctico medir con pies, pulgares y granos de cebada, y por qué la pulgada todavía se divide en mitades, cuartos y octavos.",
+    content: (
+      <>
+<p>{"Los pies, las pulgadas y las libras pueden parecer arbitrarios al lado del sistema métrico. No se diseñaron como un único sistema. Surgieron del trabajo diario, donde la mejor medida era la que tenías a mano y podías dividir sin hacer cálculos."}</p>
+
+<ArticleSection title={"Cómo surgió el sistema imperial"}>
+<p>{"Las unidades son mucho más antiguas que el nombre. Proceden de medidas romanas, anglosajonas e inglesas medievales: la palabra «milla» viene del latín mille passus, mil pasos dobles, e «inch» (pulgada) de uncia, una doceava parte."}</p>
+<p>{"Con el tiempo, un mismo nombre podía significar tamaños distintos según la ciudad o la mercancía. Los gobernantes fijaron patrones para que el comercio y los impuestos fueran más justos, y la ley británica de pesos y medidas de 1824 los reunió en el sistema imperial. Sobre todo puso orden en unidades que la gente ya usaba."}</p>
+</ArticleSection>
+
+<ArticleSection title={"¿Por qué medir con el cuerpo y con objetos?"}>
+<p>{"Antes de que hubiera reglas baratas y precisas, una unidad útil tenía que ser fácil de encontrar y de imaginar:"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Pulgada:"}</strong>{" aproximadamente el ancho de un pulgar. Una norma inglesa medieval también la definía como tres granos de cebada puestos en fila."}</li>
+<li><strong>{"Pie:"}</strong>{" más o menos la longitud de un pie, práctico para medir a pasos una habitación o un terreno."}</li>
+<li><strong>{"Yarda:"}</strong>{" tres pies, cerca de una zancada larga."}</li>
+<li><strong>{"Furlong:"}</strong>{" el «largo de un surco», una distancia asociada a arar con bueyes."}</li>
+<li><strong>{"Acre:"}</strong>{" aproximadamente lo que una yunta de bueyes podía arar en un día."}</li>
+</ul>
+<p>{"Los cuerpos son distintos, así que estas medidas por sí solas no eran lo bastante precisas para comerciar. Por eso llegaron los patrones oficiales. La referencia familiar sigue siendo útil: casi todo el mundo puede calcular a ojo una longitud en pies o en anchos de pulgar sin herramientas. Hoy la pulgada se define como exactamente 25,4 mm."}</p>
+</ArticleSection>
+
+<ArticleSection title={"¿Por qué mitades, cuartos y octavos?"}>
+<p>{"Partir por la mitad es una de las cosas más fáciles de hacer con precisión a ojo. Juzgar si dos partes son iguales es mucho más sencillo que marcar una décima o una quinta parte. También se puede comprobar físicamente: doblando en dos un cordel o una tira de papel, o repartiendo un producto entre los dos platillos de una balanza hasta que quede en equilibrio."}</p>
+<p>{"Al repetir la división salen cuartos, octavos y dieciseisavos, y así siguen marcadas muchas reglas en pulgadas. Cada nueva marca queda en medio de un hueco, de modo que un artesano podía hacer divisiones finas a partir de una sola longitud conocida. El mismo doblar y partir aparece en el galón, que se divide en 4 cuartos u 8 pintas, y en las 16 onzas de una libra."}</p>
+<p>{"No todos los pasos son potencias de dos. Un pie tiene 12 pulgadas, que se reparten exactamente en mitades, tercios, cuartos y sextos, algo útil de otra manera. Una yarda tiene 3 pies y una milla, 1760 yardas."}</p>
+</ArticleSection>
+
+<ArticleSection title={"La contrapartida"}>
+<p>{"Lo que es fácil de dividir a mano no siempre es fácil de calcular. Sumar 3/8 y 5/16 de pulgada da más trabajo que sumar dos longitudes en milímetros, y para pasar de millas a pulgadas hay que recordar varios factores. El sistema métrico favorece el cálculo: cada paso es una potencia de diez. Las unidades antiguas favorecen estimar y repartir cosas en el mundo físico."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="es"
+href="/cm-inches"
+title={"Convertir centímetros a pulgadas"}
+description={"Convierte una longitud entre centímetros y pulgadas."}
+/>
+</>
+    ),
+  },
 };

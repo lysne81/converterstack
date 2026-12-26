@@ -726,4 +726,47 @@ description={"Converta distâncias entre quilômetros e milhas."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Pés, polegadas e metades: por que as unidades imperiais faziam sentido",
+    description: "De onde vêm as unidades imperiais, por que era prático medir com pés, polegares e grãos de cevada e por que a polegada ainda é dividida em meios, quartos e oitavos.",
+    content: (
+      <>
+<p>{"Pés, polegadas e libras podem parecer arbitrários ao lado do sistema métrico. Eles não foram criados como um único sistema. Surgiram do trabalho do dia a dia, em que a melhor medida era a que estava à mão e podia ser dividida sem fazer contas."}</p>
+
+<ArticleSection title={"Como surgiu o sistema imperial"}>
+<p>{"As unidades são muito mais antigas do que o nome. Vêm de medidas romanas, anglo-saxônicas e inglesas medievais: a palavra “milha” vem do latim mille passus, mil passos duplos, e “inch” (polegada) de uncia, uma décima segunda parte."}</p>
+<p>{"Com o tempo, o mesmo nome podia significar tamanhos diferentes conforme a cidade ou a mercadoria. Os governantes fixaram padrões para tornar o comércio e os impostos mais justos, e a lei britânica de pesos e medidas de 1824 os reuniu no sistema imperial. Sobretudo, pôs ordem em unidades que as pessoas já usavam."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Por que medir com o corpo e com objetos?"}>
+<p>{"Antes de existirem réguas baratas e precisas, uma unidade útil precisava ser fácil de encontrar e de imaginar:"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Polegada:"}</strong>{" mais ou menos a largura de um polegar. Uma regra inglesa medieval também a definia como três grãos de cevada em fila."}</li>
+<li><strong>{"Pé:"}</strong>{" aproximadamente o comprimento de um pé, prático para medir em passos um cômodo ou um terreno."}</li>
+<li><strong>{"Jarda:"}</strong>{" três pés, próxima de uma passada larga."}</li>
+<li><strong>{"Furlong:"}</strong>{" o “comprimento de um sulco”, uma distância associada à aragem com bois."}</li>
+<li><strong>{"Acre:"}</strong>{" cerca do que uma junta de bois conseguia arar em um dia."}</li>
+</ul>
+<p>{"Os corpos são diferentes, então essas medidas, sozinhas, não eram precisas o bastante para o comércio. Por isso vieram os padrões oficiais. A referência familiar ainda ajuda: a maioria das pessoas consegue estimar um comprimento em pés ou em larguras de polegar sem ferramentas. Hoje a polegada é definida como exatamente 25,4 mm."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Por que meios, quartos e oitavos?"}>
+<p>{"Dividir ao meio é uma das coisas mais fáceis de fazer com precisão a olho. Avaliar se duas partes são iguais é bem mais simples do que marcar um décimo ou um quinto. Também dá para conferir fisicamente: dobrando ao meio um barbante ou uma tira de papel, ou repartindo um produto entre os dois pratos de uma balança até ficarem equilibrados."}</p>
+<p>{"Repetindo a divisão, chegamos a quartos, oitavos e dezesseis avos, e é assim que muitas réguas em polegadas ainda são marcadas. Cada nova marca fica no meio de um intervalo, então um artesão podia fazer divisões finas a partir de um único comprimento conhecido. O mesmo dobrar e dividir aparece no galão, que se divide em 4 quartos ou 8 pints, e nas 16 onças de uma libra."}</p>
+<p>{"Nem todos os passos são potências de dois. Um pé tem 12 polegadas, que se dividem exatamente em metades, terços, quartos e sextos, o que é útil de outra forma. Uma jarda tem 3 pés e uma milha 1760 jardas."}</p>
+</ArticleSection>
+
+<ArticleSection title={"O reverso da medalha"}>
+<p>{"O que é fácil dividir à mão nem sempre é fácil de calcular. Somar 3/8 e 5/16 de polegada dá mais trabalho do que somar dois comprimentos em milímetros, e converter milhas em polegadas obriga a memorizar vários fatores. O sistema métrico favorece o cálculo: cada passo é uma potência de dez. As unidades antigas favorecem a estimativa e a partilha no mundo físico."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="pt-br"
+href="/cm-inches"
+title={"Converter centímetros em polegadas"}
+description={"Converta um comprimento entre centímetros e polegadas."}
+/>
+</>
+    ),
+  },
 };

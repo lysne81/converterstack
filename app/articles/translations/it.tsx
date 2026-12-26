@@ -726,4 +726,47 @@ description={"Converti distanze tra chilometri e miglia."}
 </>
     ),
   },
+  "why-imperial-units-make-sense": {
+    title: "Piedi, pollici e metà: perché le unità imperiali avevano senso",
+    description: "Da dove vengono le unità imperiali, perché era pratico misurare con piedi, pollici e chicchi d’orzo e perché il pollice si divide ancora in mezzi, quarti e ottavi.",
+    content: (
+      <>
+<p>{"Piedi, pollici e libbre possono sembrare arbitrari accanto al sistema metrico. Non sono stati progettati come un unico sistema. Sono nati dal lavoro quotidiano, dove la misura migliore era quella che avevi a portata di mano e potevi dividere senza fare calcoli."}</p>
+
+<ArticleSection title={"Come è nato il sistema imperiale"}>
+<p>{"Le unità sono molto più antiche del nome. Derivano da misure romane, anglosassoni e inglesi medievali: la parola «miglio» viene dal latino mille passus, mille doppi passi, e «inch» (pollice) da uncia, una dodicesima parte."}</p>
+<p>{"Col tempo lo stesso nome poteva indicare grandezze diverse secondo la città o la merce. I sovrani fissarono dei campioni per rendere più equi il commercio e le tasse, e la legge britannica sui pesi e le misure del 1824 li riunì nel sistema imperiale. Per lo più mise ordine in unità già in uso."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Perché misurare con il corpo e con gli oggetti?"}>
+<p>{"Prima dei righelli precisi ed economici, un’unità utile doveva essere facile da trovare e da immaginare:"}</p>
+<ul className="list-disc space-y-1 ps-5">
+<li><strong>{"Pollice:"}</strong>{" circa la larghezza di un pollice. Una regola inglese medievale lo definiva anche come tre chicchi d’orzo messi in fila."}</li>
+<li><strong>{"Piede:"}</strong>{" più o meno la lunghezza di un piede, comodo per misurare a passi una stanza o un terreno."}</li>
+<li><strong>{"Iarda:"}</strong>{" tre piedi, vicina a un passo lungo."}</li>
+<li><strong>{"Furlong:"}</strong>{" la «lunghezza di un solco», una distanza legata all’aratura con i buoi."}</li>
+<li><strong>{"Acro:"}</strong>{" circa quanto una coppia di buoi poteva arare in un giorno."}</li>
+</ul>
+<p>{"I corpi sono diversi, quindi da sole queste misure non erano abbastanza precise per il commercio. Per questo arrivarono i campioni ufficiali. Il riferimento familiare resta utile: quasi tutti sanno stimare una lunghezza in piedi o in larghezze di pollice senza strumenti. Oggi il pollice è definito come esattamente 25,4 mm."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Perché mezzi, quarti e ottavi?"}>
+<p>{"Dimezzare è una delle cose più facili da fare con precisione a occhio. Giudicare se due parti sono uguali è molto più semplice che segnare un decimo o un quinto. Si può anche verificare concretamente: piegando in due uno spago o una striscia di carta, o dividendo la merce tra i due piatti di una bilancia finché sono in equilibrio."}</p>
+<p>{"Ripetendo il dimezzamento si ottengono quarti, ottavi e sedicesimi, ed è così che molti righelli in pollici sono ancora graduati. Ogni nuovo segno sta a metà di un intervallo, quindi un artigiano poteva ricavare divisioni fini da un’unica lunghezza nota. Lo stesso raddoppiare e dimezzare compare nel gallone, che si divide in 4 quarti o 8 pinte, e nelle 16 once di una libbra."}</p>
+<p>{"Non tutti i passaggi sono potenze di due. Un piede ha 12 pollici, che si dividono esattamente in metà, terzi, quarti e sesti, utile in un altro modo. Una iarda ha 3 piedi e un miglio 1.760 iarde."}</p>
+</ArticleSection>
+
+<ArticleSection title={"Il rovescio della medaglia"}>
+<p>{"Ciò che è facile dividere a mano non è sempre facile da calcolare. Sommare 3/8 e 5/16 di pollice richiede più lavoro che sommare due lunghezze in millimetri, e per convertire le miglia in pollici bisogna ricordare diversi fattori. Il sistema metrico privilegia il calcolo: ogni passaggio è una potenza di dieci. Le unità antiche privilegiano la stima e la spartizione nel mondo fisico."}</p>
+</ArticleSection>
+
+<ConverterLink
+locale="it"
+href="/cm-inches"
+title={"Converti centimetri in pollici"}
+description={"Converti una lunghezza tra centimetri e pollici."}
+/>
+</>
+    ),
+  },
 };

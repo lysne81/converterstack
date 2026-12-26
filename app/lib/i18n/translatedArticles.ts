@@ -12,6 +12,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   de: [
     "how-time-zones-work-utc-dst",
@@ -25,6 +26,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   fr: [
     "how-time-zones-work-utc-dst",
@@ -38,6 +40,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   ja: [
     "how-time-zones-work-utc-dst",
@@ -51,6 +54,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   zh: [
     "how-time-zones-work-utc-dst",
@@ -64,6 +68,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   ar: [
     "how-time-zones-work-utc-dst",
@@ -77,6 +82,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   es: [
     "how-time-zones-work-utc-dst",
@@ -90,6 +96,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   "es-ar": [
     "how-time-zones-work-utc-dst",
@@ -103,6 +110,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   it: [
     "how-time-zones-work-utc-dst",
@@ -116,6 +124,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   ru: [
     "how-time-zones-work-utc-dst",
@@ -129,6 +138,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   pt: [
     "how-time-zones-work-utc-dst",
@@ -142,6 +152,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   "pt-br": [
     "how-time-zones-work-utc-dst",
@@ -155,6 +166,7 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
   hi: [
     "how-time-zones-work-utc-dst",
@@ -168,5 +180,6 @@ export const TRANSLATED_ARTICLES = {
     "bar-psi-pascal-pressure-units-explained",
     "knots-mph-kmh-speed-units-explained",
     "history-of-the-metric-system",
+    "why-imperial-units-make-sense",
   ],
 } as const satisfies Record<string, readonly string[]>;
