@@ -1,3 +1,4 @@
+import { RU } from "./ru";
 import { IT } from "./it";
 import { ES_AR } from "./es-ar";
 import { ES } from "./es";
@@ -11,4 +12,5 @@ export const LOCALE_MESSAGES: Record<
   es: ES,
   "es-ar": ES_AR,
   it: IT,
+  ru: RU,
 };
