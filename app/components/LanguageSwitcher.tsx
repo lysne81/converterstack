@@ -19,9 +19,9 @@ function Flag({ locale }: { locale: Locale }) {
     <img
       src={`/flags/${LOCALE_INFO[locale].flag}.svg`}
       alt=""
-      width={20}
-      height={15}
-      className="h-[15px] w-5 shrink-0 rounded-sm object-cover ring-1 ring-black/10 dark:ring-white/15"
+      width={24}
+      height={18}
+      className="h-[18px] w-6 shrink-0 rounded-sm object-cover ring-1 ring-black/10 dark:ring-white/15"
     />
   );
 }
@@ -51,7 +51,7 @@ export default function LanguageSwitcher() {
     <details ref={ref} className="relative">
       <summary
         aria-label={`${t("Language")}: ${LOCALE_INFO[locale].name}`}
-        className="flex h-10 cursor-pointer list-none items-center gap-1 rounded-full border border-black/10 px-3 text-sm font-medium uppercase transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08] [&::-webkit-details-marker]:hidden"
+        className="flex h-11 cursor-pointer list-none items-center gap-1.5 rounded-full border border-black/10 px-3 text-base font-medium uppercase transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08] [&::-webkit-details-marker]:hidden"
       >
         <Flag locale={locale} />
         {locale}
@@ -66,7 +66,7 @@ export default function LanguageSwitcher() {
               lang={LOCALE_INFO[option].lang}
               aria-current={option === locale ? "true" : undefined}
               onClick={() => ref.current?.removeAttribute("open")}
-              className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-black/[.04] dark:hover:bg-white/[.08] ${
+              className={`flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-base transition-colors hover:bg-black/[.04] dark:hover:bg-white/[.08] ${
                 option === locale ? "bg-black/[.06] dark:bg-white/[.1]" : ""
               }`}
             >

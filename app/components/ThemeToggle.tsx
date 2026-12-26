@@ -59,7 +59,7 @@ export default function ThemeToggle() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08]"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08]"
       >
         <span aria-hidden className="text-lg leading-none">
           {activeOption.icon}
