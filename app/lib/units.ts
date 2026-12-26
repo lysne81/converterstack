@@ -59,8 +59,8 @@ export const UNITS: Unit[] = [
   { id: "qt", label: "US quarts", symbol: "qt", category: "volume" },
   { id: "pt", label: "US pints", symbol: "pt", category: "volume" },
   // Cooking (base: milliliter)
-  { id: "tsp", label: "Teaspoons", symbol: "tsp", category: "cooking" },
-  { id: "tbsp", label: "Tablespoons", symbol: "tbsp", category: "cooking" },
+  { id: "tsp", label: "Teaspoons (US)", symbol: "tsp", category: "cooking" },
+  { id: "tbsp", label: "Tablespoons (US)", symbol: "tbsp", category: "cooking" },
   { id: "cup", label: "Cups (US)", symbol: "cup", category: "cooking" },
   { id: "floz", label: "Fluid ounces (US)", symbol: "fl oz", category: "cooking" },
   // Speed (base: meter per second)

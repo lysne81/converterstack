@@ -63,13 +63,16 @@ export function ConverterLink({
   description: string;
   locale?: Locale;
 }) {
+  const localized = localizeHref(locale, href);
+
   return (
     <Link
-      href={localizeHref(locale, href)}
+      href={localized}
       className="block rounded-xl border border-black/[.08] p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/[.1] dark:hover:border-blue-800 dark:hover:bg-blue-950/30"
     >
       <span className="font-semibold text-zinc-900 dark:text-zinc-100">
         {title}
+        {locale !== "en" && localized === href && ` (${getT(locale)("In English")})`}
       </span>
       <span className="mt-1 block text-sm text-zinc-600 dark:text-zinc-400">
         {description}

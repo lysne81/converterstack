@@ -289,11 +289,11 @@ export default function PdfMerger() {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
+          aria-label={t(items.length > 0 ? "Add more PDFs to merge" : "Choose PDFs to merge")}
           disabled={full}
           className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60"
         >
           {t(items.length > 0 ? "Add more PDFs" : "Choose PDFs")}
-          <span className="sr-only"> {t("to merge")}</span>
         </button>
         <p
           id={privacyHintId}
@@ -541,12 +541,13 @@ export default function PdfMerger() {
                   : t("Add at least two PDFs to merge")}
             </button>
             <button
+              aria-label={t("Clear the file list")}
               type="button"
               onClick={clear}
               disabled={merging}
               className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/[.08]"
             >
-              {t("Clear")}<span className="sr-only"> {t("the file list")}</span>
+              {t("Clear")}
             </button>
           </div>
 

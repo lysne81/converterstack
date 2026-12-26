@@ -74,7 +74,7 @@ export const COMMON_MESSAGES = {
   "Converter type": ["Art des Umrechners", "Type de convertisseur", "Type kalkulator", "変換の種類", "转换器类型", "نوع المحوّل"],
   "Units": ["Einheiten", "Unités", "Enheter", "単位", "单位", "الوحدات"],
   "Rates": ["Kurse", "Devises", "Valuta", "為替", "汇率", "العملات"],
-  "Zones": ["Zeitzonen", "Fuseaux", "Tidssoner", "時差", "时区", "التوقيت"],
+  "Zones": ["Zeitzonen", "Fuseaux", "Tidssoner", "タイムゾーン", "时区", "التوقيت"],
   "Files": ["Dateien", "Fichiers", "Filer", "ファイル", "文件", "الملفات"],
   "Most used": ["Am häufigsten genutzt", "Les plus utilisés", "Mest brukt", "よく使われる変換", "常用", "الأكثر استخدامًا"],
   "Recently used": ["Zuletzt verwendet", "Utilisés récemment", "Nylig brukt", "最近使った変換", "最近使用", "المستخدمة مؤخرًا"],

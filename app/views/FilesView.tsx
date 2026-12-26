@@ -57,7 +57,7 @@ const FAQ: FaqEntry[] = [
   {
     question: "Does it work offline?",
     answer:
-      "Yes. Once the page has loaded, file conversion keeps working without a network connection, since the conversion happens entirely on your device.",
+      "Yes, once the converter for your format has loaded. Files are processed on your device, but the first conversion in some formats needs an internet connection to download the converter.",
   },
   {
     question: "Do I need to sign up or install anything?",
@@ -76,7 +76,7 @@ const FEATURES: MessageKey[] = [
   "Files never leave your device",
   "No sign-up or installation",
   "No file size limit imposed by a server",
-  "Works offline once the page has loaded",
+  "Works offline once the converter has loaded",
   "Image, audio, video and PDF conversion",
   "Merge several PDF files into one",
 ];
