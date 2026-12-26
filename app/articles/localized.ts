@@ -6,11 +6,13 @@ import {
 } from "./articles";
 import { NB_ARTICLES } from "./translations/nb";
 import { DE_ARTICLES } from "./translations/de";
+import { FR_ARTICLES } from "./translations/fr";
 import type { ArticleTranslation } from "./translations/types";
 
 const TRANSLATIONS: Partial<Record<Locale, Record<string, ArticleTranslation>>> = {
   nb: NB_ARTICLES,
   de: DE_ARTICLES,
+  fr: FR_ARTICLES,
 };
 
 export type LocalizedArticle = ArticleDefinition & {
