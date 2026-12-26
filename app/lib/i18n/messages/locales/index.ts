@@ -1,3 +1,4 @@
+import { HI } from "./hi";
 import { PT_BR } from "./pt-br";
 import { PT } from "./pt";
 import { RU } from "./ru";
@@ -17,4 +18,5 @@ export const LOCALE_MESSAGES: Record<
   ru: RU,
   pt: PT,
   "pt-br": PT_BR,
+  hi: HI,
 };
