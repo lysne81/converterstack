@@ -53,41 +53,13 @@ export default function ThemeToggle() {
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Inline segmented control — shown when there is room */}
-      <div
-        role="group"
-        aria-label={t("Theme")}
-        className="hidden items-center gap-1 rounded-full border border-black/10 p-1 min-[420px]:inline-flex dark:border-white/15"
-      >
-        {OPTIONS.map((opt) => {
-          const active = theme === opt.value;
-          return (
-            <button
-              key={opt.value}
-              type="button"
-              aria-label={t("{name} theme", { name: t(opt.label) })}
-              aria-pressed={active}
-              onClick={() => applyTheme(opt.value)}
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-sm transition-colors ${
-                active
-                  ? "bg-black/[.08] dark:bg-white/[.15]"
-                  : "hover:bg-black/[.04] dark:hover:bg-white/[.08]"
-              }`}
-            >
-              <span aria-hidden>{opt.icon}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Single current-mode icon — shown on narrow screens */}
       <button
         type="button"
         aria-label={`${t("Theme")}: ${t(activeOption.label)}`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 transition-colors hover:bg-black/[.04] min-[420px]:hidden dark:border-white/15 dark:hover:bg-white/[.08]"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08]"
       >
         <span aria-hidden className="text-lg leading-none">
           {activeOption.icon}
@@ -98,7 +70,7 @@ export default function ThemeToggle() {
         <div
           role="menu"
           aria-label={t("Theme")}
-          className="absolute end-0 top-12 z-30 flex w-40 flex-col rounded-lg border border-black/10 bg-white p-1 shadow-lg min-[420px]:hidden dark:border-white/15 dark:bg-zinc-900"
+          className="absolute end-0 top-12 z-30 flex w-40 flex-col rounded-lg border border-black/10 bg-white p-1 shadow-lg dark:border-white/15 dark:bg-zinc-900"
         >
           {OPTIONS.map((opt) => {
             const active = theme === opt.value;

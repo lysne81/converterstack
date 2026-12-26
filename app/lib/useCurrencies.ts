@@ -2,7 +2,7 @@
 
 import {useI18n} from "./i18n/client";
 import { useEffect, useMemo, useState } from "react";
-import { getCurrencies, type Currency } from "./currency";
+import { getCurrencies, isCurrencyCode, type Currency } from "./currency";
 
 const EMPTY: readonly Currency[] = [];
 
@@ -32,6 +32,10 @@ export function useCurrencies(): readonly Currency[] {
     return useMemo(() => {
         if (locale === "en") return currencies;
         const names = new Intl.DisplayNames(intl, {type: "currency", fallback: "none"});
-        return currencies.map((c) => ({...c, name: names.of(c.code) ?? c.name}));
+        // `of` throws on anything but three letters, e.g. the crypto code AVAX.
+        return currencies.map((c) => ({
+            ...c,
+            name: (isCurrencyCode(c.code) && names.of(c.code)) || c.name,
+        }));
     }, [currencies, locale, intl]);
 }

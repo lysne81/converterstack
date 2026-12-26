@@ -15,7 +15,6 @@ export const COMMON_MESSAGES = {
   "Light": ["Hell", "Clair", "Lyst", "ライト", "浅色", "فاتح"],
   "Dark": ["Dunkel", "Sombre", "Mørkt", "ダーク", "深色", "داكن"],
   "Theme": ["Design", "Thème", "Tema", "テーマ", "主题", "المظهر"],
-  "{name} theme": ["Design: {name}", "Thème : {name}", "Tema: {name}", "テーマ：{name}", "主题：{name}", "المظهر: {name}"],
   "Current theme": ["Aktuelles Design", "Thème actuel", "Gjeldende tema", "現在のテーマ", "当前主题", "المظهر الحالي"],
   "Language": ["Sprache", "Langue", "Språk", "言語", "语言", "اللغة"],
   "Select an option": ["Option wählen", "Choisir une option", "Velg et alternativ", "選択してください", "请选择", "اختر خيارًا"],

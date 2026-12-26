@@ -10,7 +10,21 @@ import {
   LOCALIZED_PATHS,
   localizeHref,
   stripLocale,
+  type Locale,
 } from "../lib/i18n/config";
+
+function Flag({ locale }: { locale: Locale }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/flags/${LOCALE_INFO[locale].flag}.svg`}
+      alt=""
+      width={20}
+      height={15}
+      className="h-[15px] w-5 shrink-0 rounded-sm object-cover ring-1 ring-black/10 dark:ring-white/15"
+    />
+  );
+}
 
 export default function LanguageSwitcher() {
   const { locale, t } = useI18n();
@@ -41,7 +55,7 @@ export default function LanguageSwitcher() {
         aria-label={`${t("Language")}: ${LOCALE_INFO[locale].name}`}
         className="flex h-10 cursor-pointer list-none items-center gap-1 rounded-full border border-black/10 px-3 text-sm font-medium uppercase transition-colors hover:bg-black/[.04] dark:border-white/15 dark:hover:bg-white/[.08] [&::-webkit-details-marker]:hidden"
       >
-        <span aria-hidden>🌐</span>
+        <Flag locale={locale} />
         {locale}
       </summary>
       <ul className="absolute end-0 top-12 z-30 w-44 rounded-lg border border-black/10 bg-white p-1 shadow-lg dark:border-white/15 dark:bg-zinc-900">
@@ -53,10 +67,11 @@ export default function LanguageSwitcher() {
               lang={LOCALE_INFO[option].lang}
               aria-current={option === locale ? "true" : undefined}
               onClick={() => ref.current?.removeAttribute("open")}
-              className={`block rounded-md px-3 py-2 text-sm transition-colors hover:bg-black/[.04] dark:hover:bg-white/[.08] ${
+              className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-black/[.04] dark:hover:bg-white/[.08] ${
                 option === locale ? "bg-black/[.06] dark:bg-white/[.1]" : ""
               }`}
             >
+              <Flag locale={option} />
               {LOCALE_INFO[option].name}
             </Link>
           </li>
