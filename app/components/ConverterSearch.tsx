@@ -1,6 +1,7 @@
 "use client";
 
 import {useI18n} from "../lib/i18n/client";
+import {SEARCH_TERMS} from "../lib/i18n/searchTerms";
 import {useRouter} from "next/navigation";
 import {
     useEffect,
@@ -169,7 +170,8 @@ function firstConversion(
 
 export default function ConverterSearch() {
     const router = useRouter();
-    const {t: tr, href: localize} = useI18n();
+    const {t: tr, href: localize, locale} = useI18n();
+    const terms = SEARCH_TERMS[locale];
     const currencies = useCurrencies();
     const pairs = useMemo(() => getConversionPairs(), []);
     const [query, setQuery] = useState("");
@@ -220,7 +222,15 @@ export default function ConverterSearch() {
     }, [pairs, tr]);
 
     const q = query.trim().toLowerCase();
-    const tokens = q.split(/\s+/).filter((t) => t && t !== "to");
+    // Localized connectors are only dropped between other words, so that
+    // e.g. "in" still finds inches.
+    const tokens = q
+        .split(/\s+/)
+        .filter((t) => t && t !== "to")
+        .filter(
+            (t, i, all) =>
+                i === 0 || i === all.length - 1 || !terms?.connectors?.includes(t),
+        );
 
     const results =
         tokens.length === 0
@@ -367,9 +377,9 @@ export default function ConverterSearch() {
     const matchesTerm = (t: string, terms: string[]) =>
         terms.some((term) => term === t || (t.length >= 3 && term.startsWith(t)));
     for (const t of tokens) {
-        if (matchesTerm(t, TIME_TERMS)) showTzGeneric = true;
-        if (matchesTerm(t, CURRENCY_TERMS)) showCurrencyGeneric = true;
-        if (matchesTerm(t, FILE_TERMS)) showFileGeneric = true;
+        if (matchesTerm(t, [...TIME_TERMS, ...(terms?.timezone ?? [])])) showTzGeneric = true;
+        if (matchesTerm(t, [...CURRENCY_TERMS, ...(terms?.currency ?? [])])) showCurrencyGeneric = true;
+        if (matchesTerm(t, [...FILE_TERMS, ...(terms?.file ?? [])])) showFileGeneric = true;
         const zc = zonesForToken(t);
         if (zc.length) zoneTokens.push(zc);
         const cc = currenciesForToken(t);
