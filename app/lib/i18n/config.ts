@@ -1,8 +1,13 @@
 import type { MessageKey } from "./messages";
 import { TRANSLATED_ARTICLES } from "./translatedArticles";
 
-/** Translated locales. The order matches the tuples in ./messages. */
-export const LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
+/** Locales translated in the shared message tables. The order matches their tuples. */
+export const TABLE_LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
+
+/** Locales with a dictionary of their own in ./messages/locales. */
+export const FILE_LOCALES = [] as const;
+
+export const LOCALES = [...TABLE_LOCALES, ...FILE_LOCALES] as const;
 
 export type Locale = "en" | (typeof LOCALES)[number];
 

@@ -56,7 +56,7 @@ export default function LanguageSwitcher() {
         <Flag locale={locale} />
         {locale}
       </summary>
-      <ul className="absolute end-0 top-12 z-30 w-44 rounded-lg border border-black/10 bg-white p-1 shadow-lg dark:border-white/15 dark:bg-zinc-900">
+      <ul className="absolute end-0 top-12 z-30 max-h-[70vh] w-56 overflow-y-auto rounded-lg border border-black/10 bg-white p-1 shadow-lg dark:border-white/15 dark:bg-zinc-900">
         {ALL_LOCALES.map((option) => (
           // Untranslated pages send the visitor to the chosen language's front page.
           <li key={option}>
