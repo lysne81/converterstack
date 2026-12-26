@@ -32,10 +32,17 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Languages
 
-English is served at `/`. German, French, Norwegian, Japanese, Chinese and Arabic are served under `/de`, `/fr`, `/nb`, `/ja`, `/zh` and `/ar`. The main pages and some articles are translated; unit-pair pages and definitions are English.
+English is served at `/`. The other languages are served under their own prefix: `/de` German, `/fr` French, `/nb` Norwegian, `/ja` Japanese, `/zh` Chinese, `/ar` Arabic, `/es` Spanish (Spain), `/es-ar` Spanish (Argentina), `/it` Italian, `/ru` Russian, `/pt` Portuguese (Portugal), `/pt-br` Portuguese (Brazil) and `/hi` Hindi. The main pages and articles are translated; unit-pair pages and definitions are English.
 
-- **Add a string:** add it to a file in `app/lib/i18n/messages/` (the key is the English text, the values are in the order de, fr, nb, ja, zh, ar), then use `t("…")`.
-- **Add a language:** add it in `app/lib/i18n/config.ts` and add its translation to every message. TypeScript reports missing ones.
+Messages (the key is the English text) are stored in two ways in `app/lib/i18n/messages/`:
+
+- **Tables** (`TABLE_LOCALES`: de, fr, nb, ja, zh, ar): `common.ts`, `files.ts`, `pages.ts` and `units.ts` hold one tuple per string, with values in that order.
+- **Files** (`FILE_LOCALES`, all other languages): one file per locale in `locales/`.
+
+Common tasks:
+
+- **Add a string:** add it to a table file and to every file in `locales/`, then use `t("…")`. TypeScript reports missing ones.
+- **Add a language:** add a file in `locales/`, register it in `locales/index.ts`, and add the code to `FILE_LOCALES` and `LOCALE_INFO` in `app/lib/i18n/config.ts`. Add its flag to `public/flags/`.
 - **Add a localized page:** put the body in `app/views/`, add routes under `app/(en)/` and `app/[slug]/`, and add the path to `LOCALIZED_PATHS`.
 - **Translate an article:** add its slug in `app/lib/i18n/translatedArticles.ts`, then add the text in `app/articles/translations/<locale>.tsx`. A new locale file must also be registered in `app/articles/localized.ts`.
 
