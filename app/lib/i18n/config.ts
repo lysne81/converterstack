@@ -5,7 +5,7 @@ import { TRANSLATED_ARTICLES } from "./translatedArticles";
 export const TABLE_LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
 
 /** Locales with a dictionary of their own in ./messages/locales. */
-export const FILE_LOCALES = ["es", "es-ar", "it", "ru"] as const;
+export const FILE_LOCALES = ["es", "es-ar", "it", "ru", "pt", "pt-br"] as const;
 
 export const LOCALES = [...TABLE_LOCALES, ...FILE_LOCALES] as const;
 
@@ -29,6 +29,8 @@ export const LOCALE_INFO: Record<
   "es-ar": { name: "Español (Argentina)", lang: "es-AR", intl: "es-AR", dir: "ltr", og: "es_AR", flag: "ar" },
   it: { name: "Italiano", lang: "it", intl: "it-IT", dir: "ltr", og: "it_IT", flag: "it" },
   ru: { name: "Русский", lang: "ru", intl: "ru-RU", dir: "ltr", og: "ru_RU", flag: "ru" },
+  pt: { name: "Português (Portugal)", lang: "pt", intl: "pt-PT", dir: "ltr", og: "pt_PT", flag: "pt" },
+  "pt-br": { name: "Português (Brasil)", lang: "pt-BR", intl: "pt-BR", dir: "ltr", og: "pt_BR", flag: "br" },
 };
 
 /** Pages that exist in every locale. Articles depend on TRANSLATED_ARTICLES; the rest is English only. */
