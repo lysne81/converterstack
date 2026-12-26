@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { OG_IMAGE, SITE_URL } from "../site";
 import {
   ALL_LOCALES,
+  hasTranslation,
   LOCALE_INFO,
   localizeHref,
   type Locale,
@@ -12,11 +13,14 @@ export function localizedUrl(locale: Locale, path: string): string {
   return localized === "/" ? SITE_URL : `${SITE_URL}${localized}`;
 }
 
-/** `hreflang` map for a page that exists in every locale. */
+/** `hreflang` map of the locales a page exists in. */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     ...Object.fromEntries(
-      ALL_LOCALES.map((l) => [LOCALE_INFO[l].lang, localizedUrl(l, path)]),
+      ALL_LOCALES.filter((l) => hasTranslation(l, path)).map((l) => [
+        LOCALE_INFO[l].lang,
+        localizedUrl(l, path),
+      ]),
     ),
     "x-default": localizedUrl("en", path),
   };

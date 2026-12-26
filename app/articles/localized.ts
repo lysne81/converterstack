@@ -1,0 +1,39 @@
+import type { Locale } from "../lib/i18n/config";
+import {
+  getArticle,
+  getPublishedArticles,
+  type ArticleDefinition,
+} from "./articles";
+import { NB_ARTICLES } from "./translations/nb";
+import type { ArticleTranslation } from "./translations/types";
+
+const TRANSLATIONS: Partial<Record<Locale, Record<string, ArticleTranslation>>> = {
+  nb: NB_ARTICLES,
+};
+
+export type LocalizedArticle = ArticleDefinition & {
+  /** The language the text is in: English when there is no translation. */
+  locale: Locale;
+};
+
+export function localizeArticle(
+  article: ArticleDefinition,
+  locale: Locale,
+): LocalizedArticle {
+  const translation = TRANSLATIONS[locale]?.[article.slug];
+  return translation
+    ? { ...article, ...translation, locale }
+    : { ...article, locale: "en" };
+}
+
+export function getLocalizedArticle(
+  slug: string,
+  locale: Locale,
+): LocalizedArticle | undefined {
+  const article = getArticle(slug);
+  return article && localizeArticle(article, locale);
+}
+
+export function getLocalizedArticles(locale: Locale): LocalizedArticle[] {
+  return getPublishedArticles().map((article) => localizeArticle(article, locale));
+}

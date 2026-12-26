@@ -6,8 +6,8 @@ import { useEffect, useRef } from "react";
 import { useI18n } from "../lib/i18n/client";
 import {
   ALL_LOCALES,
+  hasTranslation,
   LOCALE_INFO,
-  LOCALIZED_PATHS,
   localizeHref,
   stripLocale,
   type Locale,
@@ -29,8 +29,6 @@ function Flag({ locale }: { locale: Locale }) {
 export default function LanguageSwitcher() {
   const { locale, t } = useI18n();
   const path = stripLocale(usePathname());
-  // English-only pages send the visitor to the chosen language's front page.
-  const target = LOCALIZED_PATHS.includes(path) ? path : "/";
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -60,9 +58,10 @@ export default function LanguageSwitcher() {
       </summary>
       <ul className="absolute end-0 top-12 z-30 w-44 rounded-lg border border-black/10 bg-white p-1 shadow-lg dark:border-white/15 dark:bg-zinc-900">
         {ALL_LOCALES.map((option) => (
+          // Untranslated pages send the visitor to the chosen language's front page.
           <li key={option}>
             <Link
-              href={localizeHref(option, target)}
+              href={localizeHref(option, hasTranslation(option, path) ? path : "/")}
               hrefLang={LOCALE_INFO[option].lang}
               lang={LOCALE_INFO[option].lang}
               aria-current={option === locale ? "true" : undefined}

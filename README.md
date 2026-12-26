@@ -32,11 +32,12 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Languages
 
-English is served at `/`. German, French, Norwegian, Japanese, Chinese and Arabic are served under `/de`, `/fr`, `/nb`, `/ja`, `/zh` and `/ar`. Only the UI of the main pages is translated; unit-pair pages, articles and definitions are English.
+English is served at `/`. German, French, Norwegian, Japanese, Chinese and Arabic are served under `/de`, `/fr`, `/nb`, `/ja`, `/zh` and `/ar`. The main pages and some articles are translated; unit-pair pages and definitions are English.
 
 - **Add a string:** add it to a file in `app/lib/i18n/messages/` (the key is the English text, the values are in the order de, fr, nb, ja, zh, ar), then use `t("…")`.
 - **Add a language:** add it in `app/lib/i18n/config.ts` and add its translation to every message. TypeScript reports missing ones.
 - **Add a localized page:** put the body in `app/views/`, add routes under `app/(en)/` and `app/[slug]/`, and add the path to `LOCALIZED_PATHS`.
+- **Translate an article:** add its slug in `app/lib/i18n/translatedArticles.ts`, then add the text in `app/articles/translations/<locale>.tsx`. A new locale file must also be registered in `app/articles/localized.ts`.
 
 ## Contributing
 

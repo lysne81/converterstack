@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { Locale } from "../../lib/i18n/config";
+import { getT } from "../../lib/i18n/server";
 import type { ReactNode } from "react";
 
 export function ArticleSection({
@@ -85,11 +87,17 @@ export type ArticleFaqItem = {
  * content and the structured data always match (a requirement for FAQPage
  * rich results).
  */
-export function ArticleFAQ({ items }: { items: ArticleFaqItem[] }) {
+export function ArticleFAQ({
+  items,
+  locale = "en",
+}: {
+  items: ArticleFaqItem[];
+  locale?: Locale;
+}) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-xl font-semibold tracking-tight">
-        Frequently asked questions
+        {getT(locale)("Frequently asked questions")}
       </h2>
       <dl className="flex flex-col gap-4">
         {items.map((item) => (

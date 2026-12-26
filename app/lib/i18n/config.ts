@@ -1,4 +1,5 @@
 import type { MessageKey } from "./messages";
+import { TRANSLATED_ARTICLES } from "./translatedArticles";
 
 /** Translated locales. The order matches the tuples in ./messages. */
 export const LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
@@ -21,7 +22,7 @@ export const LOCALE_INFO: Record<
   ar: { name: "العربية", lang: "ar", intl: "ar-u-nu-latn", dir: "rtl", og: "ar_AR", flag: "sa" },
 };
 
-/** Pages that exist in every locale. Everything else is English only. */
+/** Pages that exist in every locale. Articles depend on TRANSLATED_ARTICLES; the rest is English only. */
 export const LOCALIZED_PATHS: readonly string[] = [
   "/",
   "/browse",
@@ -36,11 +37,24 @@ export function isLocale(value: string): value is (typeof LOCALES)[number] {
   return (LOCALES as readonly string[]).includes(value);
 }
 
+/** Locales that have at least one translated article, and so an article index. */
+export function articleLocales(): (keyof typeof TRANSLATED_ARTICLES)[] {
+  return Object.keys(TRANSLATED_ARTICLES) as (keyof typeof TRANSLATED_ARTICLES)[];
+}
+
+export function hasTranslation(locale: Locale, path: string): boolean {
+  if (locale === "en" || LOCALIZED_PATHS.includes(path)) return true;
+  const slugs: readonly string[] | undefined =
+    TRANSLATED_ARTICLES[locale as keyof typeof TRANSLATED_ARTICLES];
+  if (!slugs) return false;
+  return path === "/articles" || slugs.some((slug) => path === `/articles/${slug}`);
+}
+
 /** `/browse` → `/de/browse`. Paths without a translation are returned as is. */
 export function localizeHref(locale: Locale, href: string): string {
   if (locale === "en") return href;
   const [, path, suffix] = /^([^?#]*)(.*)$/.exec(href)!;
-  if (!LOCALIZED_PATHS.includes(path)) return href;
+  if (!hasTranslation(locale, path)) return href;
   return `/${locale}${path === "/" ? "" : path}${suffix}`;
 }
 

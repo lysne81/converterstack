@@ -14,6 +14,7 @@ import {
   DefinitionTableHeadCell,
   DefinitionTableRow,
 } from "../components/definitions/DefinitionTable";
+import type { MessageKey } from "../lib/i18n/messages";
 import { parseSlug } from "../lib/units";
 
 export type ArticleStatus = "draft" | "published";
@@ -31,7 +32,7 @@ export type ArticleCategory =
   | "speed"
   | "general";
 
-export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategory, string> = {
+export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategory, MessageKey> = {
   time: "Time & time zones",
   temperature: "Temperature",
   "measurement-systems": "Measurement systems",
