@@ -9,6 +9,7 @@ import { DE_ARTICLES } from "./translations/de";
 import { FR_ARTICLES } from "./translations/fr";
 import { JA_ARTICLES } from "./translations/ja";
 import { ZH_ARTICLES } from "./translations/zh";
+import { AR_ARTICLES } from "./translations/ar";
 import type { ArticleTranslation } from "./translations/types";
 
 const TRANSLATIONS: Partial<Record<Locale, Record<string, ArticleTranslation>>> = {
@@ -17,6 +18,7 @@ const TRANSLATIONS: Partial<Record<Locale, Record<string, ArticleTranslation>>> 
   fr: FR_ARTICLES,
   ja: JA_ARTICLES,
   zh: ZH_ARTICLES,
+  ar: AR_ARTICLES,
 };
 
 export type LocalizedArticle = ArticleDefinition & {
