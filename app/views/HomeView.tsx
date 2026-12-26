@@ -14,7 +14,7 @@ export function homeMetadata(locale: Locale): Metadata {
   return {
     ...pageMetadata(locale, "/", {
       description: t(
-        "ConverterStack is a fast, free converter for length, mass, temperature and more, plus live exchange rates and time zones. Convert instantly as you type, copy results, and switch between light and dark mode.",
+        "ConverterStack is a fast, free converter for length, mass, temperature and more, plus daily exchange rates and time zones. Convert instantly as you type, copy results, and switch between light and dark mode.",
       ),
       shareTitle: title,
     }),

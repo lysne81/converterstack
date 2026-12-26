@@ -40,7 +40,7 @@ const FAQ: FaqEntry[] = [
   {
     question: "Does merging reduce the quality of my PDFs?",
     answer:
-      "No. Pages are copied into the new document as they are, not re-rendered, so text stays sharp and selectable, and links and vector graphics are kept.",
+      "No. Pages are copied into the new document as they are, not re-rendered, so text stays selectable and vector graphics stay sharp. Links that jump between pages may not work after merging.",
   },
   {
     question: "What if my PDFs have different page sizes?",

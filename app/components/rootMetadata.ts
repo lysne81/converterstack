@@ -8,7 +8,7 @@ export const rootMetadata: Metadata = {
     template: "%s · ConverterStack",
   },
   description:
-    "ConverterStack is a fast, free converter for length, mass, temperature and more, plus live exchange rates and time zones. Convert instantly as you type, copy results, and switch between light and dark mode.",
+    "ConverterStack is a fast, free converter for length, mass, temperature and more, plus daily exchange rates and time zones. Convert instantly as you type, copy results, and switch between light and dark mode.",
   applicationName: "ConverterStack",
   keywords: [
     "unit converter",
@@ -26,14 +26,14 @@ export const rootMetadata: Metadata = {
     url: SITE_URL,
     title: "ConverterStack — Unit, Exchange Rate & Time Zone Converter",
     description:
-      "Free converters for units, live exchange rates, time zones and files. File conversions run entirely in your browser — nothing is ever uploaded.",
+      "Free converters for units, daily exchange rates, time zones and files. File conversions run entirely in your browser — nothing is ever uploaded.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary",
     title: "ConverterStack — Unit, Exchange Rate & Time Zone Converter",
     description:
-      "Free converters for units, live exchange rates, time zones and files. File conversions run entirely in your browser — nothing is ever uploaded.",
+      "Free converters for units, daily exchange rates, time zones and files. File conversions run entirely in your browser — nothing is ever uploaded.",
     images: [OG_IMAGE.url],
   },
 };

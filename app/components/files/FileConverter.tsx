@@ -621,7 +621,7 @@ export default function FileConverter({
             // the Convert button.
             count(readyCount, "{n} file added. Press Convert to start.", "{n} files added. Press Convert to start.")
           : [
-              count(queuedCount, "{done} of {n} file converted to {to}.", "{done} of {n} files converted to {to}.", { done: doneCount, to: to.label }),
+              t("Converted to {to}: {done} of {n}.", { n: queuedCount, done: doneCount, to: to.label }),
               // Promising download links when nothing succeeded (everything
               // was cancelled) would send a screen-reader user looking for
               // controls that are not there.
@@ -1007,13 +1007,10 @@ export default function FileConverter({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
+            aria-label={t("Choose files to convert from {from} to {to}", { from: from.label, to: to.label })}
             className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             {t("Choose files")}
-            <span className="sr-only">
-              {" "}
-              {t("to convert from {from} to {to}", { from: from.label, to: to.label })}
-            </span>
           </button>
           <p
             id={privacyHintId}
@@ -1293,11 +1290,12 @@ export default function FileConverter({
               </button>
             )}
             <button
+              aria-label={t("Clear the file list")}
               type="button"
               onClick={clearItems}
               className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.08]"
             >
-              {t("Clear")}<span className="sr-only"> {t("the file list")}</span>
+              {t("Clear")}
             </button>
           </div>
         </div>

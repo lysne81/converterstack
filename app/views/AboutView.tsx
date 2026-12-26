@@ -33,10 +33,10 @@ export default function AboutView({ locale }: { locale: Locale }) {
 
                 <div className="flex flex-col gap-4 text-zinc-600 dark:text-zinc-400">
                     <p>
-                        {t("ConverterStack is a simple, fast collection of converters. The goal is to cover as many things you might need to convert as possible, and make them easily accessible. Every conversion is ran completely in the browser, file conversions included.")}
+                        {t("ConverterStack is a simple, fast collection of converters. The goal is to cover as many things you might need to convert as possible, and make them easily accessible. Every conversion runs completely in the browser, file conversions included.")}
                     </p>
                     <p>
-                        {t("No sign-ups, no clutter, no fuzz. Pick your units, type a value, and get the answer instantly.")}
+                        {t("No sign-ups, no clutter, no fuss. Pick your units, type a value, and get the answer instantly.")}
                     </p>
                     <p>
                         {withLink(
@@ -73,14 +73,14 @@ export default function AboutView({ locale }: { locale: Locale }) {
                     <section id="how-it-works-timezone" className="flex scroll-mt-6 flex-col gap-2">
                         <SectionHeading>{t("Time zone converter")}</SectionHeading>
                         <p className="text-zinc-600 dark:text-zinc-400">
-                            {t("Each time zone here is modelled as a fixed offset from UTC. This intentionally ignores daylight saving time changes, so the offset for a given zone never shifts depending on the date — it stays a simple, predictable calculator. Converting a time is just adding the difference between the two offsets to the time you entered, done locally with no server involved.")}
+                            {t("Cities use today’s UTC offset, including any daylight saving time, while zones defined as a fixed offset never change. There is no date setting, so to convert a time on another date, check the offsets for that date. The calculation runs in your browser with no server involved.")}
                         </p>
                     </section>
 
                     <section id="how-it-works-exchangerate" className="flex scroll-mt-6 flex-col gap-2">
                         <SectionHeading>{t("Exchange rate converter")}</SectionHeading>
                         <p className="text-zinc-600 dark:text-zinc-400">
-                            {t("Currency values cannot be computed from a fixed formula — they depend on real-world markets, so a starting number has to come from somewhere. Exchange rates are fetched once a day from a currency data provider and published as part of the site, so the rate you see is at most a day old. Once those rates are loaded, converting between any two currencies is ordinary multiplication and division, done in your browser.")}
+                            {t("Currency values cannot be computed from a fixed formula — they depend on real-world markets, so a starting number has to come from somewhere. Exchange rates are fetched once a day from a currency data provider and published as part of the site. New rates appear on working days, so check the date shown next to the rate. Once those rates are loaded, converting between any two currencies is ordinary multiplication and division, done in your browser.")}
                         </p>
                     </section>
 

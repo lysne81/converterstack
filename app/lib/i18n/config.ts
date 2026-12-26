@@ -1,8 +1,13 @@
 import type { MessageKey } from "./messages";
 import { TRANSLATED_ARTICLES } from "./translatedArticles";
 
-/** Translated locales. The order matches the tuples in ./messages. */
-export const LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
+/** Locales translated in the shared message tables. The order matches their tuples. */
+export const TABLE_LOCALES = ["de", "fr", "nb", "ja", "zh", "ar"] as const;
+
+/** Locales with a dictionary of their own in ./messages/locales. */
+export const FILE_LOCALES = ["es", "es-ar", "it", "ru", "pt", "pt-br", "hi"] as const;
+
+export const LOCALES = [...TABLE_LOCALES, ...FILE_LOCALES] as const;
 
 export type Locale = "en" | (typeof LOCALES)[number];
 
@@ -20,6 +25,13 @@ export const LOCALE_INFO: Record<
   zh: { name: "简体中文", lang: "zh-Hans", intl: "zh-CN", dir: "ltr", og: "zh_CN", flag: "cn" },
   // Latin digits, to match what number inputs accept.
   ar: { name: "العربية", lang: "ar", intl: "ar-u-nu-latn", dir: "rtl", og: "ar_AR", flag: "sa" },
+  es: { name: "Español (España)", lang: "es", intl: "es-ES", dir: "ltr", og: "es_ES", flag: "es" },
+  "es-ar": { name: "Español (Argentina)", lang: "es-AR", intl: "es-AR", dir: "ltr", og: "es_AR", flag: "ar" },
+  it: { name: "Italiano", lang: "it", intl: "it-IT", dir: "ltr", og: "it_IT", flag: "it" },
+  ru: { name: "Русский", lang: "ru", intl: "ru-RU", dir: "ltr", og: "ru_RU", flag: "ru" },
+  pt: { name: "Português (Portugal)", lang: "pt", intl: "pt-PT", dir: "ltr", og: "pt_PT", flag: "pt" },
+  "pt-br": { name: "Português (Brasil)", lang: "pt-BR", intl: "pt-BR", dir: "ltr", og: "pt_BR", flag: "br" },
+  hi: { name: "हिन्दी", lang: "hi", intl: "hi-IN", dir: "ltr", og: "hi_IN", flag: "in" },
 };
 
 /** Pages that exist in every locale. Articles depend on TRANSLATED_ARTICLES; the rest is English only. */
