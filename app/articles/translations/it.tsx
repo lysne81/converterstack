@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "Che cos’è l’UTC?",
-    "answer": "L’UTC (Tempo Coordinato Universale) è lo standard mondiale che ha sostituito il GMT come base dell’ora civile. Ogni fuso è uno scarto fisso, come UTC−5 o UTC+9, che cambia di un’ora dove vige l’ora legale."
+    "answer": "L’UTC (tempo universale coordinato) è il riferimento mondiale che ha sostituito il GMT come base dell’ora civile. L’ora standard di ogni fuso è definita come scarto rispetto all’UTC, per esempio UTC−5 o UTC+9, e i fusi con l’ora legale di norma spostano le lancette avanti di un’ora per parte dell’anno."
   },
   {
     "question": "Perché i fusi seguono le frontiere e non linee rette?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Tutti i Paesi usano l’ora legale?",
-    "answer": "No. La usano quasi tutta l’Europa e il Nord America, ma non la maggior parte di Africa e Asia. Variano anche le date e alcune zone, come l’Arizona, ne sono escluse."
+    "answer": "No. La maggior parte di Europa e Nord America la adotta, mentre la maggior parte dei Paesi di Africa e Asia no. Le date variano e alcune regioni non aderiscono, come gran parte dell’Arizona negli Stati Uniti (la Nazione Navajo invece la adotta)."
   },
   {
     "question": "Perché la differenza tra due città cambia durante l’anno?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Chi ha deciso dove si trovano i fusi orari?",
-    "answer": "Il quadro attuale risale alla Conferenza del meridiano del 1884 a Washington, dove 25 nazioni scelsero il meridiano di Greenwich come riferimento. I singoli Paesi hanno poi modificato confini e regole sull’ora legale."
+    "answer": "Il quadro risale alla Conferenza internazionale dei meridiani del 1884 a Washington, con delegati di 25 Paesi, che raccomandò Greenwich come meridiano fondamentale. Non stabilì i fusi attuali: i Paesi li adottarono singolarmente e da allora hanno modificato confini e regole dell’ora legale."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Perché l’acqua gela a 32 °F e non a 0 °F?",
-    "answer": "Fahrenheit basò la scala su una salamoia (0 °F) e sulla temperatura corporea (in origine circa 96 °F). I 32 °F e 212 °F dell’acqua ne sono conseguenza, mentre Celsius scelse 0 e 100."
+    "answer": "Fahrenheit basò la sua scala su una salamoia di laboratorio (0 °F) e sulla temperatura corporea (inizialmente fissata intorno a 96 °F), così congelamento ed ebollizione dell’acqua caddero a 32 °F e 212 °F. Celsius invece partì dall’acqua: all’inizio 0 per l’ebollizione e 100 per il congelamento, poi invertiti."
   },
   {
     "question": "Esiste una temperatura uguale in Celsius e Fahrenheit?",
@@ -64,7 +64,7 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Gli Stati Uniti hanno provato a passare al metrico?",
-    "answer": "Sì. La legge del 1975 lo dichiarò preferito e incoraggiò una conversione volontaria, senza scadenze né obblighi, e l’iniziativa si spense. Il metrico è lo standard in scienza, medicina, esercito ed export."
+    "answer": "Sì. Il Metric Conversion Act del 1975 avviò una conversione volontaria senza scadenze, in gran parte arenatasi. Un emendamento del 1988 ha reso il sistema metrico il sistema preferito per il commercio. È già lo standard nella scienza, nella medicina, nell’esercito e nell’industria dell’export."
   },
   {
     "question": "Quali sono le unità di base del sistema metrico?",
@@ -79,7 +79,7 @@ const MI_FAQ: ArticleFaqItem[] = [
 const BK_FAQ: ArticleFaqItem[] = [
   {
     "question": "Quanti grammi ci sono in una tazza?",
-    "answer": "Dipende dall’ingrediente. Una tazza USA di farina pesa circa 120–125 g, di zucchero circa 200 g e di acqua quasi esattamente 240 g."
+    "answer": "Dipende dall’ingrediente, perché la tazza misura il volume e il grammo la massa. Una tazza USA di farina pesa circa 120–125 g, una di zucchero circa 200 g e una d’acqua circa 237 g."
   },
   {
     "question": "Quanti cucchiai ci sono in una tazza?",
@@ -87,7 +87,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "La tazza USA è uguale a quella metrica?",
-    "answer": "No. Quella USA è di 240 ml, quella metrica di Australia, Nuova Zelanda e Regno Unito di 250 ml: poco in cucina, rilevante nei dolci di precisione."
+    "answer": "No. La tazza usata comunemente negli USA è di circa 237 ml (arrotondati a 240 ml sulle etichette nutrizionali), mentre la tazza metrica di Australia, Nuova Zelanda e di alcune ricette britanniche è di 250 ml, circa il 6% in più. Nella cucina di tutti i giorni conta poco, nella pasticceria di precisione sì."
   },
   {
     "question": "Perché i professionisti pesano invece di usare le tazze?",
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Perché nella vita quotidiana chili e libbre indicano il peso?",
-    "answer": "Perché la gravità terrestre è quasi costante e massa e peso sono proporzionali, anche se il chilogrammo misura la massa e la libbra-forza il peso."
+    "answer": "Sulla superficie terrestre la gravità è quasi costante, quindi il peso è proporzionale alla massa. Chilogrammo e libbra (lb) misurano entrambi la massa, che nel linguaggio comune chiamiamo peso. La libbra-forza (lbf), come il newton, è un’unità distinta che misura la forza."
   }
 ];
 
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Che cos’è un pascal, in breve?",
-    "answer": "L’unità di pressione del SI: un newton su un metro quadrato. È molto piccola, perciò si usano ettopascal, chilopascal o megapascal."
+    "answer": "L’unità SI della pressione: un newton su un metro quadrato. È molto piccola, perciò il meteo usa di solito l’ettopascal (hPa), o il kilopascal (kPa) in alcuni Paesi, e l’ingegneria spesso il megapascal (MPa)."
   },
   {
     "question": "Che pressione devono avere i miei pneumatici?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Perché navi e aerei usano i nodi e non le mph?",
-    "answer": "Un nodo è un miglio nautico all’ora, e un miglio nautico corrisponde a un primo di latitudine: la velocità si lega direttamente alla posizione sulla carta."
+    "answer": "Un nodo è un miglio nautico all’ora, e un miglio nautico è vicino a un primo di latitudine. Così la velocità si collega facilmente alle posizioni sulla carta nautica, e per questo l’uso è rimasto in mare e in volo."
   },
   {
     "question": "Quante mph è un nodo?",
-    "answer": "Circa 1,15 mph (1,852 km/h)."
+    "answer": "Circa 1,15 mph, ovvero esattamente 1,852 km/h."
   },
   {
     "question": "Perché il Regno Unito usa le mph su strada ma il metrico altrove?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Che differenza c’è tra miglio nautico e terrestre?",
-    "answer": "Il miglio nautico (circa 1,852 km) è più lungo di quello terrestre (circa 1,609 km). Il primo si basa sulla circonferenza della Terra, il secondo su antiche misure romane e inglesi."
+    "answer": "Il miglio nautico (esattamente 1.852 m) è più lungo del miglio terrestre (circa 1,609 km). Il primo si basa sulla circonferenza della Terra, il secondo su antiche misure agrarie romane e inglesi."
   }
 ];
 
@@ -239,13 +239,13 @@ export const IT_ARTICLES: TranslationsFor<"it"> = {
 
 <ArticleSection title={"Che cos’è un fuso orario e perché serve?"}>
 <ArticleSubsection title={"L’ora solare locale"}>
-<p>{"Per gran parte della storia l’ora è stata locale. Le città regolavano gli orologi sul sole: quando era al culmine, suonava mezzogiorno. Questa ora solare media bastava in una società agricola in cui si viaggiava lentamente e pochi minuti di differenza tra paesi non contavano."}</p>
+<p>{"Per gran parte della storia l’ora è stata locale. Ogni città regolava l’orologio sul sole: quando era nel punto più alto (mezzogiorno solare), scoccavano le dodici. Questa ora solare locale andava bene per società agricole in cui si viaggiava lentamente e pochi minuti di differenza tra due città non contavano."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Il problema delle ferrovie"}>
 <p>{"Le ferrovie cambiarono tutto. I treni percorrevano distanze tali che gli orari basati sul mezzogiorno di ogni stazione divennero impraticabili. Nell’Ottocento le compagnie statunitensi usavano decine di ore «ufficiali» diverse, causando confusione e talvolta scontri."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Il meridiano di Greenwich e l’UTC"}>
-<p>{"La soluzione fu creare fusi standard. Alla Conferenza internazionale del meridiano di Washington del 1884, i rappresentanti di 25 nazioni concordarono che il meridiano fondamentale (0°) passasse per l’osservatorio di Greenwich. Il globo fu diviso in 24 spicchi di 15 gradi, distanziati di un’ora. Quel riferimento, il Tempo medio di Greenwich (GMT), è oggi l’UTC. Ogni fuso si può esprimere come scarto, per esempio UTC−5 o UTC+9."}</p>
+<p>{"La soluzione furono i fusi standardizzati. Alla Conferenza internazionale dei meridiani del 1884 a Washington parteciparono delegati di 25 Paesi; fu raccomandato Greenwich, in Inghilterra, come meridiano fondamentale (0°). In teoria il globo si divide in 24 fasce di 15 gradi distanti un’ora, ma i governi adottarono i fusi ufficiali singolarmente. Oggi gli scarti si esprimono rispetto all’UTC, che è succeduto al tempo medio di Greenwich (GMT) come riferimento, per esempio UTC−5 o UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -253,7 +253,7 @@ export const IT_ARTICLES: TranslationsFor<"it"> = {
 <p>{"I fusi sono definiti dalla longitudine, le linee che uniscono i poli, non dalla latitudine."}</p>
 <ul className="list-disc space-y-1 ps-5">
 <li><strong>{"Perché contano est e ovest:"}</strong>{" la Terra ruota da ovest a est, quindi il sole sembra sorgere a est. Poiché longitudini diverse si rivolgono al sole in momenti diversi, quando a Londra è mezzogiorno a New York è l’alba e a Tokyo è sera. Per questo un volo verso est o ovest (New York–Londra) provoca il jet lag, uno quasi nord-sud (New York–Bogotá) no."}</li>
-<li><strong>{"Perché nord e sud non contano:"}</strong>{" la latitudine determina il clima e la durata del giorno, non l’ora. Tutti i punti dello stesso meridiano, dall’Artico ai tropici, vivono lo stesso momento della giornata."}</li>
+<li><strong>{"Perché nord e sud non contano:"}</strong>{" La latitudine influisce sul clima e sulla durata del giorno, ma non sull’ora solare. I luoghi sullo stesso meridiano, dall’Artico ai tropici, hanno all’incirca la stessa ora solare, ma non necessariamente la stessa ora ufficiale, la stessa luce o la stessa alba."}</li>
 </ul>
 </ArticleSection>
 
@@ -263,7 +263,7 @@ export const IT_ARTICLES: TranslationsFor<"it"> = {
 
 <ArticleSection title={"Che cos’è l’ora legale e perché esiste"}>
 <ArticleSubsection title={"Di che cosa si tratta"}>
-<p>{"Si spostano avanti di un’ora le lancette nei mesi caldi e indietro in autunno. Mentre è in vigore, lo scarto dall’UTC è maggiore di un’ora rispetto all’ora solare."}</p>
+<p>{"Si spostano avanti di un’ora le lancette nei mesi caldi e indietro in autunno. Mentre è in vigore, lo scarto rispetto all’UTC è di norma un’ora maggiore rispetto a quello dell’ora standard."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Perché fu introdotta"}>
 <p>{"Si dice spesso che fu pensata per gli agricoltori, ma questi si sono storicamente opposti, perché il bestiame segue il sole. Si diffuse durante la Prima guerra mondiale, adottata per prima dalla Germania e dai suoi alleati per risparmiare carbone spostando un’ora di luce dalla mattina alla sera. In seguito fu giustificata con il commercio, le attività all’aperto e la sicurezza stradale."}</p>
@@ -274,7 +274,7 @@ export const IT_ARTICLES: TranslationsFor<"it"> = {
 <li>{"La maggior parte dei Paesi europei e nordamericani la adotta."}</li>
 <li>{"La maggior parte di quelli africani e asiatici no."}</li>
 <li>{"Le date del cambio differiscono: Stati Uniti e UE non spostano gli orologi la stessa settimana."}</li>
-<li>{"Alcune zone non la applicano affatto (l’Arizona, per esempio)."}</li>
+<li>{"Alcune regioni non aderiscono (per esempio gran parte dell’Arizona negli Stati Uniti)."}</li>
 </ul>
 <p>{"La differenza tra due luoghi può quindi variare nell’anno. Tra New York e Londra di solito è di 5 ore, ma scende a 4 per alcune settimane in primavera, perché gli Stati Uniti cambiano prima."}</p>
 </ArticleSubsection>
@@ -283,14 +283,14 @@ export const IT_ARTICLES: TranslationsFor<"it"> = {
 <ArticleFAQ locale="it" items={TZ_FAQ} />
 
 <ArticleCallout title={"Cercare un fuso o le date dell’ora legale"}>
-<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definizione di ora legale"}</Link>{" riporta le date esatte di ogni regione (in inglese). L’"}<Link href="/definitions/timezones" className="underline">{"elenco completo dei fusi"}</Link>{" mostra lo scarto UTC di ciascuno."}</p>
+<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definizione di ora legale"}</Link>{" riporta le regole e le date abituali del cambio per alcune regioni (in inglese). L’"}<Link href="/definitions/timezones" className="underline">{"elenco completo dei fusi orari"}</Link>{" indica lo scarto UTC di ogni fuso (in inglese)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="it"
 href="/timezone"
 title={"Convertitore di fusi orari"}
-description={"Converti un orario tra due fusi, con l’ora legale applicata automaticamente."}
+description={"Converti un orario tra due fusi con gli scarti di oggi, ora legale compresa."}
 />
 </>
     ),
@@ -343,14 +343,14 @@ description={"Converti temperature tra Celsius e Fahrenheit."}
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Quasi tutti i Paesi adottano ufficialmente il sistema metrico (Sistema internazionale di unità, SI). L’eccezione più nota sono gli Stati Uniti, che usano ancora miglia, libbre e Fahrenheit ogni giorno, nonostante il metrico sia il sistema ufficialmente preferito dal 1975."}</p>
+<p>{"Quasi tutti i Paesi usano ufficialmente il sistema metrico (Sistema internazionale di unità di misura, SI). L’eccezione più nota sono gli Stati Uniti, dove miglia, libbre e gradi Fahrenheit restano di uso quotidiano, benché una legge del 1988 abbia reso il sistema metrico quello preferito per il commercio."}</p>
 
 <ArticleSection title={"Da dove viene il sistema imperiale"}>
 <p>{"Pollici, piedi, miglia, libbre e once si sono evoluti nei secoli da misure romane, anglosassoni e medievali, spesso legate a riferimenti quotidiani come la lunghezza di un piede. La Gran Bretagna le formalizzò nel 1824. Gli Stati Uniti ereditarono versioni precedenti di epoca coloniale e le hanno in gran parte mantenute, anche dopo il passaggio del Regno Unito al metrico."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Perché gli Stati Uniti non sono passati al metrico"}>
-<p>{"Il Metric Conversion Act del 1975 dichiarò il sistema metrico preferito per il commercio e creò un comitato per coordinare una conversione volontaria. A differenza di altri Paesi non fissò scadenze né obblighi, e la resistenza di pubblico e industria, insieme ai costi di sostituire attrezzi, cartelli e norme, fece arenare il progetto negli anni Ottanta."}</p>
+<p>{"Il Metric Conversion Act del 1975 istituì un ente per coordinare una conversione volontaria, senza scadenze né obblighi. La resistenza di cittadini e industria e il costo di sostituire utensili, segnaletica e norme fecero arenare il progetto negli anni Ottanta. Un emendamento del 1988 designò il sistema metrico come preferito per il commercio e ne impose l’uso alle agenzie federali, con eccezioni."}</p>
 <p>{"In pratica gli Stati Uniti usano già ampiamente il metrico in scienza, medicina, esercito e industria d’esportazione, e le confezioni lo riportano. L’imperiale resiste soprattutto nella vita quotidiana: cartelli, ricette, meteo e peso corporeo."}</p>
 </ArticleSection>
 
@@ -386,10 +386,10 @@ description={"Converti distanze tra chilometri e miglia."}
     howTo: {"name":"Come convertire tazze in grammi in pasticceria","steps":[{"name":"Identificare l’ingrediente","text":"Controlla che cosa stai misurando, perché i grammi per tazza variano con la densità (farina, zucchero e burro differiscono)."},{"name":"Usare il fattore dell’ingrediente","text":"Moltiplica le tazze per i grammi a tazza di quell’ingrediente, per esempio circa 120 g per la farina comune."},{"name":"Pesare per la precisione","text":"Usa una bilancia quando contano le proporzioni, perché il volume varia troppo."}]},
     content: (
 <>
-<p>{"Tazze e cucchiai misurano il volume, i grammi il peso: non esiste quindi una conversione universale, dipende dalla densità dell’ingrediente. Una tazza di farina e una di zucchero hanno lo stesso volume ma non lo stesso peso. Per questo le ricette precise, specie in pasticceria, indicano sempre più spesso il peso."}</p>
+<p>{"Tazze e cucchiai misurano il volume, i grammi la massa (chiamata «peso» nelle ricette), quindi non esiste una conversione unica: dipende dalla densità dell’ingrediente. Una tazza di farina e una di zucchero hanno lo stesso volume ma pesano diversamente; per questo le ricette precise, soprattutto di pasticceria, indicano sempre più spesso il peso."}</p>
 
 <ArticleSection title={"Volume e peso in cucina"}>
-<p>{"Le tazze e i cucchiai dosatori (tazze, cucchiai, cucchiaini, once fluide) misurano lo spazio occupato; la bilancia il peso. Per acqua e latte quasi coincidono, avendo densità vicina a 1 g/ml. Per farina, zucchero o burro dipende molto da come si riempie."}</p>
+<p>{"Tazze e cucchiai dosatori misurano lo spazio occupato da un ingrediente; la bilancia da cucina ne misura la massa, di solito in grammi o once. Per acqua e latte i grammi corrispondono circa ai millilitri; non vale per farina, zucchero o olio."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Conversioni comuni"}>
@@ -397,7 +397,7 @@ description={"Converti distanze tra chilometri e miglia."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 tazza USA = 16 cucchiai = 48 cucchiaini"}</li>
 <li>{"1 cucchiaio = 3 cucchiaini"}</li>
-<li>{"1 tazza di acqua ≈ 240 g"}</li>
+<li>{"1 tazza USA d’acqua ≈ 237 g"}</li>
 <li>{"1 tazza di farina (versata a cucchiaiate, non pressata) ≈ 120–125 g"}</li>
 <li>{"1 tazza di zucchero ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Converti distanze tra chilometri e miglia."}
 </ArticleSection>
 
 <ArticleSection title={"Tazza USA e tazza metrica"}>
-<p>{"La tazza USA è di 240 ml. La «tazza metrica» delle ricette australiane, neozelandesi e talvolta britanniche è di 250 ml, circa il 4 % in più. Nella cucina quotidiana conta poco, ma nel pane o nei dolci delicati può farsi sentire."}</p>
+<p>{"La tazza comunemente usata negli USA è di 236,6 ml (le etichette nutrizionali usano 240 ml). La «tazza metrica» delle ricette australiane, neozelandesi e di alcune britanniche è di 250 ml, circa il 6% in più. La differenza conta di rado, ma può incidere su ricette con proporzioni precise, come pane o dolci."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="it" items={BK_FAQ} />
@@ -429,7 +429,7 @@ description={"Converti volumi tra tazze e cucchiai."}
 <p>{"Massa e peso vengono spesso confusi ma sono cose diverse. La massa è la quantità di materia di un oggetto e non cambia con il luogo. Il peso è la forza che la gravità esercita su quella massa, quindi lo stesso oggetto pesa meno sulla Luna che sulla Terra."}</p>
 
 <ArticleSection title={"Perché la distinzione conta di rado"}>
-<p>{"Sulla superficie terrestre la gravità è quasi costante e il peso è proporzionale alla massa. Perciò si possono usare indifferentemente il chilogrammo (unità di massa) e la libbra (usata per massa e forza) per peso corporeo, alimenti o pacchi."}</p>
+<p>{"Sulla superficie terrestre la gravità è quasi costante, quindi il peso è proporzionale alla massa quasi ovunque si viva. Chilogrammo e libbra (lb) misurano entrambi la massa e vanno bene per il peso corporeo, gli alimenti e le spedizioni. La libbra-forza (lbf) è un’unità di forza distinta."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Chilogrammi, libbre e once"}>
@@ -494,7 +494,7 @@ description={"Converti superfici tra acri ed ettari."}
     title: "Cavalli e chilowatt: confrontare la potenza dei motori tra Paesi",
     description: "Come cavalli e chilowatt misurano la potenza, perché le schede europee riportano i chilowatt e perché le diverse definizioni di cavallo danno numeri leggermente diversi.",
     faq: HP_FAQ,
-    howTo: {"name":"Come convertire cavalli in chilowatt","steps":[{"name":"Moltiplicare per 0,746","text":"Moltiplica la potenza in cavalli meccanici (hp) per 0,746."},{"name":"Controllare la definizione usata","text":"Verifica se si tratta di cavalli meccanici, metrici (CV) o elettrici, perché i fattori differiscono leggermente."}]},
+    howTo: {"name":"Come convertire cavalli in chilowatt","steps":[{"name":"Controlla il tipo di cavallo","text":"Verifica se si tratta di cavalli britannici (hp), metrici (PS/CV) o elettrici."},{"name":"Moltiplica per il fattore corrispondente","text":"Usa circa 0,7457 kW per hp, 0,7355 kW per CV metrico ed esattamente 0,746 kW per cavallo elettrico."}]},
     content: (
 <>
 <p>{"Cavalli e chilowatt misurano la potenza, cioè la rapidità con cui si compie un lavoro, non l’energia. Un cavallo meccanico (hp) equivale a circa 0,746 kW. L’unità che vedi negli annunci dipende dal sistema di misura su cui si basano le norme del Paese."}</p>
@@ -657,11 +657,11 @@ description={"Converti pressioni tra bar e PSI."}
 <p>{"La velocità si misura diversamente secondo l’ambito: mph o km/h su strada, nodi nella navigazione marittima e aerea. Un nodo è un miglio nautico all’ora, circa 1,15 mph o 1,852 km/h. Resiste soprattutto per il legame diretto con le carte nautiche."}</p>
 
 <ArticleSection title={"Perché esistono i nodi"}>
-<p>{"Il miglio nautico fu definito in modo che un primo di latitudine fosse un miglio. La distanza è così legata alla posizione sulla carta e la velocità in nodi si traduce senza conversioni in distanza percorsa. Il nome viene da un metodo antico: si filava una cima con dei nodi per un tempo fisso e li si contava."}</p>
+<p>{"Il miglio nautico misura esattamente 1.852 m, circa un primo di latitudine, e collega così la distanza alla posizione sulla carta. La velocità in miglia nautiche all’ora (nodi) si riporta quindi direttamente sulla carta. Il nome deriva da un antico metodo: si filava una cima con nodi per un tempo stabilito."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Perché l’aviazione li conserva"}>
-<p>{"L’aviazione ha ereditato miglio nautico e nodo perché la navigazione a lungo raggio usa lo stesso sistema di latitudine e longitudine. Controllo del traffico, piani di volo e anemometri usano i nodi in tutto il mondo."}</p>
+<p>{"L’aviazione ha ereditato miglio nautico e nodo perché la navigazione a lungo raggio usa lo stesso sistema di latitudine e longitudine. Il controllo del traffico aereo, i piani di volo e gli indicatori di velocità aerodinamica usano generalmente i nodi."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Su strada: mph o km/h"}>

@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "O que é o UTC?",
-    "answer": "O UTC (Tempo Universal Coordenado) é o padrão mundial que substituiu o GMT como base da hora civil. Cada fuso define-se como um desvio fixo, como UTC−5 ou UTC+9, ajustado numa hora onde há hora de verão."
+    "answer": "O UTC (tempo universal coordenado) é a referência mundial que substituiu o GMT como base do horário civil. O horário padrão de cada fuso é definido como um desvio em relação ao UTC, como UTC−5 ou UTC+9, e os fusos com horário de verão costumam adiantar o relógio uma hora durante parte do ano."
   },
   {
     "question": "Por que os fusos seguem as fronteiras em vez de linhas retas?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Todos os países usam a hora de verão?",
-    "answer": "Não. A maior parte da Europa e da América do Norte usa; a maior parte de África e da Ásia não. As datas variam e algumas regiões, como o Arizona, não participam."
+    "answer": "Não. A maior parte da Europa e da América do Norte adota o horário de verão, mas a maioria dos países da África e da Ásia não. As datas variam e algumas regiões ficam de fora, como a maior parte do Arizona, nos EUA (a Nação Navajo o adota)."
   },
   {
     "question": "Por que a diferença horária entre cidades muda durante o ano?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Quem decidiu onde ficam os fusos?",
-    "answer": "O sistema atual vem da conferência de 1884 em Washington, onde 25 países escolheram Greenwich como referência. Depois, cada país foi alterando os limites dos fusos e as regras da hora de verão."
+    "answer": "O enquadramento remonta à Conferência Internacional do Meridiano de 1884, em Washington, com delegados de 25 países, que recomendou Greenwich como meridiano de origem. Não definiu os fusos atuais: cada país adotou os seus e desde então tem ajustado limites e regras da horário de verão."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Por que a água congela a 32 °F e não a 0 °F?",
-    "answer": "Fahrenheit baseou a escala numa salmoura (0 °F) e na temperatura do corpo (inicialmente cerca de 96 °F). Os 32 °F e 212 °F da água foram uma consequência, enquanto Celsius usou a água diretamente para 0 e 100."
+    "answer": "Fahrenheit construiu sua escala com uma salmoura de laboratório (0 °F) e a temperatura do corpo (inicialmente fixada em cerca de 96 °F), e por isso o congelamento e a ebulição da água caíram em 32 °F e 212 °F. Celsius, ao contrário, partiu da água: primeiro 0 para a ebulição e 100 para o congelamento, depois invertidos."
   },
   {
     "question": "Há uma temperatura igual em Celsius e Fahrenheit?",
@@ -64,11 +64,11 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Os EUA alguma vez tentaram adotar o sistema métrico?",
-    "answer": "Sim. A lei de 1975 tornou-o preferido e incentivou a conversão voluntária sem prazos nem obrigação, e estagnou. Na ciência, medicina, defesa e exportação, o métrico é o padrão."
+    "answer": "Sim. A lei da conversão métrica de 1975 organizou uma mudança voluntária sem prazos, que em grande parte estagnou. Uma emenda de 1988 tornou o sistema métrico o preferencial para o comércio. Já é a norma na ciência, na medicina, nas Forças Armadas e na indústria exportadora."
   },
   {
     "question": "Quais são as unidades base do sistema métrico?",
-    "answer": "O SI define sete: metro, quilograma, segundo, ampere, kelvin, mole e candela. As restantes derivam destas."
+    "answer": "O SI define sete: metro, quilograma, segundo, ampere, kelvin, mol e candela. As restantes derivam destas."
   },
   {
     "question": "O sistema imperial é menos preciso?",
@@ -78,8 +78,8 @@ const MI_FAQ: ArticleFaqItem[] = [
 
 const BK_FAQ: ArticleFaqItem[] = [
   {
-    "question": "Quantas gramas tem uma xícara?",
-    "answer": "Depende do ingrediente. Uma xícara americana de farinha pesa cerca de 120–125 g, de açúcar cerca de 200 g e de água quase exatamente 240 g."
+    "question": "Quantos gramas tem uma xícara?",
+    "answer": "Depende do ingrediente, porque a xícara mede volume e o grama mede massa. Uma xícara americana de farinha pesa cerca de 120–125 g, uma de açúcar cerca de 200 g e uma de água cerca de 237 g."
   },
   {
     "question": "Quantas colheres de sopa há numa xícara?",
@@ -87,10 +87,10 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "A xícara americana é igual à métrica?",
-    "answer": "Não. A americana tem 240 ml e a métrica usada na Austrália, Nova Zelândia e Reino Unido tem 250 ml: pouco na cozinha corrente, relevante na pastelaria precisa."
+    "answer": "Não. A xícara usual dos EUA tem cerca de 237 ml (arredondados para 240 ml nos rótulos nutricionais), enquanto a xícara métrica da Austrália, da Nova Zelândia e de algumas receitas britânicas tem 250 ml, cerca de 6% a mais. Na cozinha do dia a dia isso raramente importa, mas na confeitaria de precisão pode importar."
   },
   {
-    "question": "Por que os pasteleiros profissionais pesam em vez de usar xícaras?",
+    "question": "Por que os confeiteiros profissionais pesam em vez de usar xícaras?",
     "answer": "O volume varia com a forma de encher a xícara, e a mesma receita pode dar resultados diferentes. Pesar elimina essa variação."
   }
 ];
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Por que no dia a dia chamamos quilogramas e libras de peso?",
-    "answer": "Porque a gravidade da Terra é quase constante e massa e peso são proporcionais, embora o quilograma meça massa e a libra-força meça peso."
+    "answer": "Na superfície da Terra a gravidade é quase constante, por isso o peso é proporcional à massa. O quilograma e a libra (lb) medem massa, a que na linguagem corrente chamamos peso. A libra-força (lbf), tal como o newton, é outra unidade, que mede força."
   }
 ];
 
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "O que é um pascal, em termos simples?",
-    "answer": "A unidade SI de pressão: um newton de força sobre um metro quadrado. É muito pequena, por isso usam-se hecto, quilo e megapascais."
+    "answer": "A unidade SI de pressão: um newton sobre um metro quadrado. É muito pequena, por isso a meteorologia usa normalmente hectopascais (hPa), ou quilopascais (kPa) em alguns países, e a engenharia usa muitas vezes megapascais (MPa)."
   },
   {
     "question": "Que pressão devem ter os pneus?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Por que navios e aviões usam nós em vez de mph?",
-    "answer": "Um nó é uma milha náutica por hora e a milha náutica corresponde a um minuto de latitude, o que liga a velocidade à posição na carta."
+    "answer": "Um nó é uma milha náutica por hora, e uma milha náutica é próxima de um minuto de latitude. Assim, a velocidade se relaciona facilmente com posições na carta, e por isso o uso se mantém no mar e no ar."
   },
   {
     "question": "Quantas mph tem um nó?",
-    "answer": "Cerca de 1,15 mph (1,852 km/h)."
+    "answer": "Cerca de 1,15 mph, ou exatamente 1,852 km/h."
   },
   {
     "question": "Por que o Reino Unido usa mph mas o resto é métrico?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Qual a diferença entre milha náutica e milha terrestre?",
-    "answer": "A náutica (cerca de 1,852 km) é maior do que a terrestre (cerca de 1,609 km). A primeira baseia-se na circunferência da Terra; a segunda, em antigas medidas romanas e inglesas."
+    "answer": "A milha náutica (exatamente 1852 m) é mais longa do que a milha terrestre (cerca de 1,609 km). A primeira baseia-se no perímetro da Terra; a segunda, em antigas medidas agrárias romanas e inglesas."
   }
 ];
 
@@ -238,22 +238,22 @@ export const PT_BR_ARTICLES: TranslationsFor<"pt-br"> = {
 <p>{"Um fuso horário é uma região com uma hora legal uniforme, normalmente definida como um desvio fixo em relação ao Tempo Universal Coordenado (UTC). Há cerca de 24 fusos porque a Terra roda 360 graus em 24 horas, ou seja, 15 graus de longitude por hora. Lugares com longitudes diferentes veem o Sol em momentos diferentes e precisam de relógios diferentes para que o «meio-dia» continue próximo de quando o Sol está mais alto. Em alguns lugares, a hora de verão acrescenta um ajuste sazonal de uma hora, pelo que a diferença entre duas cidades pode mudar duas vezes por ano."}</p>
 
 <ArticleSection title={"O que é um fuso horário e para que serve?"}>
-<ArticleSubsection title={"A hora solar local"}>
-<p>{"Durante quase toda a história, a hora era local. As cidades acertavam os relógios pelo Sol: meio-dia quando estava mais alto. Esta hora solar média bastava a uma sociedade agrícola que viajava devagar e em que poucos minutos de diferença entre cidades não importavam."}</p>
+<ArticleSubsection title={"O horário solar local"}>
+<p>{"Durante a maior parte da história, o horário era local. Cada cidade acertava o relógio pelo sol: quando ele atingia o ponto mais alto (meio-dia solar), batiam as doze. Esse horário solar local servia a sociedades agrícolas em que se viajava devagar e alguns minutos de diferença entre duas cidades não importavam."}</p>
 </ArticleSubsection>
-<ArticleSubsection title={"O problema dos ferrovias"}>
+<ArticleSubsection title={"O problema das ferrovias"}>
 <p>{"Os trens mudaram tudo. Percorriam distâncias tão grandes que horários baseados no meio-dia local de cada estação se tornaram impraticáveis. No século XIX, as companhias norte-americanas usavam dezenas de horas «padrão» diferentes, o que causava confusão e por vezes colisões."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"O meridiano de Greenwich e o UTC"}>
-<p>{"A solução foram os fusos padronizados. Em 1884, na Conferência Internacional do Meridiano em Washington, delegados de 25 países acordaram que o meridiano zero passaria pelo Observatório de Greenwich, em Inglaterra. O globo foi dividido em 24 fatias de 15 graus, com uma hora de diferença entre elas. Essa referência, o Tempo Médio de Greenwich (GMT), foi entretanto substituída pelo UTC. Cada fuso pode escrever-se como um desvio, como UTC−5 ou UTC+9."}</p>
+<p>{"A solução foram os fusos normalizados. Na Conferência Internacional do Meridiano de 1884, em Washington, participaram delegados de 25 países, e foi recomendado Greenwich, em Inglaterra, como meridiano de origem (0°). Em teoria o globo divide-se em 24 faixas de 15 graus separadas por uma hora, mas os governos adotaram os fusos oficiais separadamente. Hoje os deslocamentos são expressos em relação ao UTC, que sucedeu ao tempo médio de Greenwich (GMT) como referência, por exemplo UTC−5 ou UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
-<ArticleSection title={"Por que os fusos vão de este para oeste"}>
+<ArticleSection title={"Por que os fusos vão de leste para oeste"}>
 <p>{"Os fusos são definidos pela longitude, linhas que vão de polo a polo, e não pela latitude."}</p>
 <ul className="list-disc space-y-1 ps-5">
-<li><strong>{"Por que este e oeste importam:"}</strong>{" a Terra roda de oeste para este, por isso o Sol parece nascer a este. Longitudes diferentes viram-se para o Sol em momentos diferentes: quando é meio-dia em Londres, amanhece em Nova York e é noite em Tóquio. Por isso, voar para este ou oeste (Nova York–Londres) provoca jet lag, mas um voo quase direto de norte a sul (Nova York–Bogotá) não."}</li>
-<li><strong>{"Por que norte e sul não importam:"}</strong>{" a latitude determina o clima e a duração do dia, não a hora do relógio. Todos os pontos de um meridiano, do Ártico aos trópicos, vivem o mesmo momento do dia."}</li>
+<li><strong>{"Por que leste e oeste importam:"}</strong>{" a Terra roda de oeste para leste, por isso o Sol parece nascer a leste. Longitudes diferentes viram-se para o Sol em momentos diferentes: quando é meio-dia em Londres, amanhece em Nova York e é noite em Tóquio. Por isso, voar para leste ou oeste (Nova York–Londres) provoca jet lag, mas um voo quase direto de norte a sul (Nova York–Bogotá) não."}</li>
+<li><strong>{"Por que norte e sul não importam:"}</strong>{" A latitude influencia o clima e a duração do dia, mas não a hora solar. Os locais no mesmo meridiano, do Ártico aos trópicos, têm aproximadamente a mesma hora solar, mas não necessariamente o mesmo horário oficial, luz do dia ou nascer do sol."}</li>
 </ul>
 </ArticleSection>
 
@@ -274,23 +274,23 @@ export const PT_BR_ARTICLES: TranslationsFor<"pt-br"> = {
 <li>{"A maior parte da Europa e da América do Norte aplica-a."}</li>
 <li>{"A maior parte de África e da Ásia não."}</li>
 <li>{"As datas variam: os EUA e a UE não mudam os relógios na mesma semana."}</li>
-<li>{"Algumas regiões não mudam de todo (por exemplo, o Arizona)."}</li>
+<li>{"Algumas regiões de um país ficam de fora (a maior parte do Arizona, nos EUA, por exemplo)."}</li>
 </ul>
-<p>{"Por isso, a diferença entre dois lugares pode variar. Entre Nova York e Londres são normalmente 5 horas, mas 4 em algumas semanas da primavera, por que os EUA mudam primeiro."}</p>
+<p>{"Por isso, a diferença entre dois lugares pode variar. Entre Nova York e Londres são normalmente 5 horas, mas 4 em algumas semanas da primavera, porque os EUA mudam primeiro."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
 <ArticleFAQ locale="pt-br" items={TZ_FAQ} />
 
 <ArticleCallout title={"Encontrar um fuso ou as datas da hora de verão"}>
-<p>{"Na "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definição de hora de verão"}</Link>{" encontra as datas exatas por região (em inglês). Na "}<Link href="/definitions/timezones" className="underline">{"lista completa de fusos"}</Link>{" está o desvio de cada um face ao UTC."}</p>
+<p>{"A "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definição de horário de verão"}</Link>{" apresenta as regras e as datas habituais de mudança de algumas regiões (em inglês). A "}<Link href="/definitions/timezones" className="underline">{"lista completa de fusos horários"}</Link>{" mostra o deslocamento UTC de cada fuso (em inglês)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="pt-br"
 href="/timezone"
 title={"Conversor de fusos horários"}
-description={"Converta uma hora entre dois fusos com ajuste automático da hora de verão."}
+description={"Converta um horário entre dois fusos com os deslocamentos de hoje, incluindo o horário de verão."}
 />
 </>
     ),
@@ -306,10 +306,10 @@ description={"Converta uma hora entre dois fusos com ajuste automático da hora 
 
 <ArticleSection title={"Como se definiram as escalas"}>
 <ArticleSubsection title={"Fahrenheit: uma mistura de laboratório e o corpo humano"}>
-<p>{"O físico alemão Daniel Gabriel Fahrenheit propôs a sua escala por volta de 1724. Fixou 0 °F perto do ponto de congelação de uma salmoura saturada, uma das temperaturas mais baixas que conseguia produzir de forma fiável, e cerca de 96 °F como a temperatura do corpo humano. Assim, a água congela a 32 °F e ferve a 212 °F, exatamente 180 graus de intervalo."}</p>
+<p>{"O físico alemão Daniel Gabriel Fahrenheit propôs a sua escala por volta de 1724. Fixou 0 °F perto do ponto de congelamento de uma salmoura saturada, uma das temperaturas mais baixas que conseguia produzir de forma confiável, e cerca de 96 °F como a temperatura do corpo humano. Assim, a água congela a 32 °F e ferve a 212 °F, exatamente 180 graus de intervalo."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Celsius: baseada na água"}>
-<p>{"O astrônomo sueco Anders Celsius propôs em 1742 uma escala baseada diretamente na água: primeiro 0 para a ebulição e 100 para a congelação, depois invertida. Os números redondos para uma substância universal tornaram-na a unidade do sistema métrico e, mais tarde, a base da escala Kelvin."}</p>
+<p>{"O astrônomo sueco Anders Celsius propôs em 1742 uma escala baseada diretamente na água: primeiro 0 para a ebulição e 100 para o congelamento, depois invertida. Os números redondos para uma substância universal tornaram-na a unidade do sistema métrico e, mais tarde, a base da escala Kelvin."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -343,14 +343,14 @@ description={"Converta temperaturas entre Celsius e Fahrenheit."}
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Quase todos os países adotaram oficialmente o sistema métrico (o Sistema Internacional de Unidades, SI). A exceção mais conhecida são os Estados Unidos, onde continuam usando-se milhas, libras e Fahrenheit, embora o sistema métrico seja oficialmente o preferido desde 1975."}</p>
+<p>{"Quase todos os países usam oficialmente o sistema métrico (Sistema Internacional de Unidades, SI). A exceção mais conhecida são os Estados Unidos, onde milhas, libras e graus Fahrenheit ainda são usados no dia a dia, embora uma lei de 1988 tenha tornado o sistema métrico o preferencial para o comércio."}</p>
 
 <ArticleSection title={"De onde vem o sistema imperial"}>
-<p>{"Polegadas, pés, milhas, libras e onças evoluíram ao longo de séculos a partir de medidas romanas, anglo-saxónicas e medievais, muitas vezes ligadas a referências do cotidiano, como o comprimento de um pé. A Grã-Bretanha fixou-as em 1824. Os EUA herdaram versões coloniais anteriores e mantiveram-nas em grande parte, mesmo depois de a Grã-Bretanha adotar o sistema métrico."}</p>
+<p>{"Polegadas, pés, milhas, libras e onças evoluíram ao longo de séculos a partir de medidas romanas, anglo-saxônicas e medievais, muitas vezes ligadas a referências do cotidiano, como o comprimento de um pé. A Grã-Bretanha fixou-as em 1824. Os EUA herdaram versões coloniais anteriores e mantiveram-nas em grande parte, mesmo depois de a Grã-Bretanha adotar o sistema métrico."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Por que os EUA não mudaram"}>
-<p>{"A Lei de Conversão Métrica de 1975 declarou o sistema métrico preferido no comércio e criou um conselho para a transição voluntária. Ao contrário de outros países, não fixou prazos nem obrigação, e a resistência do público e da indústria, somada ao custo de substituir ferramentas, sinais e normas, travou o processo nos anos 1980."}</p>
+<p>{"A lei de conversão métrica de 1975 criou um órgão para coordenar uma mudança voluntária, sem prazos nem obrigações. A resistência do público e da indústria, junto com o custo de substituir ferramentas, sinalização e normas, fez o processo estagnar nos anos 80. Uma emenda de 1988 designou o sistema métrico como preferencial para o comércio e obrigou os órgãos federais a usá-lo, com exceções."}</p>
 <p>{"Na prática, a ciência, a medicina, as forças armadas e as indústrias exportadoras dos EUA já usam amplamente unidades métricas, que aparecem nas embalagens. As imperiais persistem sobretudo no cotidiano: sinais de trânsito, receitas, meteorologia e peso corporal."}</p>
 </ArticleSection>
 
@@ -362,7 +362,7 @@ description={"Converta temperaturas entre Celsius e Fahrenheit."}
 <li>{"Segundo (s): tempo"}</li>
 <li>{"Ampere (A): corrente elétrica"}</li>
 <li>{"Kelvin (K): temperatura"}</li>
-<li>{"Mole (mol): quantidade de substância"}</li>
+<li>{"Mol (mol): quantidade de substância"}</li>
 <li>{"Candela (cd): intensidade luminosa"}</li>
 </ul>
 <p>{"Todas as outras unidades métricas, do metro quadrado ao quilowatt-hora, derivam destas."}</p>
@@ -380,16 +380,16 @@ description={"Converta distâncias entre quilômetros e milhas."}
     ),
   },
   "baking-conversions-cups-tablespoons-grams": {
-    title: "Medidas em pastelaria: xícaras, colheres e gramas",
+    title: "Medidas na confeitaria: xícaras, colheres e gramas",
     description: "Como converter entre xícaras, colheres de sopa e gramas, por que a mesma xícara pesa de forma diferente e por que pesar dá resultados mais consistentes.",
     faq: BK_FAQ,
-    howTo: {"name":"Como converter xícaras em gramas na pastelaria","steps":[{"name":"Identificar o ingrediente","text":"Veja o que está medindo: o peso de uma xícara depende da densidade (farinha, açúcar e manteiga são diferentes)."},{"name":"Usar o fator do ingrediente","text":"Multiplique o número de xícaras pelo peso por xícara desse ingrediente, por exemplo cerca de 120 g para farinha de trigo."},{"name":"Pesar para ter precisão","text":"Use uma balança quando as proporções importam: o volume é muito inconsistente."}]},
+    howTo: {"name":"Como converter xícaras em gramas na confeitaria","steps":[{"name":"Identificar o ingrediente","text":"Veja o que está medindo: o peso de uma xícara depende da densidade (farinha, açúcar e manteiga são diferentes)."},{"name":"Usar o fator do ingrediente","text":"Multiplique o número de xícaras pelo peso por xícara desse ingrediente, por exemplo cerca de 120 g para farinha de trigo."},{"name":"Pesar para ter precisão","text":"Use uma balança quando as proporções importam: o volume é muito inconsistente."}]},
     content: (
 <>
-<p>{"Xícaras e colheres medem volume, enquanto as gramas medem peso, por isso não há uma conversão única: depende da densidade do ingrediente. Uma xícara de farinha e uma de açúcar ocupam o mesmo, mas não pesam o mesmo. É por isso que as receitas precisas, sobretudo de pastelaria, indicam cada vez mais o peso."}</p>
+<p>{"Xícaras e colheres de sopa medem volume, enquanto os gramas medem massa (chamada de “peso” nas receitas), por isso não há uma conversão única: depende da densidade do ingrediente. Uma xícara de farinha e uma de açúcar têm o mesmo volume, mas pesos diferentes, e por isso receitas precisas, principalmente de confeitaria, indicam cada vez mais o peso."}</p>
 
 <ArticleSection title={"Volume e peso na cozinha"}>
-<p>{"As medidas (xícaras, colheres de sopa e de chá, onças fluidas) medem o espaço ocupado; a balança mede o peso. Na água e no leite, os valores quase coincidem, pois a densidade é próxima de 1 g/ml. Na farinha, no açúcar ou na manteiga, depende muito de como se enche a medida."}</p>
+<p>{"Xícaras e colheres medidoras medem o espaço que um ingrediente ocupa; a balança de cozinha mede sua massa, geralmente em gramas ou onças. Na água e no leite, os gramas equivalem aproximadamente aos mililitros; o mesmo não acontece com farinha, açúcar ou óleo."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Conversões frequentes"}>
@@ -397,7 +397,7 @@ description={"Converta distâncias entre quilômetros e milhas."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 xícara EUA = 16 colheres de sopa = 48 colheres de chá"}</li>
 <li>{"1 colher de sopa = 3 colheres de chá"}</li>
-<li>{"1 xícara de água ≈ 240 g"}</li>
+<li>{"1 xícara americana de água ≈ 237 g"}</li>
 <li>{"1 xícara de farinha (à colher, sem compactar) ≈ 120–125 g"}</li>
 <li>{"1 xícara de açúcar ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Converta distâncias entre quilômetros e milhas."}
 </ArticleSection>
 
 <ArticleSection title={"Xícara americana e xícara métrica"}>
-<p>{"A xícara dos EUA tem 240 ml. A «xícara métrica» de receitas australianas, neozelandesas e por vezes britânicas tem 250 ml, mais 4 %. Na cozinha corrente quase não se nota, mas pode fazer diferença em pão e pastelaria delicada."}</p>
+<p>{"A xícara usual dos EUA tem 236,6 ml (os rótulos nutricionais usam 240 ml). A “xícara métrica” das receitas australianas, neozelandesas e de algumas britânicas tem 250 ml, cerca de 6% a mais. A diferença raramente importa no dia a dia, mas pode afetar receitas de proporções precisas, como pães e doces."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="pt-br" items={BK_FAQ} />
@@ -421,7 +421,7 @@ description={"Converta volumes entre xícaras e colheres de sopa."}
   },
   "mass-vs-weight-kg-lb-oz-explained": {
     title: "Massa e peso: perceber quilogramas, libras e onças",
-    description: "A diferença física entre massa e peso, a relação entre quilogramas, libras e onças e por que balanças e receitas os misturam sem problema.",
+    description: "A diferença física entre massa e peso, a relação entre quilogramas, libras e onças e por que, no dia a dia, falamos de peso mesmo quando medimos a massa.",
     faq: MW_FAQ,
     howTo: {"name":"Como converter quilogramas em libras","steps":[{"name":"Multiplicar por 2,20462","text":"Multiplique a massa em quilogramas por 2,20462 para obter libras."},{"name":"Converter o resto em onças se necessário","text":"Multiplique a parte decimal das libras por 16."}]},
     content: (
@@ -429,7 +429,7 @@ description={"Converta volumes entre xícaras e colheres de sopa."}
 <p>{"Massa e peso confundem-se muitas vezes, mas não são a mesma coisa. A massa é a quantidade de matéria de um corpo e não depende do local. O peso é a força com que a gravidade atua sobre essa massa, por isso um objeto pesa menos na Lua do que na Terra."}</p>
 
 <ArticleSection title={"Por que a diferença raramente importa"}>
-<p>{"À superfície da Terra, a gravidade é quase constante e o peso é proporcional à massa. Por isso, o quilograma (unidade de massa) e a libra (usada para massa e força) servem sem problemas para o peso corporal, alimentos e encomendas."}</p>
+<p>{"Na superfície da Terra a gravidade é quase constante, por isso o peso é proporcional à massa em praticamente todos os lugares habitados. O quilograma e a libra (lb) medem massa e servem para o peso corporal, os alimentos e as encomendas. A libra-força (lbf) é outra unidade, de força."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Quilogramas, libras e onças"}>
@@ -494,7 +494,7 @@ description={"Converta áreas entre acres e hectares."}
     title: "Cavalos-vapor e quilowatts: comparar a potência dos motores entre países",
     description: "Como cavalos-vapor e quilowatts medem a potência, por que as fichas europeias indicam quilowatts e por que as várias definições de cavalo-vapor dão números ligeiramente diferentes.",
     faq: HP_FAQ,
-    howTo: {"name":"Como converter cavalos-vapor em quilowatts","steps":[{"name":"Multiplicar por 0,746","text":"Multiplique a potência em cavalos mecânicos (hp) por 0,746."},{"name":"Confirmar a definição","text":"Verifique se são cavalos mecânicos, métricos (cv) ou elétricos: os fatores diferem ligeiramente."}]},
+    howTo: {"name":"Como converter cavalos-vapor em quilowatts","steps":[{"name":"Confira o tipo de cavalo","text":"Veja se são cavalos mecânicos (hp), métricos (PS/CV) ou elétricos."},{"name":"Multiplique pelo fator correspondente","text":"Use cerca de 0,7457 kW por hp mecânico, 0,7355 kW por cv métrico e exatamente 0,746 kW por cavalo elétrico."}]},
     content: (
 <>
 <p>{"Cavalos-vapor e quilowatts medem potência, isto é, a rapidez com que se realiza trabalho, e não energia. Um cavalo-vapor mecânico (hp) equivale a cerca de 0,746 kW. A unidade que aparece num anúncio depende do sistema de medida previsto na lei do país."}</p>
@@ -657,7 +657,7 @@ description={"Converta pressão entre bar e PSI."}
 <p>{"A velocidade mede-se de forma diferente consoante o meio: km/h ou mph nas estradas, nós na navegação marítima e aérea. Um nó é uma milha náutica por hora, cerca de 1,15 mph ou 1,852 km/h. Mantém-se sobretudo pela conexão direta às cartas de navegação."}</p>
 
 <ArticleSection title={"Por que se usam os nós"}>
-<p>{"A milha náutica foi definida para que um minuto de latitude valesse uma milha. A distância fica assim ligada à posição no mapa, e uma velocidade em nós traduz-se sem cálculos em distância percorrida. O nome vem da antiga barquinha: soltava-se uma corda com nós durante um tempo fixo e contavam-se."}</p>
+<p>{"A milha náutica mede exatamente 1852 m, cerca de um minuto de latitude, o que liga a distância à posição na carta. A velocidade em milhas náuticas por hora (nós) transpõe-se assim diretamente para a carta. O nome vem de um antigo método em que se largava uma corda com nós durante um tempo fixo."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Por que a aviação os manteve"}>
@@ -708,7 +708,7 @@ description={"Converta velocidades entre km/h e mph."}
 </ArticleSection>
 
 <ArticleSection title={"Da barra à constante"}>
-<p>{"Durante muito tempo, o metro foi definido por objetos: primeiro uma barra de platina, depois uma de platina-irídio salva perto de Paris. Em 1960 passou a definir-se por um comprimento de onda da luz do criptônio-86. Desde 1983 é a distância que a luz percorre no vácuo em 1/299 792 458 de segundo, uma constante que não depende de objetos que se degradam."}</p>
+<p>{"Durante muito tempo, o metro foi definido por objetos: primeiro uma barra de platina, depois uma barra de platina e irídio conservada perto de Paris. Em 1960 passou a definir-se por um comprimento de onda da luz do criptônio-86. Desde 1983 é a distância que a luz percorre no vácuo em 1/299 792 458 de segundo, uma constante que não depende de objetos que se degradam."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Adoção mundial"}>

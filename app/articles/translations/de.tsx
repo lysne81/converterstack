@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "Was ist UTC?",
-    "answer": "UTC (koordinierte Weltzeit) ist die globale Zeitreferenz, die GMT als Grundlage der bürgerlichen Zeit abgelöst hat. Jede Zeitzone ist als fester Versatz zu UTC definiert, etwa UTC−5 oder UTC+9; in Zonen mit Sommerzeit ändert er sich um eine Stunde."
+    "answer": "UTC (koordinierte Weltzeit) ist die globale Zeitreferenz, die GMT als Grundlage der bürgerlichen Zeitmessung abgelöst hat. Die Standardzeit jeder Zone ist als Versatz zu UTC festgelegt, etwa UTC−5 oder UTC+9; Zonen mit Sommerzeit stellen die Uhr für einen Teil des Jahres in der Regel um eine Stunde vor."
   },
   {
     "question": "Warum folgen Zeitzonen Grenzen statt geraden Linien?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Haben alle Länder Sommerzeit?",
-    "answer": "Nein. Die meisten Länder Europas und Nordamerikas stellen um, die meisten in Afrika und Asien nicht. Auch Beginn und Ende unterscheiden sich, und manche Regionen wie Arizona machen nicht mit."
+    "answer": "Nein. Die meisten Länder Europas und Nordamerikas stellen um, die meisten in Afrika und Asien nicht. Die Termine sind unterschiedlich, und manche Regionen nehmen nicht teil, etwa der größte Teil Arizonas in den USA (die Navajo Nation stellt um)."
   },
   {
     "question": "Warum ändert sich der Zeitunterschied zwischen zwei Städten im Jahresverlauf?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Wer hat die Einteilung der Zeitzonen festgelegt?",
-    "answer": "Die Grundlage stammt von der Internationalen Meridiankonferenz 1884 in Washington, auf der 25 Nationen den Meridian von Greenwich als Nulllinie festlegten. Seither haben Länder und Regionen Grenzen und Sommerzeitregeln aus politischen und wirtschaftlichen Gründen angepasst."
+    "answer": "Die Grundlage stammt von der Internationalen Meridiankonferenz 1884 in Washington, an der Delegierte aus 25 Nationen teilnahmen und die Greenwich als Nullmeridian empfahl. Die heutigen Zeitzonen legte sie nicht fest: Die Länder führten sie einzeln ein und haben Grenzen und Sommerzeitregeln seither angepasst."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Warum gefriert Wasser bei 32 °F und nicht bei 0 °F?",
-    "answer": "Fahrenheit baute seine Skala auf einer Salzlösung (0 °F) und der Körpertemperatur (ursprünglich etwa 96 °F) auf. Dass Wasser bei 32 °F gefriert und bei 212 °F siedet, ergab sich eher nebenbei; Celsius wählte dagegen bewusst 0 und 100."
+    "answer": "Fahrenheit baute seine Skala auf einer Salzlösung aus dem Labor (0 °F) und der Körpertemperatur (ursprünglich etwa 96 °F) auf, sodass Gefrier- und Siedepunkt von Wasser bei 32 °F und 212 °F landeten. Celsius dagegen stützte seine Skala auf das Wasser selbst: zunächst 0 für das Sieden und 100 für das Gefrieren, später umgekehrt."
   },
   {
     "question": "Gibt es eine Temperatur, bei der Celsius und Fahrenheit gleich sind?",
@@ -64,7 +64,7 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Haben die USA je versucht, auf das metrische System umzustellen?",
-    "answer": "Ja. Der Metric Conversion Act von 1975 erklärte es zum bevorzugten System und warb für freiwillige Umstellung, ohne Fristen oder Pflichten, sodass der Versuch weitgehend versandete. In Wissenschaft, Medizin, Militär und Export ist es dennoch Standard."
+    "answer": "Ja. Der Metric Conversion Act von 1975 organisierte eine freiwillige Umstellung ohne Fristen, die weitgehend ins Stocken geriet. Eine Änderung von 1988 erklärte das metrische System für Handel und Wirtschaft zum bevorzugten System. In Wissenschaft, Medizin, Militär und Exportindustrie ist es längst Standard."
   },
   {
     "question": "Was sind die Basiseinheiten des metrischen Systems?",
@@ -79,7 +79,7 @@ const MI_FAQ: ArticleFaqItem[] = [
 const BK_FAQ: ArticleFaqItem[] = [
   {
     "question": "Wie viel Gramm sind ein Cup?",
-    "answer": "Das hängt ganz von der Zutat ab, denn ein Cup misst Volumen. Ein US-Cup Weizenmehl sind etwa 120–125 g, Zucker etwa 200 g und Wasser fast genau 240 g."
+    "answer": "Das hängt von der Zutat ab, denn ein Cup misst das Volumen und Gramm die Masse. Ein US-Cup Weizenmehl sind etwa 120–125 g, ein Cup Kristallzucker rund 200 g und ein Cup Wasser etwa 237 g."
   },
   {
     "question": "Wie viele Esslöffel sind ein Cup?",
@@ -87,7 +87,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Ist ein US-Cup so groß wie ein metrischer Cup?",
-    "answer": "Nein. Ein US-Cup fasst 240 ml, der metrische Cup in Australien, Neuseeland und Großbritannien 250 ml. Fürs Kochen ist das nah genug, beim genauen Backen aber spürbar."
+    "answer": "Nein. Der US-Cup fasst etwa 237 ml (auf US-Nährwertangaben auf 240 ml gerundet), der metrische Cup in Australien, Neuseeland und manchen britischen Rezepten 250 ml, also rund 6 % mehr. Beim Alltagskochen macht das selten etwas aus, beim präzisen Backen schon."
   },
   {
     "question": "Warum wiegen Profibäcker, statt Cups zu verwenden?",
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Warum taugen Kilogramm und Pfund beide als Gewichtsangabe im Alltag?",
-    "answer": "Weil die Schwerkraft an der Erdoberfläche fast konstant ist, sind Masse und Gewicht proportional, auch wenn das Kilogramm streng genommen die Masse und das Pound-force die Kraft misst."
+    "answer": "An der Erdoberfläche ist die Fallbeschleunigung nahezu konstant, das Gewicht also proportional zur Masse. Kilogramm und Pfund (lb) messen beide die Masse, die man im Alltag Gewicht nennt. Die Pfundkraft (lbf) ist wie das Newton eine eigene Einheit für die Kraft."
   }
 ];
 
@@ -135,8 +135,8 @@ const LA_FAQ: ArticleFaqItem[] = [
 
 const HP_FAQ: ArticleFaqItem[] = [
   {
-    "question": "Wie viele Kilowatt sind 100 Horsepower?",
-    "answer": "100 mechanische Horsepower sind etwa 74,6 kW (1 hp ≈ 0,746 kW)."
+    "question": "Wie viele Kilowatt sind 100 PS (hp)?",
+    "answer": "100 mechanische Pferdestärken (hp) sind etwa 74,6 kW (1 hp ≈ 0,746 kW)."
   },
   {
     "question": "Warum stehen in europäischen Fahrzeugdaten kW?",
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Was ist ein Pascal, einfach erklärt?",
-    "answer": "Die SI-Einheit für Druck: ein Newton auf einem Quadratmeter. Weil sie sehr klein ist, verwendet man oft Hektopascal, Kilopascal oder Megapascal."
+    "answer": "Die SI-Einheit für Druck: ein Newton auf einem Quadratmeter. Weil sie sehr klein ist, verwenden Wetterberichte meist Hektopascal (hPa), in manchen Ländern Kilopascal (kPa), und die Technik oft Megapascal (MPa)."
   },
   {
     "question": "Welchen Reifendruck brauche ich?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Warum verwenden Schiffe und Flugzeuge Knoten statt mph?",
-    "answer": "Ein Knoten ist eine Seemeile pro Stunde, und eine Seemeile entspricht einer Breitenminute. So ist die Geschwindigkeit direkt mit der Position auf der Karte verknüpft, was die Navigation erleichtert."
+    "answer": "Ein Knoten ist eine Seemeile pro Stunde, und eine Seemeile entspricht ungefähr einer Breitenminute. So lässt sich die Geschwindigkeit leicht auf die Position auf der Seekarte beziehen, weshalb sich die Einheit in See- und Luftfahrt gehalten hat."
   },
   {
     "question": "Wie viele mph ist ein Knoten?",
-    "answer": "Etwa 1,15 mph (rund 1,852 km/h)."
+    "answer": "Etwa 1,15 mph beziehungsweise genau 1,852 km/h."
   },
   {
     "question": "Warum nutzt Großbritannien mph auf Schildern und sonst metrische Einheiten?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Was unterscheidet Seemeile und Landmeile?",
-    "answer": "Die Seemeile (ca. 1,852 km) ist länger als die englische Landmeile (ca. 1,609 km). Sie beruht auf dem Erdumfang, die Landmeile auf römischen und englischen Feldmaßen."
+    "answer": "Die Seemeile (genau 1.852 m) ist länger als die englische Landmeile (ca. 1,609 km). Sie beruht auf dem Erdumfang, die Landmeile dagegen auf alten römischen und englischen Landmaßen."
   }
 ];
 
@@ -238,14 +238,14 @@ export const DE_ARTICLES: TranslationsFor<"de"> = {
 <p>{"Eine Zeitzone ist ein Gebiet mit einer gemeinsamen Uhrzeit, meist definiert als fester Versatz zur koordinierten Weltzeit (UTC). Die Welt ist in rund 24 solcher Zonen geteilt, weil sich die Erde in 24 Stunden um 360 Grad dreht, also um 15 Längengrade pro Stunde. Orte auf verschiedenen Längengraden sehen die Sonne daher zu verschiedenen Zeiten und brauchen unterschiedliche Uhrzeiten, damit „12 Uhr“ nahe am Sonnenhöchststand liegt. Die Sommerzeit legt in manchen Regionen eine saisonale Stunde obendrauf, weshalb sich der Zeitunterschied zwischen zwei Städten zweimal im Jahr ändern kann."}</p>
 
 <ArticleSection title={"Was ist eine Zeitzone und wozu brauchen wir sie?"}>
-<ArticleSubsection title={"Mittlere Ortszeit"}>
-<p>{"Die längste Zeit der Geschichte war die Zeit etwas Lokales. Städte stellten ihre Uhren nach der Sonne: Stand sie am höchsten, schlug die Turmuhr 12. Diese mittlere Ortszeit genügte einer bäuerlichen Gesellschaft mit langsamem Reisen, in der ein paar Minuten Unterschied zwischen zwei Orten keine Rolle spielten."}</p>
+<ArticleSubsection title={"Lokale Sonnenzeit"}>
+<p>{"Die längste Zeit der Geschichte war die Zeit etwas Lokales. Städte stellten ihre Uhren nach der Sonne: Stand sie am höchsten (Sonnenmittag), schlug die Uhr zwölf. Diese lokale Sonnenzeit genügte einer Agrargesellschaft, in der man langsam reiste und ein paar Minuten Unterschied zwischen zwei Städten keine Rolle spielten."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Das Eisenbahnproblem"}>
 <p>{"Die Eisenbahn änderte das. Züge legten so große Strecken zurück, dass Fahrpläne auf Basis der Ortszeit jedes Bahnhofs bald unbrauchbar waren. Im 19. Jahrhundert fuhren US-Bahngesellschaften nach Dutzenden verschiedener „Standardzeiten“ – mit Verwirrung und bisweilen Zusammenstößen als Folge."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Der Meridian von Greenwich und UTC"}>
-<p>{"Die Lösung waren einheitliche Zonen. 1884 einigten sich Vertreter von 25 Nationen auf der Internationalen Meridiankonferenz in Washington darauf, den Nullmeridian (0° Länge) durch die Sternwarte in Greenwich zu legen. Der Globus wurde in 24 Streifen zu je 15 Längengraden mit einer Stunde Abstand geteilt. Der Bezugspunkt hieß Greenwich Mean Time (GMT); heute ist es die koordinierte Weltzeit (UTC). Jede Zeitzone lässt sich als Versatz dazu angeben, etwa UTC−5 oder UTC+9."}</p>
+<p>{"Die Lösung waren einheitliche Zonen. An der Internationalen Meridiankonferenz 1884 in Washington nahmen Delegierte aus 25 Nationen teil; sie empfahl Greenwich in England als Nullmeridian (0°). Theoretisch lässt sich die Erde in 24 Streifen zu je 15 Grad mit je einer Stunde Abstand teilen, die gesetzlichen Zeitzonen führten die Staaten jedoch einzeln ein. Heutige Versätze werden gegenüber UTC angegeben, das die mittlere Greenwich-Zeit (GMT) als Referenz abgelöst hat, etwa UTC−5 oder UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -253,7 +253,7 @@ export const DE_ARTICLES: TranslationsFor<"de"> = {
 <p>{"Zeitzonen richten sich nach den Längengraden, die vom Nordpol zum Südpol verlaufen, nicht nach den Breitengraden."}</p>
 <ul className="list-disc space-y-1 ps-5">
 <li><strong>{"Warum Ost und West zählen:"}</strong>{" Die Erde dreht sich von West nach Ost, deshalb geht die Sonne scheinbar im Osten auf und im Westen unter. Weil verschiedene Längengrade zu verschiedenen Zeiten zur Sonne zeigen, ist Mittag in London früher Morgen in New York und Abend in Tokio. Deshalb verursachen Flüge nach Osten oder Westen (etwa New York–London) Jetlag, Flüge nahezu nach Norden oder Süden (etwa New York–Bogotá) dagegen nicht."}</li>
-<li><strong>{"Warum Nord und Süd nicht zählen:"}</strong>{" Die Breite bestimmt Klima und Tageslänge, aber nicht die Tageszeit. Alle Orte auf demselben Längengrad, von der Arktis bis zu den Tropen, erleben gleichzeitig dieselbe Tagesphase."}</li>
+<li><strong>{"Warum Nord und Süd nicht zählen:"}</strong>{" Der Breitengrad beeinflusst das Klima und die Tageslänge, aber nicht die Sonnenzeit. Orte auf demselben Längengrad, von der Arktis bis zu den Tropen, haben ungefähr dieselbe Sonnenzeit, jedoch nicht unbedingt dieselbe Uhrzeit, dasselbe Tageslicht oder denselben Sonnenaufgang."}</li>
 </ul>
 </ArticleSection>
 
@@ -274,7 +274,7 @@ export const DE_ARTICLES: TranslationsFor<"de"> = {
 <li>{"Der größte Teil Europas und Nordamerikas nutzt sie."}</li>
 <li>{"Der größte Teil Afrikas und Asiens nicht."}</li>
 <li>{"Die Umstellungstage unterscheiden sich; USA und EU beginnen und beenden sie in verschiedenen Wochen."}</li>
-<li>{"Manche Regionen nehmen gar nicht teil (etwa Arizona in den USA)."}</li>
+<li>{"Manche Regionen nehmen nicht teil (etwa der größte Teil Arizonas in den USA)."}</li>
 </ul>
 <p>{"Deshalb kann sich der Zeitunterschied zwischen zwei Orten im Jahr ändern. Zwischen New York und London liegen meist 5 Stunden, im Frühjahr aber einige Wochen lang nur 4, weil die USA früher umstellen."}</p>
 </ArticleSubsection>
@@ -283,14 +283,14 @@ export const DE_ARTICLES: TranslationsFor<"de"> = {
 <ArticleFAQ locale="de" items={TZ_FAQ} />
 
 <ArticleCallout title={"Eine bestimmte Zeitzone oder Sommerzeitregel nachschlagen"}>
-<p>{"Die "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"Definition der Sommerzeit"}</Link>{" nennt die genauen Umstellungstage jeder Region (auf Englisch). Die "}<Link href="/definitions/timezones" className="underline">{"vollständige Liste der Zeitzonen"}</Link>{" zeigt den UTC-Versatz jeder Zone."}</p>
+<p>{"Die "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"Definition der Sommerzeit"}</Link>{" nennt die Regeln und üblichen Umstellungstermine ausgewählter Regionen (auf Englisch). Die "}<Link href="/definitions/timezones" className="underline">{"vollständige Liste der Zeitzonen"}</Link>{" zeigt den UTC-Versatz jeder Zone (auf Englisch)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="de"
 href="/timezone"
 title={"Zeitzonenrechner"}
-description={"Eine Uhrzeit zwischen zwei Zonen umrechnen, mit automatisch berücksichtigter Sommerzeit."}
+description={"Eine Uhrzeit zwischen zwei Zonen mit den heutigen Versätzen umrechnen, einschließlich Sommerzeit."}
 />
 </>
     ),
@@ -343,14 +343,14 @@ description={"Eine bestimmte Temperatur zwischen Celsius und Fahrenheit umrechne
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Fast alle Länder nutzen das metrische System (Internationales Einheitensystem, SI) als amtliches Maßsystem. Die bekannteste Ausnahme sind die USA, wo im Alltag weiter Meilen, Pfund und Fahrenheit gelten, obwohl das metrische System seit 1975 offiziell bevorzugt wird."}</p>
+<p>{"Fast alle Länder nutzen offiziell das metrische System (Internationales Einheitensystem, SI). Die bekannteste Ausnahme sind die USA, wo im Alltag weiter Meilen, Pfund und Fahrenheit üblich sind, obwohl ein Gesetz von 1988 das metrische System für Handel und Wirtschaft zum bevorzugten erklärt hat."}</p>
 
 <ArticleSection title={"Woher die angloamerikanischen Einheiten stammen"}>
 <p>{"Zoll, Fuß, Meile, Pfund und Unze entwickelten sich über Jahrhunderte aus römischen, angelsächsischen und mittelalterlichen englischen Maßen, oft nach alltäglichen Bezügen wie der Länge eines Fußes. Großbritannien fasste sie 1824 im Imperial System zusammen. Die USA übernahmen ältere Fassungen aus der Kolonialzeit und behielten sie weitgehend bei, auch als Großbritannien selbst zum metrischen System überging."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Warum die USA nicht ganz umgestellt haben"}>
-<p>{"Der Metric Conversion Act von 1975 erklärte das metrische System für Handel und Wirtschaft zum bevorzugten System und setzte ein Gremium für die freiwillige Umstellung ein. Anders als in anderen Ländern gab es keine Fristen oder Pflichten; Widerstand und die Kosten für neue Werkzeuge, Schilder und Fertigungsnormen ließen das Vorhaben in den 1980er-Jahren versanden."}</p>
+<p>{"Der Metric Conversion Act von 1975 schuf ein Gremium für die freiwillige Umstellung, setzte aber keine Fristen oder Pflichten. Widerstand in Bevölkerung und Industrie sowie die Kosten für neue Werkzeuge, Schilder und Normen ließen das Vorhaben bis in die 1980er-Jahre versanden. Eine Änderung von 1988 erklärte das metrische System für Handel und Wirtschaft zum bevorzugten und verpflichtete Bundesbehörden mit Ausnahmen zu seiner Nutzung."}</p>
 <p>{"Dabei nutzen die USA metrische Einheiten längst in Wissenschaft, Medizin, Militär und Exportindustrie, und sie stehen auch auf Verpackungen. Vor allem im Alltag – Straßenschilder, Rezepte, Wetter, Körpergewicht – haben sich die alten Einheiten gehalten."}</p>
 </ArticleSection>
 
@@ -386,10 +386,10 @@ description={"Eine bestimmte Strecke zwischen Kilometern und Meilen umrechnen."}
     howTo: {"name":"Cups beim Backen in Gramm umrechnen","steps":[{"name":"Zutat bestimmen","text":"Notieren, was gemessen wird, denn Gramm je Cup hängen von der Dichte ab (Mehl, Zucker und Butter unterscheiden sich)."},{"name":"Passenden Faktor anwenden","text":"Die Zahl der Cups mit dem Grammwert der Zutat multiplizieren, etwa rund 120 g je Cup Weizenmehl."},{"name":"Für Genauigkeit wiegen","text":"Eine Küchenwaage nutzen, wenn es auf genaue Verhältnisse ankommt, denn Volumenmaße schwanken stärker."}]},
     content: (
 <>
-<p>{"Cups und Esslöffel messen das Volumen, Gramm das Gewicht. Eine allgemeingültige Umrechnung gibt es daher nicht – sie hängt von der Dichte der Zutat ab. Ein Cup Mehl und ein Cup Zucker haben dasselbe Volumen, aber nicht dasselbe Gewicht. Deshalb geben genaue Rezepte, vor allem beim Backen, immer öfter Gewichte an."}</p>
+<p>{"Cups und Esslöffel messen das Volumen, Gramm die Masse (in Rezepten „Gewicht“ genannt). Eine allgemeingültige Umrechnung gibt es daher nicht – sie hängt von der Dichte der Zutat ab. Ein Cup Mehl und ein Cup Zucker haben dasselbe Volumen, wiegen aber unterschiedlich viel. Deshalb geben präzise Rezepte, vor allem beim Backen, zunehmend Gewichte an."}</p>
 
 <ArticleSection title={"Volumen und Gewicht in der Küche"}>
-<p>{"Messbecher und -löffel (Cups, Esslöffel, Teelöffel, Fluid Ounces) messen, wie viel Raum eine Zutat einnimmt, die Küchenwaage, wie viel sie wiegt. Bei Wasser oder Milch ist beides fast gleich, weil die Dichte nahe 1 g/ml liegt. Bei trockenen oder luftigen Zutaten wie Mehl, Zucker oder Butter kommt es darauf an, wie dicht sie gepackt sind."}</p>
+<p>{"Messbecher und -löffel messen, wie viel Raum eine Zutat einnimmt, die Küchenwaage dagegen ihre Masse, meist in Gramm oder Unzen. Bei Wasser und Milch entsprechen die Gramm ungefähr den Millilitern; für Mehl, Zucker oder Öl gilt das nicht."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Gängige Umrechnungen"}>
@@ -397,7 +397,7 @@ description={"Eine bestimmte Strecke zwischen Kilometern und Meilen umrechnen."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 US-Cup = 16 Esslöffel = 48 Teelöffel"}</li>
 <li>{"1 Esslöffel = 3 Teelöffel"}</li>
-<li>{"1 US-Cup Wasser ≈ 240 g"}</li>
+<li>{"1 US-Cup Wasser ≈ 237 g"}</li>
 <li>{"1 US-Cup Weizenmehl (gelöffelt, nicht gepresst) ≈ 120–125 g"}</li>
 <li>{"1 US-Cup Zucker ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Eine bestimmte Strecke zwischen Kilometern und Meilen umrechnen."}
 </ArticleSection>
 
 <ArticleSection title={"US-Cups und metrische Cups"}>
-<p>{"Ein US-Cup fasst 240 ml, der „metrische Cup“ in australischen, neuseeländischen und manchen britischen Rezepten 250 ml – rund 4 % Unterschied. Beim Kochen ist das selten wichtig, bei Brot oder Gebäck mit genauen Verhältnissen aber durchaus."}</p>
+<p>{"Der US-Cup fasst 236,6 ml (US-Nährwertangaben rechnen mit 240 ml). Der „metrische Cup“ in australischen, neuseeländischen und manchen britischen Rezepten fasst 250 ml, also rund 6 % mehr. Im Alltag ist das selten wichtig, bei Rezepten mit genauen Verhältnissen wie Brot oder Gebäck kann es aber eine Rolle spielen."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="de" items={BK_FAQ} />
@@ -426,10 +426,10 @@ description={"Ein bestimmtes Volumen zwischen Cups und Esslöffeln umrechnen."}
     howTo: {"name":"Kilogramm in Pfund umrechnen","steps":[{"name":"Mit 2,20462 multiplizieren","text":"Die Masse in Kilogramm mit 2,20462 multiplizieren, um englische Pfund zu erhalten."},{"name":"Rest bei Bedarf in Unzen umrechnen","text":"Den Nachkommaanteil der Pfundzahl mit 16 multiplizieren."}]},
     content: (
 <>
-<p>{"Masse und Gewicht werden im Alltag oft gleichgesetzt, messen aber Verschiedenes. Die Masse ist die Stoffmenge eines Körpers und überall gleich. Das Gewicht ist die Kraft, mit der die Schwerkraft auf diese Masse wirkt, und hängt vom Ort ab – derselbe Gegenstand wiegt auf dem Mond weniger als auf der Erde."}</p>
+<p>{"Masse und Gewicht werden im Alltag oft gleichgesetzt, messen aber Verschiedenes. Die Masse wird in Kilogramm gemessen und ändert sich nicht mit dem Ort. Das Gewicht ist die Kraft, mit der die Schwerkraft auf diese Masse wirkt, und hängt vom Ort ab – derselbe Gegenstand wiegt auf dem Mond weniger als auf der Erde."}</p>
 
 <ArticleSection title={"Warum der Unterschied im Alltag selten zählt"}>
-<p>{"Auf der Erdoberfläche ist die Fallbeschleunigung fast überall so gleich, dass das Gewicht proportional zur Masse ist. Deshalb lassen sich Kilogramm (eine Masseeinheit) und das englische Pfund (für Masse wie für Kraft verwendet) bei Körpergewicht, Lebensmitteln und Versand problemlos austauschen."}</p>
+<p>{"An der Erdoberfläche ist die Fallbeschleunigung nahezu konstant, das Gewicht also fast überall proportional zur Masse. Kilogramm und Pfund (lb) messen beide die Masse und eignen sich daher für Körpergewicht, Lebensmittel und Versand. Die Pfundkraft (lbf) ist eine eigene Einheit der Kraft."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Kilogramm, Pfund und Unzen"}>
@@ -455,7 +455,7 @@ description={"Eine bestimmte Masse zwischen Kilogramm und Pfund umrechnen."}
   },
   "acres-hectares-square-meters-land-area-guide": {
     title: "Acre, Hektar und Quadratmeter: ein Leitfaden zu Flächeneinheiten",
-    description: "Woher der Acre stammt, wie er sich zu Hektar und Quadratmeter verhält und anschauliche Vergleiche für gängige Flächeneinheiten.",
+    description: "Woher der Acre stammt, wie er sich in Hektar und Quadratmeter umrechnen lässt und wie groß diese Flächen im Alltag sind.",
     faq: LA_FAQ,
     howTo: {"name":"Acre in Hektar umrechnen","steps":[{"name":"Mit 0,405 multiplizieren","text":"Die Fläche in Acre mit etwa 0,405 multiplizieren, um Hektar zu erhalten."},{"name":"Bei Bedarf in Quadratmeter umrechnen","text":"Die Fläche in Acre mit etwa 4.047 multiplizieren."}]},
     content: (
@@ -491,13 +491,13 @@ description={"Eine bestimmte Fläche zwischen Acre und Hektar umrechnen."}
     ),
   },
   "horsepower-vs-kilowatts-engine-power-explained": {
-    title: "PS, Horsepower und Kilowatt: Motorleistung international vergleichen",
-    description: "Wie Horsepower und Kilowatt beide die Leistung messen, warum europäische Fahrzeugdaten Kilowatt angeben und warum verschiedene Definitionen der Pferdestärke leicht abweichende Werte liefern.",
+    title: "PS, Pferdestärken und Kilowatt: Motorleistung international vergleichen",
+    description: "Wie Pferdestärken und Kilowatt beide die Leistung messen, warum europäische Fahrzeugdaten Kilowatt angeben und warum verschiedene Definitionen der Pferdestärke leicht abweichende Werte liefern.",
     faq: HP_FAQ,
-    howTo: {"name":"Horsepower in Kilowatt umrechnen","steps":[{"name":"Mit 0,746 multiplizieren","text":"Den Wert in mechanischen Horsepower mit 0,746 multiplizieren, um Kilowatt zu erhalten."},{"name":"Definition prüfen","text":"Klären, ob mechanische, metrische (PS/CV) oder elektrische Pferdestärken gemeint sind, denn die Faktoren unterscheiden sich leicht."}]},
+    howTo: {"name":"Horsepower in Kilowatt umrechnen","steps":[{"name":"Art der Pferdestärke prüfen","text":"Klären, ob mechanische (hp), metrische (PS/CV) oder elektrische Pferdestärken gemeint sind."},{"name":"Mit dem passenden Faktor multiplizieren","text":"Je mechanischem hp etwa 0,7457 kW, je metrischem PS/CV etwa 0,7355 kW und je elektrischer Pferdestärke genau 0,746 kW rechnen."}]},
     content: (
 <>
-<p>{"Pferdestärken und Kilowatt messen beide die Leistung – wie schnell Arbeit verrichtet oder Energie übertragen wird –, nicht die Energie. Ein mechanisches Horsepower sind etwa 0,746 kW. Welche Einheit in Autoanzeigen steht, hängt davon ab, auf welchem Maßsystem die Fahrzeugvorschriften eines Landes beruhen."}</p>
+<p>{"Pferdestärken und Kilowatt messen beide die Leistung – wie schnell Arbeit verrichtet oder Energie übertragen wird –, nicht die Energie. Eine mechanische Pferdestärke (hp) sind etwa 0,746 kW. Welche Einheit in Autoanzeigen steht, hängt davon ab, auf welchem Maßsystem die Fahrzeugvorschriften eines Landes beruhen."}</p>
 
 <ArticleSection title={"Woher die Pferdestärke kommt"}>
 <p>{"Der schottische Ingenieur James Watt prägte im 18. Jahrhundert den Begriff „horsepower“, um seine Dampfmaschinen zu vermarkten, indem er sie mit der Arbeit eines Pferdes verglich. Die Einheit hat die Dampfmaschine überlebt und ist in den USA und anderen Ländern noch immer die übliche Angabe für Autos."}</p>
@@ -518,7 +518,7 @@ head={<>
 </>}
 >
 <DefinitionTableRow>
-<DefinitionTableCell isHeader>{"Mechanisches Horsepower (hp)"}</DefinitionTableCell>
+<DefinitionTableCell isHeader>{"Mechanische Pferdestärke (hp)"}</DefinitionTableCell>
 <DefinitionTableCell>{"≈ 745,7 Watt"}</DefinitionTableCell>
 <DefinitionTableCell>{"Fahrzeug- und Motordaten in den USA und Großbritannien"}</DefinitionTableCell>
 </DefinitionTableRow>
@@ -528,7 +528,7 @@ head={<>
 <DefinitionTableCell>{"Weite Teile Kontinentaleuropas"}</DefinitionTableCell>
 </DefinitionTableRow>
 <DefinitionTableRow>
-<DefinitionTableCell isHeader>{"Elektrisches Horsepower"}</DefinitionTableCell>
+<DefinitionTableCell isHeader>{"Elektrische Pferdestärke"}</DefinitionTableCell>
 <DefinitionTableCell>{"Genau 746 Watt"}</DefinitionTableCell>
 <DefinitionTableCell>{"Elektrotechnik"}</DefinitionTableCell>
 </DefinitionTableRow>
@@ -541,7 +541,7 @@ head={<>
 <ConverterLink
 locale="de"
 href="/hp-kw"
-title={"Horsepower-Kilowatt-Umrechner"}
+title={"Pferdestärke-Kilowatt-Umrechner (hp)"}
 description={"Eine bestimmte Leistung zwischen Horsepower und Kilowatt umrechnen."}
 />
 </>
@@ -657,7 +657,7 @@ description={"Einen bestimmten Druck zwischen Bar und PSI umrechnen."}
 <p>{"Geschwindigkeit wird je nach Bereich verschieden gemessen: mph oder km/h auf der Straße, Knoten in See- und Luftfahrt. Ein Knoten ist eine Seemeile pro Stunde, etwa 1,15 mph oder 1,852 km/h. Er hält sich vor allem wegen seines direkten Bezugs zu Navigationskarten."}</p>
 
 <ArticleSection title={"Warum es Knoten gibt"}>
-<p>{"Die Seemeile wurde so definiert, dass eine Breitenminute einer Seemeile entspricht. So hängt die Strecke direkt mit der Position auf der Karte zusammen, und Seeleute konnten Fahrt in Knoten ohne Umrechnen mit der Distanz auf der Karte verbinden. Der Name stammt von einem Messverfahren, bei dem eine Leine mit Knoten eine bestimmte Zeit lang ausgelassen wurde."}</p>
+<p>{"Die Seemeile ist genau 1.852 m lang und entspricht ungefähr einer Breitenminute. So hängt die Strecke mit der Position auf der Karte zusammen, und Geschwindigkeiten in Seemeilen pro Stunde (Knoten) lassen sich direkt auf die Karte übertragen. Der Name stammt von einer alten Messmethode, bei der man eine geknotete Leine eine bestimmte Zeit lang auslaufen ließ."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Warum die Luftfahrt bei Knoten blieb"}>

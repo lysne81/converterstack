@@ -71,7 +71,7 @@ const HOW_TIME_ZONES_WORK_FAQ: ArticleFaqItem[] = [
   {
     question: "What is UTC?",
     answer:
-      "UTC (Coordinated Universal Time) is the global time reference that replaced Greenwich Mean Time as the basis for civil timekeeping. Every time zone is defined as a fixed offset from UTC, such as UTC-5 or UTC+9, and that offset changes by one hour in zones that observe daylight saving time.",
+      "UTC (Coordinated Universal Time) is the global time reference that replaced Greenwich Mean Time as the basis for civil timekeeping. Each zone's standard time is defined as an offset from UTC, such as UTC-5 or UTC+9; zones that observe daylight saving time usually move forward by one hour for part of the year.",
   },
   {
     question: "Why do time zones follow borders instead of straight lines?",
@@ -81,7 +81,7 @@ const HOW_TIME_ZONES_WORK_FAQ: ArticleFaqItem[] = [
   {
     question: "Does every country observe daylight saving time?",
     answer:
-      "No. Most of Europe and North America observe daylight saving time, but most countries in Africa and Asia do not. Even among countries that do observe it, the start and end dates vary, and some regions within a country, such as Arizona in the US, opt out entirely.",
+      "No. Most of Europe and North America observe daylight saving time, but most countries in Africa and Asia do not. Even among countries that do observe it, the start and end dates vary, and some regions within a country, such as most of Arizona in the US, opt out (the Navajo Nation observes it).",
   },
   {
     question:
@@ -92,7 +92,7 @@ const HOW_TIME_ZONES_WORK_FAQ: ArticleFaqItem[] = [
   {
     question: "Who decided how time zones are divided?",
     answer:
-      "The framework for modern time zones traces back to the 1884 International Meridian Conference in Washington, D.C., where 25 nations agreed to use the Greenwich meridian as the 0-degree reference line. Individual countries and regions have since adjusted their zone boundaries and daylight saving time rules for political and economic reasons.",
+      "The framework traces back to the 1884 International Meridian Conference in Washington, D.C., where delegates from 25 nations recommended Greenwich as the prime meridian. It did not create today's time zones: countries adopted them individually and have since adjusted their boundaries and daylight saving time rules.",
   },
 ];
 
@@ -105,7 +105,7 @@ const CELSIUS_FAHRENHEIT_FAQ: ArticleFaqItem[] = [
   {
     question: "Why does water freeze at 32°F instead of 0°F?",
     answer:
-      "Daniel Fahrenheit built his scale around a laboratory brine mixture (0°F) and, separately, human body temperature (originally set near 96°F). Water's freezing and boiling points landed at 32°F and 212°F almost incidentally, rather than being chosen as round numbers the way Celsius chose 0 and 100.",
+      "Daniel Fahrenheit built his scale around a laboratory brine mixture (0°F) and, separately, human body temperature (originally set near 96°F). That put water's freezing and boiling points at 32°F and 212°F. Celsius instead based his scale on water itself: originally 0 for boiling and 100 for freezing, later reversed.",
   },
   {
     question: "Is there a temperature where Celsius and Fahrenheit are equal?",
@@ -128,7 +128,7 @@ const METRIC_IMPERIAL_FAQ: ArticleFaqItem[] = [
   {
     question: "Has the US ever tried to switch to the metric system?",
     answer:
-      "Yes. The Metric Conversion Act of 1975 declared metric the preferred system and encouraged voluntary conversion, but it set no deadlines or mandates, and the effort largely stalled. Metric units are already standard in US science, medicine, the military, and manufacturing for export.",
+      "Yes. The Metric Conversion Act of 1975 organized a voluntary conversion with no deadlines, which largely stalled. A 1988 amendment named metric the preferred system for trade and commerce. Metric units are already standard in US science, medicine, the military, and manufacturing for export.",
   },
   {
     question: "What are the base units of the metric system?",
@@ -146,7 +146,7 @@ const BAKING_CONVERSIONS_FAQ: ArticleFaqItem[] = [
   {
     question: "How many grams are in a cup?",
     answer:
-      "It depends entirely on the ingredient, because a cup measures volume and grams measure weight. A US cup of all-purpose flour is roughly 120–125 g, a cup of granulated sugar is roughly 200 g, and a cup of water is almost exactly 240 g, since water's density is close to 1 g/mL.",
+      "It depends entirely on the ingredient, because a cup measures volume and grams measure mass. A US cup of all-purpose flour is roughly 120–125 g, a cup of granulated sugar is roughly 200 g, and a cup of water is about 237 g, since water's density is close to 1 g/mL.",
   },
   {
     question: "How many tablespoons are in a cup?",
@@ -156,7 +156,7 @@ const BAKING_CONVERSIONS_FAQ: ArticleFaqItem[] = [
   {
     question: "Is a US cup the same size as a metric cup?",
     answer:
-      "No. A US cup is 240 mL, while the metric cup used in Australia, New Zealand, and the UK is 250 mL — close enough for casual cooking, but enough of a difference to matter in precise baking.",
+      "No. A US cup is about 237 mL (rounded to 240 mL on US nutrition labels), while the metric cup used in Australia, New Zealand, and some UK recipes is 250 mL, about 6% more. That rarely matters in casual cooking, but it can in precise baking.",
   },
   {
     question: "Why do professional bakers weigh ingredients instead of using cups?",
@@ -183,7 +183,7 @@ const MASS_WEIGHT_FAQ: ArticleFaqItem[] = [
   {
     question: "Why do kilograms and pounds both work as everyday weight units?",
     answer:
-      "On Earth's surface, gravity is close enough to constant that mass and weight are proportional, so kilograms and pounds can be used interchangeably in daily life even though, technically, the kilogram measures mass and the pound-force measures weight.",
+      "On Earth's surface, gravity is nearly constant, so weight is proportional to mass. Kilograms and pounds (lb) both measure mass, which everyday speech calls weight. The pound-force (lbf), like the newton, is a separate unit of force.",
   },
 ];
 
@@ -258,12 +258,12 @@ const CALORIES_JOULES_FAQ: ArticleFaqItem[] = [
 const PRESSURE_UNITS_FAQ: ArticleFaqItem[] = [
   {
     question: "How many PSI are in a bar?",
-    answer: "One bar is approximately 14.5 PSI (pounds per square inch).",
+    answer: "One bar is approximately 14.5 PSI (pounds-force per square inch).",
   },
   {
     question: "What is a pascal, in simple terms?",
     answer:
-      "A pascal is the SI unit of pressure, defined as one newton of force applied over one square meter. It's a very small unit for everyday pressures, which is why weather reports use kilopascals (kPa) and engineering contexts often use megapascals (MPa).",
+      "A pascal is the SI unit of pressure, defined as one newton of force applied over one square meter. It's very small, so weather reports mostly use hectopascals (hPa), or kilopascals (kPa) in some countries, and engineering often uses megapascals (MPa).",
   },
   {
     question: "What PSI should my tires be?",
@@ -281,11 +281,11 @@ const SPEED_UNITS_FAQ: ArticleFaqItem[] = [
   {
     question: "Why do ships and planes use knots instead of mph?",
     answer:
-      "A knot is one nautical mile per hour, and a nautical mile is defined so that one minute of latitude equals one nautical mile — a relationship that ties speed directly to position on a navigational chart. That made knots far more convenient for navigation than statute miles, and the convention has persisted in maritime and aviation use ever since.",
+      "A knot is one nautical mile per hour, and a nautical mile is approximately one minute of latitude — a relationship that ties speed directly to position on a navigational chart. That made knots far more convenient for navigation than statute miles, and the convention has persisted in maritime and aviation use ever since.",
   },
   {
     question: "How many mph is one knot?",
-    answer: "One knot is approximately 1.15 mph (or about 1.852 km/h).",
+    answer: "About 1.15 mph, or exactly 1.852 km/h.",
   },
   {
     question: "Why does the UK use mph on road signs but km/h elsewhere?",
@@ -295,7 +295,7 @@ const SPEED_UNITS_FAQ: ArticleFaqItem[] = [
   {
     question: "What is the difference between a nautical mile and a statute mile?",
     answer:
-      "A nautical mile (about 1.852 km) is longer than a statute (land) mile (about 1.609 km). The nautical mile is based on the Earth's circumference, while the statute mile has its roots in old Roman and English land-measurement units.",
+      "A nautical mile (exactly 1.852 km) is longer than a statute (land) mile (about 1.609 km). The nautical mile is based on the Earth's circumference, while the statute mile has its roots in old Roman and English land-measurement units.",
   },
 ];
 
@@ -351,13 +351,10 @@ const ARTICLES: ArticleDefinition[] = [
         </p>
 
         <ArticleSection title="What is a time zone and why do we need them?">
-          <ArticleSubsection title="Local mean time">
+          <ArticleSubsection title="Local solar time">
             <p>
               For most of human history, time was a local phenomenon. Towns
-              set their clocks based on the position of the sun: when the
-              sun reached its highest point in the sky (solar noon), the
-              town clock struck 12:00. This system, known as local mean
-              time, worked for an agrarian society where travel was slow
+              set their clocks based on the position of the sun: when the sun reached its highest point in the sky (solar noon), the town clock struck 12:00. This local solar time worked for an agrarian society where travel was slow
               &mdash; a few minutes of difference between two towns&apos;
               &quot;noons&quot; didn&apos;t matter.
             </p>
@@ -374,16 +371,15 @@ const ARTICLES: ArticleDefinition[] = [
           </ArticleSubsection>
           <ArticleSubsection title="The Greenwich meridian and UTC">
             <p>
-              The fix was to replace local solar time with standardized
-              zones. At the 1884 International Meridian Conference in
-              Washington, D.C., representatives from 25 nations agreed that
-              the Prime Meridian (0&deg; longitude) would run through the
-              Royal Observatory in Greenwich, England. The globe was divided
-              into 24 slices of 15 degrees of longitude, each one hour apart.
-              This reference point was called Greenwich Mean Time (GMT),
-              which today is also know as Coordinated Universal Time (UTC).
-              Every time zone can be defined as an offset from
-              it &mdash; for example, UTC-5 or UTC+9.
+              The fix was standardized zones. The 1884 International Meridian
+              Conference in Washington, D.C., attended by delegates from 25
+              nations, recommended Greenwich, England, as the prime meridian
+              (0&deg; longitude). In theory the globe divides into 24 slices
+              of 15 degrees, each one hour apart, but countries adopted their
+              legal time zones individually. Today offsets are given relative
+              to Coordinated Universal Time (UTC), which replaced Greenwich
+              Mean Time (GMT) as the reference &mdash; for example, UTC-5 or
+              UTC+9.
             </p>
           </ArticleSubsection>
         </ArticleSection>
@@ -407,10 +403,10 @@ const ARTICLES: ArticleDefinition[] = [
             </li>
             <li>
               <strong>Why north/south doesn&apos;t:</strong> Latitude
-              determines climate and how long daylight lasts, but not the
-              time of day. Every point on the same line of longitude, from
-              the Arctic to the tropics, experiences the same phase of the
-              day at the same moment.
+              affects climate and how long daylight lasts, but not solar
+              time. Places on the same line of longitude, from the Arctic to
+              the tropics, have roughly the same solar time, though not
+              necessarily the same clock time, daylight or sunrise.
             </li>
           </ul>
         </ArticleSection>
@@ -468,8 +464,8 @@ const ARTICLES: ArticleDefinition[] = [
                 start and end DST on different weeks.
               </li>
               <li>
-                Some regions within a country opt out entirely (Arizona in
-                the US, for instance).
+                Some regions within a country opt out (most of Arizona in the
+                US, for instance).
               </li>
             </ul>
             <p>
@@ -492,8 +488,7 @@ const ARTICLES: ArticleDefinition[] = [
             >
               daylight saving time definition
             </Link>{" "}
-            lists the exact dates each region springs forward and falls
-            back. The{" "}
+            gives the rules and usual changeover dates for selected regions. The{" "}
             <Link href="/definitions/timezones" className="underline">
               full list of time zones
             </Link>{" "}
@@ -504,7 +499,7 @@ const ARTICLES: ArticleDefinition[] = [
         <ConverterLink
           href="/timezone"
           title="Time zone converter"
-          description="Convert a specific time between two zones, with daylight saving time applied automatically."
+          description="Convert a time between two zones using today's offsets, including daylight saving time."
         />
       </>
     ),
@@ -645,8 +640,7 @@ const ARTICLES: ArticleDefinition[] = [
           International System of Units, or SI) as its official system of
           measurement. The United States is the most prominent exception,
           continuing to use miles, pounds, and Fahrenheit in everyday life
-          despite having formally recognized the metric system as
-          preferred since 1975.
+          even though a 1988 law named the metric system preferred for trade and commerce.
         </p>
 
         <ArticleSection title="Where the imperial system came from">
@@ -665,13 +659,13 @@ const ARTICLES: ArticleDefinition[] = [
 
         <ArticleSection title="Why the US hasn't fully switched to metric">
           <p>
-            The Metric Conversion Act of 1975 declared the metric system the
-            preferred system of measurement for US trade and commerce, and
-            established a board to coordinate voluntary conversion. Unlike
-            similar efforts in other countries, it set no mandatory deadlines
-            or requirements, and public and industry resistance &mdash; along
+            The Metric Conversion Act of 1975 established a board to
+            coordinate voluntary conversion. Unlike similar efforts in other
+            countries, it set no mandatory deadlines or requirements, and public and industry resistance &mdash; along
             with the cost of replacing tools, signage, and manufacturing
-            standards &mdash; led the effort to stall by the 1980s.
+            standards &mdash; led the effort to stall by the 1980s. A 1988 amendment named
+            metric the preferred system for US trade and commerce and
+            required federal agencies to use it, with exceptions.
           </p>
           <p>
             In practice, the US already relies on metric units extensively:
@@ -749,7 +743,7 @@ const ARTICLES: ArticleDefinition[] = [
     content: (
       <>
         <p>
-          Cups and tablespoons measure volume, while grams measure weight,
+          Cups and tablespoons measure volume, while grams measure mass (often called &quot;weight&quot; in recipes),
           so there is no single, universal conversion between them &mdash;
           the correct answer depends on the density of the specific
           ingredient being measured. A cup of flour and a cup of sugar
@@ -762,12 +756,10 @@ const ARTICLES: ArticleDefinition[] = [
           <p>
             Measuring cups and spoons (cups, tablespoons, teaspoons, fluid
             ounces) measure how much space an ingredient occupies. A kitchen
-            scale measures how much an ingredient weighs, typically in grams
-            or ounces. For liquids like water or milk, the two are almost
-            interchangeable because their density is close to 1 gram per
-            milliliter. For dry or aerated ingredients like flour, sugar, or
-            butter, the relationship depends on how tightly the ingredient is
-            packed.
+            scale measures an ingredient&apos;s mass, typically in grams or
+            ounces. For water and milk, grams roughly match milliliters
+            because their density is close to 1 gram per milliliter. That
+            doesn&apos;t hold for flour, sugar or oil.
           </p>
         </ArticleSection>
 
@@ -779,7 +771,7 @@ const ARTICLES: ArticleDefinition[] = [
           <ul className="list-disc space-y-1 pl-5">
             <li>1 US cup = 16 tablespoons = 48 teaspoons</li>
             <li>1 tablespoon = 3 teaspoons</li>
-            <li>1 US cup of water &asymp; 240 g</li>
+            <li>1 US cup of water &asymp; 237 g</li>
             <li>1 US cup of all-purpose flour (spooned, not packed) &asymp; 120&ndash;125 g</li>
             <li>1 US cup of granulated sugar &asymp; 200 g</li>
           </ul>
@@ -793,9 +785,8 @@ const ARTICLES: ArticleDefinition[] = [
 
         <ArticleSection title="US cups vs. metric cups">
           <p>
-            A US cup is defined as 240 mL. The &quot;metric cup&quot; used in
-            Australia, New Zealand, and some UK recipes is defined as 250
-            mL &mdash; about a 4% difference. That gap rarely matters for
+            A US cup holds 236.6 mL (US nutrition labels use 240 mL). The &quot;metric cup&quot; used in
+            Australia, New Zealand, and some UK recipes holds 250 mL &mdash; about 6% more. That gap rarely matters for
             everyday cooking, but it can shift the outcome of recipes that
             depend on precise ratios, like bread or pastry.
           </p>
@@ -851,14 +842,11 @@ const ARTICLES: ArticleDefinition[] = [
 
         <ArticleSection title="Why the distinction rarely matters day to day">
           <p>
-            On Earth&apos;s surface, gravitational acceleration is close
-            enough to constant that weight is directly proportional to mass
-            almost everywhere people live. That&apos;s why kilograms (a mass
-            unit) and
-            pounds (technically a unit that has been used for both mass and
-            force, depending on context) can be used interchangeably for
-            everyday purposes like body weight, food packaging, and shipping,
-            without causing practical problems.
+            On Earth&apos;s surface, gravitational acceleration is nearly
+            constant, so weight is proportional to mass almost everywhere.
+            Kilograms and pounds (lb) both measure mass, so they work for
+            body weight, food packaging and shipping. The pound-force (lbf)
+            is a separate unit of force.
           </p>
         </ArticleSection>
 
@@ -996,12 +984,12 @@ const ARTICLES: ArticleDefinition[] = [
       name: "Convert horsepower to kilowatts",
       steps: [
         {
-          name: "Multiply by 0.746",
-          text: "Multiply the mechanical horsepower value by 0.746 to get kilowatts.",
+          name: "Check which horsepower definition applies",
+          text: "Confirm whether the source uses mechanical (hp), metric (PS/CV), or electrical horsepower.",
         },
         {
-          name: "Check which horsepower definition applies",
-          text: "Confirm whether the source uses mechanical, metric (PS/CV), or electrical horsepower, since each uses a slightly different conversion factor.",
+          name: "Multiply by the matching factor",
+          text: "Use about 0.7457 kW per mechanical hp, 0.7355 kW per metric PS/CV, and exactly 0.746 kW per electrical horsepower.",
         },
       ],
     },
@@ -1240,7 +1228,7 @@ const ARTICLES: ArticleDefinition[] = [
           Pressure &mdash; force distributed over an area &mdash; is
           measured in several units depending on the field: the pascal (the
           SI unit), the bar (common in Europe and everyday contexts like
-          tire pressure abroad), and PSI, or pounds per square inch (standard
+          tire pressure abroad), and PSI, or pounds-force per square inch (standard
           in the US for tires, tools, and plumbing). All three describe the
           same physical quantity; they simply scale differently.
         </p>
@@ -1249,7 +1237,7 @@ const ARTICLES: ArticleDefinition[] = [
           <p>
             A pascal (Pa) is defined as one newton of force applied over one
             square meter. It&apos;s a small unit for most everyday pressures
-            &mdash; standard atmospheric pressure is about 101,325 Pa &mdash;
+            &mdash; standard atmospheric pressure is exactly 101,325 Pa &mdash;
             which is why weather reports typically use kilopascals (kPa) or
             hectopascals (hPa), and engineering specifications often use
             megapascals (MPa).
@@ -1336,7 +1324,7 @@ const ARTICLES: ArticleDefinition[] = [
         },
         {
           name: "Convert to km/h if needed",
-          text: "Multiply the speed in knots by approximately 1.852 to get kilometers per hour.",
+          text: "Multiply the speed in knots by 1.852 to get kilometers per hour.",
         },
       ],
     },
@@ -1345,8 +1333,7 @@ const ARTICLES: ArticleDefinition[] = [
         <p>
           Speed is measured in different units depending on the domain: mph
           or km/h for road travel, and knots for maritime and aviation
-          navigation. A knot equals one nautical mile per hour, which is
-          approximately 1.15 mph or 1.852 km/h &mdash; a unit that persists
+          navigation. A knot equals one nautical mile per hour, which is exactly 1.852 km/h (about 1.15 mph) &mdash; a unit that persists
           in ships and planes mainly because of its direct link to
           navigational charts rather than any advantage in raw speed
           measurement.
@@ -1354,9 +1341,9 @@ const ARTICLES: ArticleDefinition[] = [
 
         <ArticleSection title="Why knots exist">
           <p>
-            The nautical mile was defined so that one minute of latitude on
-            the Earth&apos;s surface equals one nautical mile, tying distance
-            directly to a ship&apos;s position on a chart. Speed measured in
+            A nautical mile is exactly 1,852 m, approximately one minute of
+            latitude, which ties distance to a ship&apos;s position on a
+            chart. Speed measured in
             nautical miles per hour &mdash; knots &mdash; therefore let
             sailors relate their speed directly to distance covered on the
             chart, without converting between different distance units. The
@@ -1398,7 +1385,7 @@ const ARTICLES: ArticleDefinition[] = [
             <DefinitionTableRow>
               <DefinitionTableCell isHeader>1 knot</DefinitionTableCell>
               <DefinitionTableCell>
-                &asymp; 1.15 mph &asymp; 1.852 km/h
+                = 1.852 km/h &asymp; 1.15 mph
               </DefinitionTableCell>
             </DefinitionTableRow>
             <DefinitionTableRow>

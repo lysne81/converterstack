@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "Qu’est-ce que l’UTC ?",
-    "answer": "L’UTC (temps universel coordonné) est la référence mondiale qui a remplacé le GMT comme base du temps civil. Chaque fuseau est défini par un décalage fixe, comme UTC−5 ou UTC+9, qui change d’une heure dans les zones pratiquant l’heure d’été."
+    "answer": "L’UTC (temps universel coordonné) est la référence mondiale qui a remplacé le GMT comme base de l’heure civile. L’heure standard de chaque fuseau est définie par un décalage par rapport à l’UTC, par exemple UTC−5 ou UTC+9 ; les fuseaux appliquant l’heure d’été avancent généralement d’une heure une partie de l’année."
   },
   {
     "question": "Pourquoi les fuseaux suivent-ils les frontières plutôt que des lignes droites ?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Tous les pays appliquent-ils l’heure d’été ?",
-    "answer": "Non. La plupart des pays d’Europe et d’Amérique du Nord l’appliquent, contrairement à la plupart des pays d’Afrique et d’Asie. Les dates varient aussi, et certaines régions comme l’Arizona s’en dispensent."
+    "answer": "Non. La plupart des pays d’Europe et d’Amérique du Nord l’appliquent, mais pas la plupart des pays d’Afrique et d’Asie. Les dates varient et certaines régions s’en dispensent, comme la majeure partie de l’Arizona aux États-Unis (la nation navajo l’applique)."
   },
   {
     "question": "Pourquoi le décalage entre deux villes change-t-il au cours de l’année ?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Qui a décidé du découpage des fuseaux horaires ?",
-    "answer": "Le cadre actuel remonte à la Conférence internationale du méridien de 1884 à Washington, où 25 nations ont choisi le méridien de Greenwich comme référence. Les pays ont ensuite ajusté leurs limites et leurs règles d’heure d’été."
+    "answer": "Le cadre remonte à la Conférence internationale du méridien de 1884 à Washington, réunissant des délégués de 25 pays, qui a recommandé Greenwich comme méridien d’origine. Elle n’a pas fixé les fuseaux actuels : les pays les ont adoptés séparément et ont depuis ajusté leurs limites et leurs règles d’heure d’été."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Pourquoi l’eau gèle-t-elle à 32 °F et non à 0 °F ?",
-    "answer": "Fahrenheit a construit son échelle sur une saumure (0 °F) et la température du corps (environ 96 °F à l’origine). Les 32 °F et 212 °F de l’eau en ont découlé, alors que Celsius a choisi les nombres ronds 0 et 100."
+    "answer": "Fahrenheit a construit son échelle sur une saumure de laboratoire (0 °F) et la température du corps (fixée à l’origine vers 96 °F) : la congélation et l’ébullition de l’eau sont ainsi tombées à 32 °F et 212 °F. Celsius, lui, a fondé son échelle sur l’eau : d’abord 0 pour l’ébullition et 100 pour la congélation, puis l’inverse."
   },
   {
     "question": "Existe-t-il une température identique en Celsius et en Fahrenheit ?",
@@ -64,7 +64,7 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Les États-Unis ont-ils essayé de passer au système métrique ?",
-    "answer": "Oui. La loi de 1975 l’a déclaré préféré et a encouragé une conversion volontaire, sans échéance ni obligation, et l’effort s’est essoufflé. Le métrique reste la norme dans les sciences, la médecine, l’armée et l’exportation."
+    "answer": "Oui. La loi de 1975 sur la conversion métrique a organisé une transition volontaire sans échéance, qui s’est largement enlisée. Un amendement de 1988 a fait du système métrique le système préféré pour le commerce. Il est déjà la norme dans la science, la médecine, l’armée et l’industrie exportatrice."
   },
   {
     "question": "Quelles sont les unités de base du système métrique ?",
@@ -79,7 +79,7 @@ const MI_FAQ: ArticleFaqItem[] = [
 const BK_FAQ: ArticleFaqItem[] = [
   {
     "question": "Combien de grammes y a-t-il dans une tasse ?",
-    "answer": "Cela dépend de l’ingrédient. Une tasse US de farine pèse environ 120–125 g, de sucre environ 200 g et d’eau presque exactement 240 g."
+    "answer": "Cela dépend de l’ingrédient, car une tasse mesure un volume et le gramme une masse. Une tasse américaine de farine pèse environ 120 à 125 g, une tasse de sucre environ 200 g et une tasse d’eau environ 237 g."
   },
   {
     "question": "Combien de cuillères à soupe dans une tasse ?",
@@ -87,7 +87,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "La tasse US est-elle identique à la tasse métrique ?",
-    "answer": "Non. La tasse US vaut 240 ml, la tasse métrique d’Australie, de Nouvelle-Zélande et du Royaume-Uni 250 ml : négligeable en cuisine courante, sensible en pâtisserie précise."
+    "answer": "Non. La tasse américaine usuelle contient environ 237 ml (arrondis à 240 ml sur les étiquettes nutritionnelles), alors que la tasse métrique d’Australie, de Nouvelle-Zélande et de certaines recettes britanniques contient 250 ml, soit environ 6 % de plus. Sans importance en cuisine courante, mais pas en pâtisserie de précision."
   },
   {
     "question": "Pourquoi les professionnels pèsent-ils plutôt que d’utiliser des tasses ?",
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Pourquoi kilogrammes et livres servent-ils tous deux de poids au quotidien ?",
-    "answer": "La pesanteur terrestre étant presque constante, masse et poids sont proportionnels, même si le kilogramme mesure la masse et la livre-force le poids."
+    "answer": "À la surface de la Terre, la pesanteur est presque constante, donc le poids est proportionnel à la masse. Le kilogramme et la livre (lb) mesurent tous deux une masse, que le langage courant appelle poids. La livre-force (lbf), comme le newton, est une unité distincte qui mesure une force."
   }
 ];
 
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Qu’est-ce qu’un pascal, simplement ?",
-    "answer": "L’unité de pression du SI : un newton sur un mètre carré. Elle est très petite, d’où l’usage de l’hectopascal, du kilopascal ou du mégapascal."
+    "answer": "L’unité SI de pression : un newton sur un mètre carré. Très petite, elle cède la place à l’hectopascal (hPa) en météo, au kilopascal (kPa) dans certains pays, et souvent au mégapascal (MPa) en ingénierie."
   },
   {
     "question": "Quelle pression mettre dans mes pneus ?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Pourquoi navires et avions utilisent-ils les nœuds plutôt que les mph ?",
-    "answer": "Un nœud est un mille marin par heure, et un mille marin correspond à une minute de latitude : la vitesse se rapporte directement à la position sur la carte."
+    "answer": "Un nœud est un mille marin par heure, et le mille marin est proche d’une minute de latitude. La vitesse se rapporte ainsi facilement aux positions sur la carte, ce qui explique que l’usage se maintienne en mer et dans les airs."
   },
   {
     "question": "Combien de mph vaut un nœud ?",
-    "answer": "Environ 1,15 mph (1,852 km/h)."
+    "answer": "Environ 1,15 mph, soit exactement 1,852 km/h."
   },
   {
     "question": "Pourquoi le Royaume-Uni affiche-t-il des mph mais utilise le métrique ailleurs ?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Quelle différence entre mille marin et mile terrestre ?",
-    "answer": "Le mille marin (environ 1,852 km) est plus long que le mile terrestre (environ 1,609 km). Le premier repose sur la circonférence de la Terre, le second sur d’anciennes mesures romaines et anglaises."
+    "answer": "Le mille marin (exactement 1 852 m) est plus long que le mile terrestre (environ 1,609 km). Le premier repose sur la circonférence de la Terre, le second sur d’anciennes mesures agraires romaines et anglaises."
   }
 ];
 
@@ -235,25 +235,25 @@ export const FR_ARTICLES: TranslationsFor<"fr"> = {
     faq: TZ_FAQ,
     content: (
 <>
-<p>{"Un fuseau horaire est une région qui partage la même heure, généralement définie par un décalage fixe par rapport au temps universel coordonné (UTC). Le monde compte environ 24 fuseaux, car la Terre tourne de 360 degrés en 24 heures, soit 15 degrés de longitude par heure. Les lieux situés à des longitudes différentes voient donc le soleil à des moments différents et ont besoin d’heures différentes pour que « midi » reste proche du zénith. Dans certaines régions, l’heure d’été ajoute une heure saisonnière, si bien que le décalage entre deux villes peut changer deux fois par an."}</p>
+<p>{"Un fuseau horaire est une région qui partage la même heure, généralement définie par un décalage fixe par rapport au temps universel coordonné (UTC). Le monde compte environ 24 fuseaux, car la Terre tourne de 360 degrés en 24 heures, soit 15 degrés de longitude par heure. Les lieux situés à des longitudes différentes voient donc le soleil à des moments différents et ont besoin d’heures différentes pour que « midi » reste proche du moment où le Soleil est le plus haut dans le ciel. Dans certaines régions, l’heure d’été ajoute une heure saisonnière, si bien que le décalage entre deux villes peut changer deux fois par an."}</p>
 
 <ArticleSection title={"Qu’est-ce qu’un fuseau horaire et pourquoi en faut-il ?"}>
 <ArticleSubsection title={"L’heure solaire locale"}>
-<p>{"Pendant l’essentiel de l’histoire, l’heure était locale. Les villes réglaient leurs horloges sur le soleil : à son plus haut, l’horloge sonnait midi. Ce temps solaire moyen convenait à une société agricole où l’on voyageait lentement et où quelques minutes d’écart entre deux villes importaient peu."}</p>
+<p>{"Pendant la majeure partie de l’histoire, l’heure était locale. Les villes réglaient leurs horloges sur le soleil : quand il était au plus haut (midi solaire), l’horloge sonnait douze heures. Cette heure solaire locale convenait à des sociétés agricoles où l’on voyageait lentement et où quelques minutes d’écart entre deux villes importaient peu."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Le problème du chemin de fer"}>
 <p>{"Le chemin de fer a tout changé. Les trains parcouraient de telles distances que des horaires fondés sur le midi de chaque gare sont vite devenus impraticables. Au XIXe siècle, les compagnies américaines utilisaient des dizaines d’heures « standard » différentes, source de confusion et parfois de collisions."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Le méridien de Greenwich et l’UTC"}>
-<p>{"La solution fut de créer des fuseaux normalisés. En 1884, à la Conférence internationale du méridien à Washington, les représentants de 25 nations ont convenu que le méridien d’origine (0°) passerait par l’observatoire de Greenwich. Le globe fut divisé en 24 tranches de 15 degrés, séparées d’une heure. Cette référence, appelée temps moyen de Greenwich (GMT), correspond aujourd’hui au temps universel coordonné (UTC). Chaque fuseau peut s’exprimer comme un décalage, par exemple UTC−5 ou UTC+9."}</p>
+<p>{"La solution fut de créer des fuseaux normalisés. La Conférence internationale du méridien de 1884 à Washington, réunissant des délégués de 25 pays, a recommandé Greenwich, en Angleterre, comme méridien d’origine (0°). En théorie, le globe se divise en 24 bandes de 15 degrés espacées d’une heure, mais les États ont adopté leurs fuseaux légaux séparément. Les décalages s’expriment aujourd’hui par rapport à l’UTC, qui a succédé au temps moyen de Greenwich (GMT) comme référence, par exemple UTC−5 ou UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
 <ArticleSection title={"Pourquoi les fuseaux s’étendent d’est en ouest"}>
 <p>{"Les fuseaux sont définis par la longitude, les lignes reliant le pôle Nord au pôle Sud, et non par la latitude."}</p>
 <ul className="list-disc space-y-1 ps-5">
-<li><strong>{"Pourquoi l’est et l’ouest comptent :"}</strong>{" la Terre tourne d’ouest en est, et le soleil semble donc se lever à l’est. Comme les longitudes font face au soleil à des moments différents, quand il est midi à Londres, c’est l’aube à New York et le soir à Tokyo. C’est aussi pourquoi un vol vers l’est ou l’ouest (New York–Londres) provoque un décalage horaire, contrairement à un vol presque nord-sud (New York–Bogotá)."}</li>
-<li><strong>{"Pourquoi le nord et le sud ne comptent pas :"}</strong>{" la latitude détermine le climat et la durée du jour, pas l’heure. Tous les points d’un même méridien, de l’Arctique aux tropiques, vivent au même moment de la journée."}</li>
+<li><strong>{"Pourquoi l’est et l’ouest comptent :"}</strong>{" la Terre tourne d’ouest en est, et le soleil semble donc se lever à l’est. Comme les longitudes font face au soleil à des moments différents, quand il est midi à Londres, c’est l’aube à New York et le soir à Tokyo. C’est aussi pourquoi un vol vers l’est ou l’ouest (New York–Londres) peut provoquer les effets du décalage horaire, contrairement à un vol presque nord-sud (New York–Bogotá)."}</li>
+<li><strong>{"Pourquoi le nord et le sud ne comptent pas :"}</strong>{" La latitude influe sur le climat et la durée du jour, mais pas sur l’heure solaire. Les lieux situés sur un même méridien, de l’Arctique aux tropiques, ont à peu près la même heure solaire, mais pas forcément la même heure légale, la même lumière ni le même lever du soleil."}</li>
 </ul>
 </ArticleSection>
 
@@ -274,7 +274,7 @@ export const FR_ARTICLES: TranslationsFor<"fr"> = {
 <li>{"La plupart des pays d’Europe et d’Amérique du Nord l’observent."}</li>
 <li>{"La plupart des pays d’Afrique et d’Asie ne l’observent pas."}</li>
 <li>{"Les dates de changement diffèrent : les États-Unis et l’UE n’avancent pas leurs horloges la même semaine."}</li>
-<li>{"Certaines régions s’en dispensent (l’Arizona, par exemple)."}</li>
+<li>{"Certaines régions s’en dispensent (la majeure partie de l’Arizona aux États-Unis, par exemple)."}</li>
 </ul>
 <p>{"Le décalage entre deux lieux peut donc varier dans l’année. Entre New York et Londres, il est généralement de 5 heures, mais tombe à 4 pendant quelques semaines au printemps, les États-Unis changeant d’heure les premiers."}</p>
 </ArticleSubsection>
@@ -283,14 +283,14 @@ export const FR_ARTICLES: TranslationsFor<"fr"> = {
 <ArticleFAQ locale="fr" items={TZ_FAQ} />
 
 <ArticleCallout title={"Consulter un fuseau ou un calendrier d’heure d’été"}>
-<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"définition de l’heure d’été"}</Link>{" indique les dates exactes de chaque région (en anglais). La "}<Link href="/definitions/timezones" className="underline">{"liste complète des fuseaux"}</Link>{" donne le décalage UTC de chacun."}</p>
+<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"définition de l’heure d’été"}</Link>{" indique les règles et les dates habituelles de changement pour certaines régions (en anglais). La "}<Link href="/definitions/timezones" className="underline">{"liste complète des fuseaux"}</Link>{" donne le décalage UTC de chaque fuseau (en anglais)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="fr"
 href="/timezone"
 title={"Convertisseur de fuseaux horaires"}
-description={"Convertir une heure entre deux fuseaux, avec l’heure d’été prise en compte automatiquement."}
+description={"Convertissez une heure entre deux fuseaux avec les décalages du jour, heure d’été comprise."}
 />
 </>
     ),
@@ -343,14 +343,14 @@ description={"Convertir une température entre Celsius et Fahrenheit."}
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Presque tous les pays ont pour système officiel le système métrique (Système international d’unités, SI). Les États-Unis en sont l’exception la plus connue : ils utilisent encore miles, livres et Fahrenheit au quotidien, bien que le système métrique y soit officiellement préféré depuis 1975."}</p>
+<p>{"Presque tous les pays utilisent officiellement le système métrique (Système international d’unités, SI). Les États-Unis sont l’exception la plus connue : miles, livres et degrés Fahrenheit y restent d’usage courant, bien qu’une loi de 1988 ait fait du système métrique le système préféré pour le commerce."}</p>
 
 <ArticleSection title={"D’où vient le système impérial"}>
 <p>{"Pouces, pieds, miles, livres et onces ont évolué pendant des siècles à partir de mesures romaines, anglo-saxonnes et médiévales, souvent liées à des repères quotidiens comme la longueur d’un pied. La Grande-Bretagne les a officialisées en 1824. Les États-Unis ont hérité de versions antérieures datant de l’époque coloniale et les ont largement conservées, même après le passage du Royaume-Uni au métrique."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Pourquoi les États-Unis n’ont pas basculé"}>
-<p>{"Le Metric Conversion Act de 1975 a fait du système métrique le système préféré pour le commerce et créé un comité chargé d’une conversion volontaire. Contrairement à d’autres pays, il n’imposait ni échéance ni obligation ; la résistance du public et de l’industrie et le coût du remplacement des outils, panneaux et normes ont enlisé le projet dans les années 1980."}</p>
+<p>{"La loi de 1975 sur la conversion métrique a créé un organisme chargé de coordonner une transition volontaire, sans échéance ni obligation. La résistance du public et de l’industrie, ainsi que le coût du remplacement des outils, des panneaux et des normes, ont enlisé l’effort dans les années 1980. Un amendement de 1988 a désigné le système métrique comme système préféré pour le commerce et l’a imposé aux agences fédérales, avec des exceptions."}</p>
 <p>{"En pratique, les États-Unis utilisent déjà largement le métrique dans les sciences, la médecine, l’armée et l’industrie d’exportation, et les emballages l’affichent. C’est surtout dans la vie courante (panneaux, recettes, météo, poids corporel) que l’impérial persiste."}</p>
 </ArticleSection>
 
@@ -386,10 +386,10 @@ description={"Convertir une distance entre kilomètres et miles."}
     howTo: {"name":"Convertir des tasses en grammes en pâtisserie","steps":[{"name":"Identifier l’ingrédient","text":"Notez ce que vous mesurez, car les grammes par tasse varient avec la densité (farine, sucre et beurre diffèrent)."},{"name":"Appliquer le facteur de l’ingrédient","text":"Multipliez le nombre de tasses par les grammes par tasse, par exemple environ 120 g pour la farine de blé."},{"name":"Peser pour la précision","text":"Utilisez une balance quand les proportions comptent, car les mesures en volume varient trop."}]},
     content: (
 <>
-<p>{"Tasses et cuillères mesurent un volume, les grammes un poids : il n’existe donc pas de conversion universelle, tout dépend de la densité de l’ingrédient. Une tasse de farine et une tasse de sucre ont le même volume mais pas le même poids. C’est pourquoi les recettes précises, surtout en pâtisserie, indiquent de plus en plus des poids."}</p>
+<p>{"Les tasses et les cuillères mesurent un volume, les grammes une masse (appelée « poids » dans les recettes). Il n’existe donc pas de conversion unique : tout dépend de la densité de l’ingrédient. Une tasse de farine et une tasse de sucre ont le même volume mais pas le même poids ; c’est pourquoi les recettes précises, surtout en pâtisserie, indiquent de plus en plus des grammes."}</p>
 
 <ArticleSection title={"Volume et poids en cuisine"}>
-<p>{"Les tasses et cuillères doseuses (tasses, cuillères à soupe, cuillères à café, onces liquides) mesurent la place occupée ; la balance mesure le poids. Pour l’eau ou le lait, les deux se confondent presque, leur densité étant proche de 1 g/ml. Pour la farine, le sucre ou le beurre, tout dépend du tassement."}</p>
+<p>{"Les tasses et cuillères doseuses mesurent l’espace occupé par un ingrédient ; la balance mesure sa masse, généralement en grammes ou en onces. Pour l’eau et le lait, le nombre de grammes est à peu près égal au nombre de millilitres ; ce n’est pas le cas pour la farine, le sucre ou l’huile."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Conversions courantes"}>
@@ -397,7 +397,7 @@ description={"Convertir une distance entre kilomètres et miles."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 tasse US = 16 cuillères à soupe = 48 cuillères à café"}</li>
 <li>{"1 cuillère à soupe = 3 cuillères à café"}</li>
-<li>{"1 tasse US d’eau ≈ 240 g"}</li>
+<li>{"1 tasse américaine d’eau ≈ 237 g"}</li>
 <li>{"1 tasse US de farine (versée à la cuillère, non tassée) ≈ 120–125 g"}</li>
 <li>{"1 tasse US de sucre ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Convertir une distance entre kilomètres et miles."}
 </ArticleSection>
 
 <ArticleSection title={"Tasses US et tasses métriques"}>
-<p>{"La tasse US vaut 240 ml. La « tasse métrique » des recettes australiennes, néo-zélandaises et parfois britanniques vaut 250 ml, soit environ 4 % d’écart. Cela compte rarement en cuisine, mais peut jouer pour le pain ou la pâtisserie."}</p>
+<p>{"La tasse américaine usuelle contient 236,6 ml (les étiquettes nutritionnelles utilisent 240 ml). La « tasse métrique » des recettes australiennes, néo-zélandaises et de certaines recettes britanniques contient 250 ml, soit environ 6 % de plus. L’écart compte rarement au quotidien, mais peut peser sur des recettes aux proportions précises, comme le pain ou la pâtisserie."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="fr" items={BK_FAQ} />
@@ -429,7 +429,7 @@ description={"Convertir un volume entre tasses et cuillères à soupe."}
 <p>{"Masse et poids sont souvent confondus mais désignent des choses différentes. La masse est la quantité de matière d’un objet et ne change pas selon le lieu. Le poids est la force que la gravité exerce sur cette masse : un même objet pèse moins sur la Lune que sur la Terre."}</p>
 
 <ArticleSection title={"Pourquoi la distinction compte rarement"}>
-<p>{"À la surface de la Terre, la pesanteur est presque constante, et le poids est proportionnel à la masse. On peut donc employer indifféremment le kilogramme (unité de masse) et la livre (utilisée pour la masse comme pour la force) pour le poids corporel, les aliments ou les colis."}</p>
+<p>{"À la surface de la Terre, la pesanteur est presque constante : le poids est proportionnel à la masse presque partout où l’on vit. Le kilogramme et la livre (lb) mesurent tous deux une masse et conviennent donc pour le poids corporel, les aliments et les colis. La livre-force (lbf) est une unité de force distincte."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Kilogrammes, livres et onces"}>
@@ -455,15 +455,15 @@ description={"Convertir une masse entre kilogrammes et livres."}
   },
   "acres-hectares-square-meters-land-area-guide": {
     title: "Acres, hectares et mètres carrés : guide des unités de surface",
-    description: "D’où vient l’acre, comment il se compare à l’hectare et au mètre carré, et des repères concrets pour se représenter les surfaces courantes.",
+    description: "D’où vient l’acre, comment le convertir en hectares ou en mètres carrés et quelques exemples pour se représenter ces surfaces.",
     faq: LA_FAQ,
     howTo: {"name":"Convertir des acres en hectares","steps":[{"name":"Multiplier par 0,405","text":"Multipliez la surface en acres par environ 0,405 pour obtenir des hectares."},{"name":"Convertir en mètres carrés au besoin","text":"Multipliez la surface en acres par environ 4 047."}]},
     content: (
 <>
-<p>{"La surface d’un terrain se mesure en acres dans les pays à unités impériales, en hectares ou en mètres carrés dans le système métrique. Un acre vaut environ 4 047 m², soit 0,405 hectare : un rapport peu rond hérité de son origine de mesure agricole."}</p>
+<p>{"La surface d’un terrain se mesure en acres dans les pays à unités impériales, en hectares ou en mètres carrés dans le système métrique. Un acre vaut environ 4 047 m², soit 0,405 hectare : un facteur de conversion inhabituel, hérité d’une ancienne mesure agricole."}</p>
 
 <ArticleSection title={"L’origine de l’acre"}>
-<p>{"L’acre remonte à l’Angleterre médiévale et désignait la surface qu’un attelage de bœufs pouvait labourer en un jour. Il a été fixé à un rectangle d’un furlong (660 pieds) sur une chaîne (66 pieds), soit 43 560 pieds carrés. Cette origine agricole explique ses conversions peu rondes."}</p>
+<p>{"L’acre remonte à l’Angleterre médiévale et désignait la surface qu’un attelage de bœufs pouvait labourer en un jour. Il a été fixé à un rectangle d’un furlong (660 pieds) sur une chaîne (66 pieds), soit 43 560 pieds carrés. Cette origine agricole explique ses facteurs de conversion inhabituels."}</p>
 </ArticleSection>
 
 <ArticleSection title={"L’hectare et le mètre carré"}>
@@ -494,13 +494,13 @@ description={"Convertir une surface entre acres et hectares."}
     title: "Chevaux et kilowatts : comparer la puissance des moteurs selon les pays",
     description: "Comment chevaux et kilowatts mesurent tous deux la puissance, pourquoi les fiches européennes indiquent des kilowatts et pourquoi les différentes définitions du cheval donnent des valeurs légèrement différentes.",
     faq: HP_FAQ,
-    howTo: {"name":"Convertir des chevaux en kilowatts","steps":[{"name":"Multiplier par 0,746","text":"Multipliez la puissance en chevaux mécaniques (hp) par 0,746."},{"name":"Vérifier la définition utilisée","text":"Déterminez s’il s’agit de chevaux mécaniques, métriques (ch) ou électriques, dont les facteurs diffèrent légèrement."}]},
+    howTo: {"name":"Convertir des chevaux en kilowatts","steps":[{"name":"Vérifier le type de cheval","text":"Déterminez s’il s’agit de chevaux mécaniques (hp), métriques (PS/ch) ou électriques."},{"name":"Multiplier par le facteur correspondant","text":"Comptez environ 0,7457 kW par hp mécanique, 0,7355 kW par cheval métrique (PS/ch) et exactement 0,746 kW par cheval électrique."}]},
     content: (
 <>
 <p>{"Chevaux et kilowatts mesurent la puissance, c’est-à-dire la vitesse à laquelle un travail est effectué, et non l’énergie. Un cheval-vapeur mécanique (hp) vaut environ 0,746 kW. L’unité affichée dans les annonces dépend du système de mesure sur lequel repose la réglementation du pays."}</p>
 
 <ArticleSection title={"D’où vient le cheval-vapeur"}>
-<p>{"L’ingénieur écossais James Watt a forgé le terme au XVIIIe siècle pour vendre ses machines à vapeur en comparant leur rendement au travail d’un cheval. L’unité a survécu à la vapeur et reste la façon habituelle de décrire la puissance des voitures aux États-Unis et ailleurs."}</p>
+<p>{"L’ingénieur écossais James Watt a forgé le terme au XVIIIe siècle pour vendre ses machines à vapeur en comparant leur puissance à celle d’un cheval. L’unité a survécu à la vapeur et reste la façon habituelle de décrire la puissance des voitures aux États-Unis et ailleurs."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Pourquoi l’Europe utilise le kilowatt"}>
@@ -657,7 +657,7 @@ description={"Convertir une pression entre bar et PSI."}
 <p>{"La vitesse se mesure différemment selon le domaine : mph ou km/h sur la route, nœuds en navigation maritime et aérienne. Un nœud vaut un mille marin par heure, soit environ 1,15 mph ou 1,852 km/h. Il persiste surtout grâce à son lien direct avec les cartes de navigation."}</p>
 
 <ArticleSection title={"Pourquoi les nœuds existent"}>
-<p>{"Le mille marin a été défini pour qu’une minute de latitude corresponde à un mille. La distance est ainsi liée à la position sur la carte, et la vitesse en nœuds se traduit sans conversion en distance parcourue. Le nom vient d’une ancienne méthode : on filait une corde à nœuds pendant une durée fixée."}</p>
+<p>{"Le mille marin vaut exactement 1 852 m, soit à peu près une minute de latitude, ce qui relie la distance à la position sur la carte. Une vitesse en milles marins par heure (nœuds) se reporte donc directement sur la carte. Le nom vient d’une ancienne méthode de mesure : on laissait filer une corde à nœuds pendant une durée donnée."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Pourquoi l’aviation les a gardés"}>

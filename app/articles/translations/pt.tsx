@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "O que é o UTC?",
-    "answer": "O UTC (Tempo Universal Coordenado) é o padrão mundial que substituiu o GMT como base da hora civil. Cada fuso define-se como um desvio fixo, como UTC−5 ou UTC+9, ajustado numa hora onde há hora de verão."
+    "answer": "O UTC (tempo universal coordenado) é a referência mundial que substituiu o GMT como base da hora civil. A hora padrão de cada fuso é definida como um desvio em relação ao UTC, como UTC−5 ou UTC+9, e os fusos com hora de verão costumam adiantar o relógio uma hora durante parte do ano."
   },
   {
     "question": "Porque os fusos seguem as fronteiras em vez de linhas retas?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Todos os países usam a hora de verão?",
-    "answer": "Não. A maior parte da Europa e da América do Norte usa; a maior parte de África e da Ásia não. As datas variam e algumas regiões, como o Arizona, não participam."
+    "answer": "Não. A maior parte da Europa e da América do Norte aplica-a, mas a maioria dos países de África e da Ásia não. As datas variam e algumas regiões ficam de fora, como a maior parte do Arizona, nos EUA (a Nação Navajo aplica-a)."
   },
   {
     "question": "Porque a diferença horária entre cidades muda durante o ano?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Quem decidiu onde ficam os fusos?",
-    "answer": "O sistema atual vem da conferência de 1884 em Washington, onde 25 países escolheram Greenwich como referência. Depois, cada país foi alterando os limites dos fusos e as regras da hora de verão."
+    "answer": "O enquadramento remonta à Conferência Internacional do Meridiano de 1884, em Washington, com delegados de 25 países, que recomendou Greenwich como meridiano de origem. Não definiu os fusos atuais: cada país adotou os seus e desde então tem ajustado limites e regras da hora de verão."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Porque a água congela a 32 °F e não a 0 °F?",
-    "answer": "Fahrenheit baseou a escala numa salmoura (0 °F) e na temperatura do corpo (inicialmente cerca de 96 °F). Os 32 °F e 212 °F da água foram uma consequência, enquanto Celsius usou a água diretamente para 0 e 100."
+    "answer": "Fahrenheit construiu a sua escala com uma salmoura de laboratório (0 °F) e a temperatura do corpo (inicialmente fixada em cerca de 96 °F), pelo que a congelação e a ebulição da água calharam em 32 °F e 212 °F. Celsius, pelo contrário, partiu da água: primeiro 0 para a ebulição e 100 para a congelação, depois invertidos."
   },
   {
     "question": "Há uma temperatura igual em Celsius e Fahrenheit?",
@@ -64,7 +64,7 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Os EUA alguma vez tentaram adotar o sistema métrico?",
-    "answer": "Sim. A lei de 1975 tornou-o preferido e incentivou a conversão voluntária sem prazos nem obrigação, e estagnou. Na ciência, medicina, defesa e exportação, o métrico é o padrão."
+    "answer": "Sim. A lei da conversão métrica de 1975 organizou uma mudança voluntária sem prazos, que em grande parte estagnou. Uma alteração de 1988 tornou o sistema métrico o preferencial para o comércio. Já é a norma na ciência, na medicina, nas forças armadas e na indústria exportadora."
   },
   {
     "question": "Quais são as unidades base do sistema métrico?",
@@ -78,8 +78,8 @@ const MI_FAQ: ArticleFaqItem[] = [
 
 const BK_FAQ: ArticleFaqItem[] = [
   {
-    "question": "Quantas gramas tem uma chávena?",
-    "answer": "Depende do ingrediente. Uma chávena americana de farinha pesa cerca de 120–125 g, de açúcar cerca de 200 g e de água quase exatamente 240 g."
+    "question": "Quantos gramas tem uma chávena?",
+    "answer": "Depende do ingrediente, porque a chávena mede volume e o grama mede massa. Uma chávena americana de farinha pesa cerca de 120–125 g, uma de açúcar cerca de 200 g e uma de água cerca de 237 g."
   },
   {
     "question": "Quantas colheres de sopa há numa chávena?",
@@ -87,7 +87,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "A chávena americana é igual à métrica?",
-    "answer": "Não. A americana tem 240 ml e a métrica usada na Austrália, Nova Zelândia e Reino Unido tem 250 ml: pouco na cozinha corrente, relevante na pastelaria precisa."
+    "answer": "Não. A chávena habitual dos EUA tem cerca de 237 ml (arredondados para 240 ml nos rótulos nutricionais), enquanto a chávena métrica da Austrália, da Nova Zelândia e de algumas receitas britânicas tem 250 ml, cerca de 6% mais. Na cozinha do dia a dia raramente importa, mas na pastelaria de precisão pode importar."
   },
   {
     "question": "Porque os pasteleiros profissionais pesam em vez de usar chávenas?",
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Porque no dia a dia chamamos peso aos quilogramas e às libras?",
-    "answer": "Porque a gravidade da Terra é quase constante e massa e peso são proporcionais, embora o quilograma meça massa e a libra-força meça peso."
+    "answer": "À superfície da Terra a gravidade é quase constante, pelo que o peso é proporcional à massa. O quilograma e a libra (lb) medem massa, a que na linguagem corrente chamamos peso. A libra-força (lbf), tal como o newton, é outra unidade, que mede força."
   }
 ];
 
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "O que é um pascal, em termos simples?",
-    "answer": "A unidade SI de pressão: um newton de força sobre um metro quadrado. É muito pequena, por isso usam-se hecto, quilo e megapascais."
+    "answer": "A unidade SI de pressão: um newton sobre um metro quadrado. É muito pequena, por isso a meteorologia usa normalmente hectopascais (hPa), ou quilopascais (kPa) em alguns países, e a engenharia usa muitas vezes megapascais (MPa)."
   },
   {
     "question": "Que pressão devem ter os pneus?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Porque navios e aviões usam nós em vez de mph?",
-    "answer": "Um nó é uma milha náutica por hora e a milha náutica corresponde a um minuto de latitude, o que liga a velocidade à posição na carta."
+    "answer": "Um nó é uma milha náutica por hora, e uma milha náutica é próxima de um minuto de latitude. Assim, a velocidade relaciona-se facilmente com posições na carta, e por isso o uso mantém-se no mar e no ar."
   },
   {
     "question": "Quantas mph tem um nó?",
-    "answer": "Cerca de 1,15 mph (1,852 km/h)."
+    "answer": "Cerca de 1,15 mph, ou exatamente 1,852 km/h."
   },
   {
     "question": "Porque o Reino Unido usa mph mas o resto é métrico?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Qual a diferença entre milha náutica e milha terrestre?",
-    "answer": "A náutica (cerca de 1,852 km) é maior do que a terrestre (cerca de 1,609 km). A primeira baseia-se na circunferência da Terra; a segunda, em antigas medidas romanas e inglesas."
+    "answer": "A milha náutica (exatamente 1852 m) é mais longa do que a milha terrestre (cerca de 1,609 km). A primeira baseia-se no perímetro da Terra; a segunda, em antigas medidas agrárias romanas e inglesas."
   }
 ];
 
@@ -239,13 +239,13 @@ export const PT_ARTICLES: TranslationsFor<"pt"> = {
 
 <ArticleSection title={"O que é um fuso horário e para que serve?"}>
 <ArticleSubsection title={"A hora solar local"}>
-<p>{"Durante quase toda a história, a hora era local. As cidades acertavam os relógios pelo Sol: meio-dia quando estava mais alto. Esta hora solar média bastava a uma sociedade agrícola que viajava devagar e em que poucos minutos de diferença entre cidades não importavam."}</p>
+<p>{"Durante a maior parte da história, a hora era local. Cada terra acertava o relógio pelo sol: quando este atingia o ponto mais alto (meio-dia solar), batiam as doze. Esta hora solar local servia sociedades agrícolas em que se viajava devagar e uns minutos de diferença entre duas terras não importavam."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"O problema dos caminhos de ferro"}>
 <p>{"Os comboios mudaram tudo. Percorriam distâncias tão grandes que horários baseados no meio-dia local de cada estação se tornaram impraticáveis. No século XIX, as companhias norte-americanas usavam dezenas de horas «padrão» diferentes, o que causava confusão e por vezes colisões."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"O meridiano de Greenwich e o UTC"}>
-<p>{"A solução foram os fusos padronizados. Em 1884, na Conferência Internacional do Meridiano em Washington, delegados de 25 países acordaram que o meridiano zero passaria pelo Observatório de Greenwich, em Inglaterra. O globo foi dividido em 24 fatias de 15 graus, com uma hora de diferença entre elas. Essa referência, o Tempo Médio de Greenwich (GMT), foi entretanto substituída pelo UTC. Cada fuso pode escrever-se como um desvio, como UTC−5 ou UTC+9."}</p>
+<p>{"A solução foram os fusos normalizados. Na Conferência Internacional do Meridiano de 1884, em Washington, participaram delegados de 25 países, e foi recomendado Greenwich, em Inglaterra, como meridiano de origem (0°). Em teoria o globo divide-se em 24 faixas de 15 graus separadas por uma hora, mas os governos adotaram os fusos oficiais separadamente. Hoje os desvios exprimem-se em relação ao UTC, que sucedeu ao tempo médio de Greenwich (GMT) como referência, por exemplo UTC−5 ou UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -253,7 +253,7 @@ export const PT_ARTICLES: TranslationsFor<"pt"> = {
 <p>{"Os fusos são definidos pela longitude, linhas que vão de polo a polo, e não pela latitude."}</p>
 <ul className="list-disc space-y-1 ps-5">
 <li><strong>{"Porque este e oeste importam:"}</strong>{" a Terra roda de oeste para este, por isso o Sol parece nascer a este. Longitudes diferentes viram-se para o Sol em momentos diferentes: quando é meio-dia em Londres, amanhece em Nova Iorque e é noite em Tóquio. Por isso, voar para este ou oeste (Nova Iorque–Londres) provoca jet lag, mas um voo quase direto de norte a sul (Nova Iorque–Bogotá) não."}</li>
-<li><strong>{"Porque norte e sul não importam:"}</strong>{" a latitude determina o clima e a duração do dia, não a hora do relógio. Todos os pontos de um meridiano, do Ártico aos trópicos, vivem o mesmo momento do dia."}</li>
+<li><strong>{"Porque norte e sul não importam:"}</strong>{" A latitude influencia o clima e a duração do dia, mas não a hora solar. Os locais no mesmo meridiano, do Ártico aos trópicos, têm aproximadamente a mesma hora solar, mas não necessariamente a mesma hora oficial, luz do dia ou nascer do sol."}</li>
 </ul>
 </ArticleSection>
 
@@ -274,7 +274,7 @@ export const PT_ARTICLES: TranslationsFor<"pt"> = {
 <li>{"A maior parte da Europa e da América do Norte aplica-a."}</li>
 <li>{"A maior parte de África e da Ásia não."}</li>
 <li>{"As datas variam: os EUA e a UE não mudam os relógios na mesma semana."}</li>
-<li>{"Algumas regiões não mudam de todo (por exemplo, o Arizona)."}</li>
+<li>{"Algumas regiões de um país ficam de fora (a maior parte do Arizona, nos EUA, por exemplo)."}</li>
 </ul>
 <p>{"Por isso, a diferença entre dois lugares pode variar. Entre Nova Iorque e Londres são normalmente 5 horas, mas 4 em algumas semanas da primavera, porque os EUA mudam primeiro."}</p>
 </ArticleSubsection>
@@ -283,14 +283,14 @@ export const PT_ARTICLES: TranslationsFor<"pt"> = {
 <ArticleFAQ locale="pt" items={TZ_FAQ} />
 
 <ArticleCallout title={"Encontrar um fuso ou as datas da hora de verão"}>
-<p>{"Na "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definição de hora de verão"}</Link>{" encontra as datas exatas por região (em inglês). Na "}<Link href="/definitions/timezones" className="underline">{"lista completa de fusos"}</Link>{" está o desvio de cada um face ao UTC."}</p>
+<p>{"A "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definição de hora de verão"}</Link>{" apresenta as regras e as datas habituais de mudança de algumas regiões (em inglês). A "}<Link href="/definitions/timezones" className="underline">{"lista completa de fusos horários"}</Link>{" indica o desvio UTC de cada fuso (em inglês)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="pt"
 href="/timezone"
 title={"Conversor de fusos horários"}
-description={"Converta uma hora entre dois fusos com ajuste automático da hora de verão."}
+description={"Converta uma hora entre dois fusos com os desvios de hoje, incluindo a hora de verão."}
 />
 </>
     ),
@@ -343,14 +343,14 @@ description={"Converta temperaturas entre Celsius e Fahrenheit."}
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Quase todos os países adotaram oficialmente o sistema métrico (o Sistema Internacional de Unidades, SI). A exceção mais conhecida são os Estados Unidos, onde continuam a usar-se milhas, libras e Fahrenheit, embora o sistema métrico seja oficialmente o preferido desde 1975."}</p>
+<p>{"Quase todos os países usam oficialmente o sistema métrico (Sistema Internacional de Unidades, SI). A exceção mais conhecida são os Estados Unidos, onde se continuam a usar milhas, libras e graus Fahrenheit no dia a dia, embora uma lei de 1988 tenha tornado o sistema métrico o preferencial para o comércio."}</p>
 
 <ArticleSection title={"De onde vem o sistema imperial"}>
 <p>{"Polegadas, pés, milhas, libras e onças evoluíram ao longo de séculos a partir de medidas romanas, anglo-saxónicas e medievais, muitas vezes ligadas a referências do quotidiano, como o comprimento de um pé. A Grã-Bretanha fixou-as em 1824. Os EUA herdaram versões coloniais anteriores e mantiveram-nas em grande parte, mesmo depois de a Grã-Bretanha adotar o sistema métrico."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Porque os EUA não mudaram"}>
-<p>{"A Lei de Conversão Métrica de 1975 declarou o sistema métrico preferido no comércio e criou um conselho para a transição voluntária. Ao contrário de outros países, não fixou prazos nem obrigação, e a resistência do público e da indústria, somada ao custo de substituir ferramentas, sinais e normas, travou o processo nos anos 1980."}</p>
+<p>{"A lei da conversão métrica de 1975 criou um organismo para coordenar uma mudança voluntária, sem prazos nem obrigações. A resistência do público e da indústria, a par do custo de substituir ferramentas, sinalização e normas, fez estagnar o processo nos anos 80. Uma alteração de 1988 designou o sistema métrico como preferencial para o comércio e obrigou os organismos federais a usá-lo, com exceções."}</p>
 <p>{"Na prática, a ciência, a medicina, as forças armadas e as indústrias exportadoras dos EUA já usam amplamente unidades métricas, que aparecem nas embalagens. As imperiais persistem sobretudo no quotidiano: sinais de trânsito, receitas, meteorologia e peso corporal."}</p>
 </ArticleSection>
 
@@ -386,10 +386,10 @@ description={"Converta distâncias entre quilómetros e milhas."}
     howTo: {"name":"Como converter chávenas em gramas na pastelaria","steps":[{"name":"Identificar o ingrediente","text":"Veja o que está a medir: o peso de uma chávena depende da densidade (farinha, açúcar e manteiga são diferentes)."},{"name":"Usar o fator do ingrediente","text":"Multiplique o número de chávenas pelo peso por chávena desse ingrediente, por exemplo cerca de 120 g para farinha de trigo."},{"name":"Pesar para ter precisão","text":"Use uma balança quando as proporções importam: o volume é demasiado inconsistente."}]},
     content: (
 <>
-<p>{"Chávenas e colheres medem volume, enquanto as gramas medem peso, por isso não há uma conversão única: depende da densidade do ingrediente. Uma chávena de farinha e uma de açúcar ocupam o mesmo, mas não pesam o mesmo. É por isso que as receitas precisas, sobretudo de pastelaria, indicam cada vez mais o peso."}</p>
+<p>{"As chávenas e as colheres de sopa medem volume, enquanto os gramas medem massa (chamada «peso» nas receitas), pelo que não há uma conversão única: depende da densidade do ingrediente. Uma chávena de farinha e uma de açúcar têm o mesmo volume, mas pesos diferentes, e por isso as receitas precisas, sobretudo de pastelaria, indicam cada vez mais o peso."}</p>
 
 <ArticleSection title={"Volume e peso na cozinha"}>
-<p>{"As medidas (chávenas, colheres de sopa e de chá, onças fluidas) medem o espaço ocupado; a balança mede o peso. Na água e no leite, os valores quase coincidem, pois a densidade é próxima de 1 g/ml. Na farinha, no açúcar ou na manteiga, depende muito de como se enche a medida."}</p>
+<p>{"As chávenas e colheres medidoras medem o espaço que um ingrediente ocupa; a balança de cozinha mede a sua massa, normalmente em gramas ou onças. Na água e no leite, os gramas equivalem aproximadamente aos mililitros; o mesmo não acontece com a farinha, o açúcar ou o óleo."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Conversões frequentes"}>
@@ -397,7 +397,7 @@ description={"Converta distâncias entre quilómetros e milhas."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 chávena EUA = 16 colheres de sopa = 48 colheres de chá"}</li>
 <li>{"1 colher de sopa = 3 colheres de chá"}</li>
-<li>{"1 chávena de água ≈ 240 g"}</li>
+<li>{"1 chávena americana de água ≈ 237 g"}</li>
 <li>{"1 chávena de farinha (à colher, sem calcar) ≈ 120–125 g"}</li>
 <li>{"1 chávena de açúcar ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Converta distâncias entre quilómetros e milhas."}
 </ArticleSection>
 
 <ArticleSection title={"Chávena americana e chávena métrica"}>
-<p>{"A chávena dos EUA tem 240 ml. A «chávena métrica» de receitas australianas, neozelandesas e por vezes britânicas tem 250 ml, mais 4 %. Na cozinha corrente quase não se nota, mas pode fazer diferença em pão e pastelaria delicada."}</p>
+<p>{"A chávena habitual dos EUA tem 236,6 ml (os rótulos nutricionais usam 240 ml). A «chávena métrica» das receitas australianas, neozelandesas e de algumas britânicas tem 250 ml, cerca de 6% mais. A diferença raramente importa no dia a dia, mas pode afetar receitas de proporções precisas, como pão ou pastelaria."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="pt" items={BK_FAQ} />
@@ -421,7 +421,7 @@ description={"Converta volumes entre chávenas e colheres de sopa."}
   },
   "mass-vs-weight-kg-lb-oz-explained": {
     title: "Massa e peso: perceber quilogramas, libras e onças",
-    description: "A diferença física entre massa e peso, a relação entre quilogramas, libras e onças e porque balanças e receitas os misturam sem problema.",
+    description: "A diferença física entre massa e peso, a relação entre quilogramas, libras e onças e porque, no dia a dia, falamos de peso mesmo quando medimos a massa.",
     faq: MW_FAQ,
     howTo: {"name":"Como converter quilogramas em libras","steps":[{"name":"Multiplicar por 2,20462","text":"Multiplique a massa em quilogramas por 2,20462 para obter libras."},{"name":"Converter o resto em onças se necessário","text":"Multiplique a parte decimal das libras por 16."}]},
     content: (
@@ -429,7 +429,7 @@ description={"Converta volumes entre chávenas e colheres de sopa."}
 <p>{"Massa e peso confundem-se muitas vezes, mas não são a mesma coisa. A massa é a quantidade de matéria de um corpo e não depende do local. O peso é a força com que a gravidade atua sobre essa massa, por isso um objeto pesa menos na Lua do que na Terra."}</p>
 
 <ArticleSection title={"Porque a diferença raramente importa"}>
-<p>{"À superfície da Terra, a gravidade é quase constante e o peso é proporcional à massa. Por isso, o quilograma (unidade de massa) e a libra (usada para massa e força) servem sem problemas para o peso corporal, alimentos e encomendas."}</p>
+<p>{"À superfície da Terra a gravidade é quase constante, pelo que o peso é proporcional à massa em quase todos os sítios habitados. O quilograma e a libra (lb) medem massa e servem, por isso, para o peso corporal, os alimentos e as encomendas. A libra-força (lbf) é outra unidade, de força."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Quilogramas, libras e onças"}>
@@ -494,7 +494,7 @@ description={"Converta áreas entre acres e hectares."}
     title: "Cavalos-vapor e quilowatts: comparar a potência dos motores entre países",
     description: "Como cavalos-vapor e quilowatts medem a potência, porque as fichas europeias indicam quilowatts e porque as várias definições de cavalo-vapor dão números ligeiramente diferentes.",
     faq: HP_FAQ,
-    howTo: {"name":"Como converter cavalos-vapor em quilowatts","steps":[{"name":"Multiplicar por 0,746","text":"Multiplique a potência em cavalos mecânicos (hp) por 0,746."},{"name":"Confirmar a definição","text":"Verifique se são cavalos mecânicos, métricos (cv) ou elétricos: os fatores diferem ligeiramente."}]},
+    howTo: {"name":"Como converter cavalos-vapor em quilowatts","steps":[{"name":"Confirme o tipo de cavalo","text":"Veja se se trata de cavalos mecânicos (hp), métricos (PS/CV) ou elétricos."},{"name":"Multiplique pelo fator correspondente","text":"Use cerca de 0,7457 kW por hp mecânico, 0,7355 kW por cv métrico e exatamente 0,746 kW por cavalo elétrico."}]},
     content: (
 <>
 <p>{"Cavalos-vapor e quilowatts medem potência, isto é, a rapidez com que se realiza trabalho, e não energia. Um cavalo-vapor mecânico (hp) equivale a cerca de 0,746 kW. A unidade que aparece num anúncio depende do sistema de medida previsto na lei do país."}</p>
@@ -657,7 +657,7 @@ description={"Converta pressão entre bar e PSI."}
 <p>{"A velocidade mede-se de forma diferente consoante o meio: km/h ou mph nas estradas, nós na navegação marítima e aérea. Um nó é uma milha náutica por hora, cerca de 1,15 mph ou 1,852 km/h. Mantém-se sobretudo pela ligação direta às cartas de navegação."}</p>
 
 <ArticleSection title={"Porque se usam os nós"}>
-<p>{"A milha náutica foi definida para que um minuto de latitude valesse uma milha. A distância fica assim ligada à posição no mapa, e uma velocidade em nós traduz-se sem cálculos em distância percorrida. O nome vem da antiga barquinha: soltava-se uma corda com nós durante um tempo fixo e contavam-se."}</p>
+<p>{"A milha náutica mede exatamente 1852 m, cerca de um minuto de latitude, o que liga a distância à posição na carta. A velocidade em milhas náuticas por hora (nós) transpõe-se assim diretamente para a carta. O nome vem de um antigo método em que se largava uma corda com nós durante um tempo fixo."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Porque a aviação os manteve"}>

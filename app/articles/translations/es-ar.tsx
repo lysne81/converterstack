@@ -18,7 +18,7 @@ import type { TranslationsFor } from "./types";
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "¿Qué es UTC?",
-    "answer": "UTC (Tiempo Universal Coordinado) es el estándar mundial que sustituyó al GMT como base de la hora civil. Cada huso se define como un desfase fijo, como UTC−5 o UTC+9, que cambia una hora donde hay horario de verano."
+    "answer": "UTC (tiempo universal coordinado) es la referencia mundial que sustituyó al GMT como base de la hora civil. La hora estándar de cada huso se define como un desfase respecto a UTC, como UTC−5 o UTC+9, y los husos con horario de verano suelen adelantar el reloj una hora durante parte del año."
   },
   {
     "question": "¿Por qué los husos siguen fronteras y no líneas rectas?",
@@ -26,7 +26,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Todos los países usan el horario de verano?",
-    "answer": "No. La mayoría de Europa y Norteamérica lo usa, pero la mayoría de África y Asia no. Además, las fechas varían y algunas zonas, como Arizona, quedan fuera."
+    "answer": "No. La mayor parte de Europa y Norteamérica lo aplica, pero la mayoría de países de África y Asia no. Las fechas varían y algunas regiones no participan, como la mayor parte de Arizona en EE. UU. (la Nación Navajo sí lo aplica)."
   },
   {
     "question": "¿Por qué cambia la diferencia horaria entre dos ciudades durante el año?",
@@ -34,7 +34,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Quién decidió dónde están los husos?",
-    "answer": "El marco actual viene de la Conferencia Internacional del Meridiano de 1884 en Washington, donde 25 países eligieron el meridiano de Greenwich como referencia. Después cada país ajustó sus límites y sus reglas de verano."
+    "answer": "El marco se remonta a la Conferencia Internacional del Meridiano de 1884 en Washington, con delegados de 25 países, que recomendó Greenwich como meridiano de origen. No fijó los husos actuales: cada país los adoptó por separado y desde entonces ha ajustado sus límites y sus reglas de horario de verano."
   }
 ];
 
@@ -45,7 +45,7 @@ const CF_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Por qué el agua se congela a 32 °F y no a 0 °F?",
-    "answer": "Fahrenheit basó su escala en una salmuera (0 °F) y en la temperatura corporal (unos 96 °F al principio). Los 32 °F y 212 °F del agua resultaron de ello, mientras que Celsius eligió 0 y 100 para el agua."
+    "answer": "Fahrenheit construyó su escala a partir de una salmuera de laboratorio (0 °F) y la temperatura corporal (fijada al principio en unos 96 °F), así que la congelación y la ebullición del agua quedaron en 32 °F y 212 °F. Celsius, en cambio, basó su escala en el agua: al principio 0 para la ebullición y 100 para la congelación, y después se invirtió."
   },
   {
     "question": "¿Hay una temperatura igual en Celsius y Fahrenheit?",
@@ -64,7 +64,7 @@ const MI_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Ha intentado Estados Unidos pasar al sistema métrico?",
-    "answer": "Sí. La ley de 1975 lo declaró preferente y animó a una conversión voluntaria, sin plazos ni obligación, y el esfuerzo se diluyó. El métrico es la norma en ciencia, medicina, ejército y exportación."
+    "answer": "Sí. La Ley de Conversión Métrica de 1975 organizó un cambio voluntario sin plazos, que en gran medida se estancó. Una enmienda de 1988 declaró el sistema métrico preferente para el comercio. Ya es el estándar en la ciencia, la medicina, el ejército y la industria exportadora."
   },
   {
     "question": "¿Cuáles son las unidades básicas del sistema métrico?",
@@ -79,7 +79,7 @@ const MI_FAQ: ArticleFaqItem[] = [
 const BK_FAQ: ArticleFaqItem[] = [
   {
     "question": "¿Cuántos gramos tiene una taza?",
-    "answer": "Depende del ingrediente. Una taza estadounidense de harina pesa unos 120–125 g, de azúcar unos 200 g y de agua casi exactamente 240 g."
+    "answer": "Depende del ingrediente, porque una taza mide volumen y el gramo, masa. Una taza estadounidense de harina pesa unos 120–125 g, una de azúcar unos 200 g y una de agua unos 237 g."
   },
   {
     "question": "¿Cuántas cucharadas hay en una taza?",
@@ -87,7 +87,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Es igual la taza estadounidense que la métrica?",
-    "answer": "No. La estadounidense mide 240 ml y la métrica de Australia, Nueva Zelanda y el Reino Unido, 250 ml: poco en la cocina diaria, relevante en repostería precisa."
+    "answer": "No. La taza habitual de EE. UU. tiene unos 237 ml (las etiquetas nutricionales la redondean a 240 ml), mientras que la taza métrica de Australia, Nueva Zelanda y algunas recetas británicas tiene 250 ml, un 6 % más. En la cocina diaria rara vez importa, pero en repostería de precisión sí."
   },
   {
     "question": "¿Por qué los profesionales pesan en vez de usar tazas?",
@@ -110,7 +110,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Por qué se usan kilos y libras como peso en el día a día?",
-    "answer": "Porque la gravedad terrestre es casi constante y masa y peso son proporcionales, aunque el kilogramo mide masa y la libra-fuerza, peso."
+    "answer": "En la superficie de la Tierra la gravedad es casi constante, así que el peso es proporcional a la masa. El kilogramo y la libra (lb) miden masa, que en el habla cotidiana llamamos peso. La libra-fuerza (lbf), como el newton, es otra unidad que mide fuerza."
   }
 ];
 
@@ -155,7 +155,7 @@ const HP_FAQ: ArticleFaqItem[] = [
 const CJ_FAQ: ArticleFaqItem[] = [
   {
     "question": "¿La Caloría de los alimentos es la caloría de la física?",
-    "answer": "No. La Caloría alimentaria (kcal) son 1000 calorías físicas: un tentempié de 200 «calorías» son 200 000."
+    "answer": "No. La Caloría alimentaria (kcal) son 1000 calorías físicas: un snack de 200 «calorías» son 200 000."
   },
   {
     "question": "¿Cuántos julios tiene una caloría?",
@@ -178,7 +178,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿Qué es un pascal, en pocas palabras?",
-    "answer": "La unidad de presión del SI: un newton sobre un metro cuadrado. Es muy pequeña, así que se usan hectopascales, kilopascales o megapascales."
+    "answer": "La unidad de presión del SI: un newton sobre un metro cuadrado. Es muy pequeña, así que los partes meteorológicos suelen usar hectopascales (hPa), o kilopascales (kPa) en algunos países, y en ingeniería se usan a menudo megapascales (MPa)."
   },
   {
     "question": "¿Qué presión deben tener mis neumáticos?",
@@ -193,11 +193,11 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "¿Por qué barcos y aviones usan nudos y no mph?",
-    "answer": "Un nudo es una milla náutica por hora, y esta corresponde a un minuto de latitud: la velocidad se relaciona directamente con la posición en la carta."
+    "answer": "Un nudo es una milla náutica por hora, y una milla náutica se aproxima a un minuto de latitud. Así la velocidad se relaciona fácilmente con las posiciones en la carta, y por eso se sigue usando en el mar y en el aire."
   },
   {
     "question": "¿Cuántas mph es un nudo?",
-    "answer": "Unas 1,15 mph (1,852 km/h)."
+    "answer": "Unas 1,15 mph, o exactamente 1,852 km/h."
   },
   {
     "question": "¿Por qué el Reino Unido usa mph en carretera y métrico en lo demás?",
@@ -205,7 +205,7 @@ const KN_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "¿En qué se diferencian la milla náutica y la terrestre?",
-    "answer": "La náutica (unos 1,852 km) es más larga que la terrestre (unos 1,609 km). La primera se basa en la circunferencia de la Tierra y la segunda en antiguas medidas romanas e inglesas."
+    "answer": "La milla náutica (exactamente 1852 m) es más larga que la milla terrestre (unos 1,609 km). La primera se basa en la circunferencia de la Tierra; la segunda, en antiguas medidas agrarias romanas e inglesas."
   }
 ];
 
@@ -239,13 +239,13 @@ export const ES_AR_ARTICLES: TranslationsFor<"es-ar"> = {
 
 <ArticleSection title={"¿Qué es un huso horario y por qué hace falta?"}>
 <ArticleSubsection title={"La hora solar local"}>
-<p>{"Durante la mayor parte de la historia, la hora fue local. Los pueblos ajustaban sus relojes al sol: cuando estaba en lo más alto, daban las doce. Esta hora solar media bastaba en una sociedad agrícola donde se viajaba despacio y unos minutos de diferencia entre pueblos no importaban."}</p>
+<p>{"Durante casi toda la historia, la hora era local. Cada pueblo ajustaba su reloj al sol: cuando alcanzaba el punto más alto (mediodía solar), sonaban las doce. Esta hora solar local servía a sociedades agrarias en las que se viajaba despacio y unos minutos de diferencia entre dos pueblos no importaban."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"El problema del ferrocarril"}>
 <p>{"El ferrocarril lo cambió todo. Los trenes recorrían tales distancias que los horarios basados en el mediodía de cada estación dejaron de ser viables. En el siglo XIX, las compañías estadounidenses usaban decenas de horas «oficiales» distintas, lo que causaba confusión y a veces choques."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"El meridiano de Greenwich y UTC"}>
-<p>{"La solución fue crear husos normalizados. En la Conferencia Internacional del Meridiano de 1884, en Washington, representantes de 25 países acordaron que el primer meridiano (0°) pasara por el observatorio de Greenwich, en Inglaterra. El globo se dividió en 24 franjas de 15 grados, separadas por una hora. Esa referencia, llamada Tiempo Medio de Greenwich (GMT), es hoy el Tiempo Universal Coordinado (UTC). Cada huso puede expresarse como un desfase, por ejemplo UTC−5 o UTC+9."}</p>
+<p>{"La solución fueron los husos normalizados. A la Conferencia Internacional del Meridiano de 1884, en Washington, asistieron delegados de 25 países, y recomendó Greenwich, en Inglaterra, como meridiano de origen (0°). En teoría el globo se divide en 24 franjas de 15 grados separadas por una hora, pero los gobiernos adoptaron sus husos oficiales por separado. Hoy los desfases se expresan respecto a UTC, que sucedió al tiempo medio de Greenwich (GMT) como referencia, por ejemplo UTC−5 o UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -253,7 +253,7 @@ export const ES_AR_ARTICLES: TranslationsFor<"es-ar"> = {
 <p>{"Los husos se definen por la longitud, las líneas que unen los polos, no por la latitud."}</p>
 <ul className="list-disc space-y-1 ps-5">
 <li><strong>{"Por qué importan el este y el oeste:"}</strong>{" la Tierra gira de oeste a este, así que el sol parece salir por el este. Como cada longitud mira al sol en un momento distinto, cuando es mediodía en Londres amanece en Nueva York y es de noche en Tokio. Por eso un vuelo hacia el este o el oeste (Nueva York–Londres) provoca jet lag, y uno casi norte-sur (Nueva York–Bogotá) no."}</li>
-<li><strong>{"Por qué no importan el norte y el sur:"}</strong>{" la latitud determina el clima y la duración del día, no la hora. Todos los puntos de un mismo meridiano, del Ártico a los trópicos, viven el mismo momento del día."}</li>
+<li><strong>{"Por qué no importan el norte y el sur:"}</strong>{" La latitud influye en el clima y en la duración del día, pero no en la hora solar. Los lugares de un mismo meridiano, del Ártico a los trópicos, tienen aproximadamente la misma hora solar, pero no necesariamente la misma hora oficial, luz ni hora de salida del sol."}</li>
 </ul>
 </ArticleSection>
 
@@ -274,7 +274,7 @@ export const ES_AR_ARTICLES: TranslationsFor<"es-ar"> = {
 <li>{"La mayoría de los países de Europa y Norteamérica lo observan."}</li>
 <li>{"La mayoría de los de África y Asia no."}</li>
 <li>{"Las fechas de cambio difieren: Estados Unidos y la UE no adelantan los relojes la misma semana."}</li>
-<li>{"Algunas regiones no lo aplican (Arizona, por ejemplo)."}</li>
+<li>{"Algunas regiones de un país no participan (la mayor parte de Arizona en EE. UU., por ejemplo)."}</li>
 </ul>
 <p>{"La diferencia entre dos lugares puede variar durante el año. Entre Nueva York y Londres suele ser de 5 horas, pero pasa a 4 durante unas semanas en primavera, porque Estados Unidos cambia antes."}</p>
 </ArticleSubsection>
@@ -283,14 +283,14 @@ export const ES_AR_ARTICLES: TranslationsFor<"es-ar"> = {
 <ArticleFAQ locale="es-ar" items={TZ_FAQ} />
 
 <ArticleCallout title={"Consultar un huso o las fechas del horario de verano"}>
-<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definición de horario de verano"}</Link>{" recoge las fechas exactas de cada región (en inglés). La "}<Link href="/definitions/timezones" className="underline">{"lista completa de husos"}</Link>{" muestra el desfase UTC de cada uno."}</p>
+<p>{"La "}<Link href="/definitions/timezones/daylight-saving-time" className="underline">{"definición del horario de verano"}</Link>{" reúne las reglas y las fechas habituales de cambio de algunas regiones (en inglés). La "}<Link href="/definitions/timezones" className="underline">{"lista completa de husos horarios"}</Link>{" muestra el desfase UTC de cada uno (en inglés)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="es-ar"
 href="/timezone"
 title={"Conversor de husos horarios"}
-description={"Convertí la hora entre dos husos, con el horario de verano aplicado automáticamente."}
+description={"Convertí una hora entre dos husos con los desfases de hoy, incluido el horario de verano."}
 />
 </>
     ),
@@ -306,10 +306,10 @@ description={"Convertí la hora entre dos husos, con el horario de verano aplica
 
 <ArticleSection title={"Cómo se definió cada escala"}>
 <ArticleSubsection title={"Fahrenheit: una mezcla de laboratorio y el cuerpo humano"}>
-<p>{"El físico alemán Daniel Gabriel Fahrenheit propuso su escala hacia 1724. Fijó 0 °F cerca del punto de congelación de una salmuera saturada, una de las temperaturas más frías que podía producir de forma fiable, y unos 96 °F cerca de la temperatura corporal. Así, el agua quedó congelándose a 32 °F e hirviendo a 212 °F, con 180 grados entre ambos, de ahí esas cifras aparentemente arbitrarias."}</p>
+<p>{"El físico alemán Daniel Gabriel Fahrenheit propuso su escala hacia 1724. Fijó 0 °F cerca del punto de congelación de una salmuera saturada, una de las temperaturas más frías que podía producir de forma fiable, y unos 96 °F cerca de la temperatura corporal. En esta escala, a presión atmosférica normal, el agua se congela a 32 °F y hierve a 212 °F, con 180 grados entre ambos puntos, de ahí esas cifras aparentemente arbitrarias."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Celsius: basada en el agua"}>
-<p>{"El astrónomo sueco Anders Celsius propuso en 1742 una escala basada directamente en el agua: primero con 0 para la ebullición y 100 para la congelación, y luego invertida a la forma actual. Sus números redondos para una sustancia disponible en todas partes la convirtieron en la unidad del sistema métrico y, después, en la base del kelvin."}</p>
+<p>{"El astrónomo sueco Anders Celsius propuso en 1742 una escala basada directamente en el agua: primero con 0 para la ebullición y 100 para la congelación, y luego invertida a la forma actual. Sus números redondos para una sustancia disponible en todas partes hicieron que la escala se adoptara para expresar temperaturas en el sistema métrico. El grado Celsius tiene el mismo tamaño que el kelvin, aunque las escalas parten de orígenes distintos."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -343,14 +343,14 @@ description={"Convertí temperaturas entre Celsius y Fahrenheit."}
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Casi todos los países tienen el sistema métrico (Sistema Internacional de Unidades, SI) como sistema oficial. Estados Unidos es la excepción más conocida: sigue usando millas, libras y Fahrenheit a diario, aunque el métrico es el sistema oficialmente preferido desde 1975."}</p>
+<p>{"Casi todos los países usan oficialmente el sistema métrico (Sistema Internacional de Unidades, SI). La excepción más conocida es Estados Unidos, que sigue usando millas, libras y grados Fahrenheit a diario, aunque una ley de 1988 declaró el sistema métrico preferente para el comercio."}</p>
 
 <ArticleSection title={"De dónde viene el sistema imperial"}>
 <p>{"Pulgadas, pies, millas, libras y onzas evolucionaron durante siglos a partir de medidas romanas, anglosajonas y medievales, a menudo ligadas a referencias cotidianas como el largo de un pie. Gran Bretaña las formalizó en 1824. Estados Unidos heredó versiones anteriores de la época colonial y las conservó en gran medida, incluso cuando el Reino Unido pasó al métrico."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Por qué Estados Unidos no cambió"}>
-<p>{"La Ley de Conversión Métrica de 1975 declaró el sistema métrico preferente para el comercio y creó una junta para coordinar una conversión voluntaria. A diferencia de otros países, no fijó plazos ni obligaciones, y la resistencia del público y la industria, junto con el coste de cambiar herramientas, señales y normas, estancó el esfuerzo en los años ochenta."}</p>
+<p>{"La Ley de Conversión Métrica de 1975 creó un organismo para coordinar un cambio voluntario, sin plazos ni obligaciones. La resistencia del público y de la industria, junto con el costo de sustituir herramientas, señales y normas, estancó el proceso hacia los años ochenta. Una enmienda de 1988 designó el sistema métrico como preferente para el comercio y obligó a las agencias federales a usarlo, con excepciones."}</p>
 <p>{"En la práctica, Estados Unidos ya usa mucho el métrico en ciencia, medicina, ejército e industria exportadora, y los envases lo indican. El imperial persiste sobre todo en la vida diaria: señales, recetas, el tiempo y el peso corporal."}</p>
 </ArticleSection>
 
@@ -386,10 +386,10 @@ description={"Convertí distancias entre kilómetros y millas."}
     howTo: {"name":"Cómo convertir tazas a gramos en repostería","steps":[{"name":"Identificar el ingrediente","text":"Fijate en qué estás midiendo, porque los gramos por taza varían con la densidad (harina, azúcar y manteca difieren)."},{"name":"Usar el factor del ingrediente","text":"Multiplicá las tazas por los gramos por taza de ese ingrediente, por ejemplo unos 120 g para la harina común."},{"name":"Pesar para mayor precisión","text":"Usá una balanza cuando importen las proporciones, porque medir por volumen varía demasiado."}]},
     content: (
 <>
-<p>{"Las tazas y cucharadas miden volumen y los gramos miden peso, así que no hay una conversión universal: depende de la densidad del ingrediente. Una taza de harina y una de azúcar tienen el mismo volumen pero no el mismo peso. Por eso las recetas precisas, sobre todo de repostería, indican cada vez más el peso."}</p>
+<p>{"Las tazas y las cucharadas miden volumen, mientras que los gramos miden masa (llamada «peso» en las recetas), así que no hay una conversión única: depende de la densidad del ingrediente. Una taza de harina y una de azúcar tienen el mismo volumen pero pesan diferente, y por eso las recetas precisas, sobre todo de repostería, indican cada vez más el peso."}</p>
 
 <ArticleSection title={"Volumen y peso en la cocina"}>
-<p>{"Las tazas y cucharas medidoras (tazas, cucharadas, cucharaditas, onzas líquidas) miden el espacio que ocupa algo; la balanza mide su peso. Con agua o leche casi coinciden, porque su densidad es cercana a 1 g/ml. Con harina, azúcar o manteca depende mucho de cómo se llene."}</p>
+<p>{"Las tazas y cucharas medidoras miden el espacio que ocupa un ingrediente; la balanza de cocina mide su masa, normalmente en gramos u onzas. En el agua y la leche, los gramos equivalen aproximadamente a los mililitros; no ocurre así con la harina, el azúcar o el aceite."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Conversiones habituales"}>
@@ -397,7 +397,7 @@ description={"Convertí distancias entre kilómetros y millas."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 taza estadounidense = 16 cucharadas = 48 cucharaditas"}</li>
 <li>{"1 cucharada = 3 cucharaditas"}</li>
-<li>{"1 taza de agua ≈ 240 g"}</li>
+<li>{"1 taza estadounidense de agua ≈ 237 g"}</li>
 <li>{"1 taza de harina (servida con cuchara, sin apretar) ≈ 120–125 g"}</li>
 <li>{"1 taza de azúcar ≈ 200 g"}</li>
 </ul>
@@ -405,7 +405,7 @@ description={"Convertí distancias entre kilómetros y millas."}
 </ArticleSection>
 
 <ArticleSection title={"Taza estadounidense y taza métrica"}>
-<p>{"La taza estadounidense mide 240 ml. La «taza métrica» de las recetas de Australia, Nueva Zelanda y a veces el Reino Unido mide 250 ml, un 4 % más. En la cocina diaria apenas importa, pero en pan o repostería delicada puede notarse."}</p>
+<p>{"La taza habitual de EE. UU. tiene 236,6 ml (las etiquetas nutricionales usan 240 ml). La «taza métrica» de las recetas australianas, neozelandesas y algunas británicas tiene 250 ml, un 6 % más. La diferencia rara vez importa a diario, pero puede afectar a recetas de proporciones precisas, como el pan o la repostería."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="es-ar" items={BK_FAQ} />
@@ -429,7 +429,7 @@ description={"Convertí volúmenes entre tazas y cucharadas."}
 <p>{"Masa y peso se confunden a menudo, pero son cosas distintas. La masa es la cantidad de materia de un objeto y no cambia según el lugar. El peso es la fuerza que la gravedad ejerce sobre esa masa, así que un mismo objeto pesa menos en la Luna que en la Tierra."}</p>
 
 <ArticleSection title={"Por qué la distinción casi nunca importa"}>
-<p>{"En la superficie terrestre la gravedad es casi constante y el peso es proporcional a la masa. Por eso se pueden usar indistintamente el kilogramo (unidad de masa) y la libra (usada para masa y fuerza) para el peso corporal, los alimentos o los paquetes."}</p>
+<p>{"En la superficie de la Tierra la gravedad es casi constante, así que el peso es proporcional a la masa en casi cualquier lugar habitado. El kilogramo y la libra (lb) miden masa, por lo que sirven para el peso corporal, los alimentos y los envíos. La libra-fuerza (lbf) es otra unidad, de fuerza."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Kilogramos, libras y onzas"}>
@@ -494,13 +494,13 @@ description={"Convertí superficies entre acres y hectáreas."}
     title: "Caballos de fuerza y kilovatios: comparar la potencia de motores entre países",
     description: "Cómo miden potencia los caballos y los kilovatios, por qué las fichas europeas indican kilovatios y por qué las distintas definiciones de caballo dan cifras algo diferentes.",
     faq: HP_FAQ,
-    howTo: {"name":"Cómo convertir caballos de fuerza a kilovatios","steps":[{"name":"Multiplicar por 0,746","text":"Multiplicá la potencia en caballos mecánicos (hp) por 0,746."},{"name":"Comprobar la definición","text":"Averiguá si son caballos mecánicos, métricos (CV) o eléctricos, porque los factores difieren un poco."}]},
+    howTo: {"name":"Cómo convertir caballos de fuerza a kilovatios","steps":[{"name":"Verificá el tipo de caballo","text":"Averiguá si son caballos mecánicos (hp), métricos (PS/CV) o eléctricos."},{"name":"Multiplicá por el factor correspondiente","text":"Usá unos 0,7457 kW por hp mecánico, 0,7355 kW por CV métrico y exactamente 0,746 kW por caballo eléctrico."}]},
     content: (
 <>
 <p>{"Los caballos de fuerza y los kilovatios miden potencia, es decir, la rapidez con que se realiza un trabajo, no energía. Un caballo mecánico (hp) equivale a unos 0,746 kW. La unidad que aparece en los anuncios depende del sistema de medida en que se base la normativa de cada país."}</p>
 
 <ArticleSection title={"De dónde viene el caballo de fuerza"}>
-<p>{"El ingeniero escocés James Watt acuñó el término en el siglo XVIII para vender sus máquinas de vapor comparando su rendimiento con el trabajo de un caballo. La unidad sobrevivió al vapor y sigue siendo la forma habitual de describir la potencia de los autos en Estados Unidos y otros países."}</p>
+<p>{"El ingeniero escocés James Watt acuñó el término en el siglo XVIII para vender sus máquinas de vapor comparando su potencia con la de un caballo. La unidad sobrevivió al vapor y sigue siendo la forma habitual de describir la potencia de los autos en Estados Unidos y otros países."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Por qué Europa usa kilovatios"}>
@@ -510,7 +510,7 @@ description={"Convertí superficies entre acres y hectáreas."}
 <ArticleSection title={"No todos los caballos son iguales"}>
 <p>{"Hay varias definiciones habituales:"}</p>
 <DefinitionTable
-caption={"Comparación de definiciones de caballo de potencia"}
+caption={"Comparación de las distintas unidades de potencia denominadas «caballo»"}
 head={<>
 <DefinitionTableHeadCell>{"Definición"}</DefinitionTableHeadCell>
 <DefinitionTableHeadCell>{"Equivale a"}</DefinitionTableHeadCell>
@@ -557,7 +557,7 @@ description={"Convertí potencias entre caballos y kilovatios."}
 <p>{"La caloría y el julio miden energía, pero vienen de tradiciones distintas. El julio es la unidad del SI, usada en física e ingeniería. La caloría, más antigua y definida a partir del calentamiento del agua, sigue dominando las etiquetas en forma de kilocaloría."}</p>
 
 <ArticleSection title={"La Caloría de los alimentos y la de la física"}>
-<p>{"Es la confusión más común: la «Caloría» de las etiquetas es en realidad una kilocaloría, 1000 calorías pequeñas. Un tentempié de 200 «calorías» tiene 200 000. La costumbre viene de la nutrición del siglo XIX."}</p>
+<p>{"Es la confusión más común: la «Caloría» de las etiquetas es en realidad una kilocaloría, 1000 calorías pequeñas. Un snack de 200 «calorías» tiene 200 000. La costumbre viene de la nutrición del siglo XIX."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Convertir entre calorías y julios"}>
@@ -657,15 +657,15 @@ description={"Convertí presiones entre bar y PSI."}
 <p>{"La velocidad se mide de forma distinta según el ámbito: mph o km/h en carretera y nudos en la navegación marítima y aérea. Un nudo es una milla náutica por hora, unas 1,15 mph o 1,852 km/h. Se mantiene sobre todo por su relación directa con las cartas de navegación."}</p>
 
 <ArticleSection title={"Por qué existen los nudos"}>
-<p>{"La milla náutica se definió para que un minuto de latitud fuera una milla. Así la distancia queda ligada a la posición en la carta y la velocidad en nudos se traduce sin conversiones en distancia recorrida. El nombre viene de un método antiguo: se largaba una cuerda con nudos durante un tiempo fijo y se contaban."}</p>
+<p>{"La milla náutica mide exactamente 1852 m, cerca de un minuto de latitud, lo que relaciona la distancia con la posición en la carta. Así, la velocidad en millas náuticas por hora (nudos) se traslada directamente a la carta. El nombre viene de un antiguo método en el que se largaba una cuerda con nudos durante un tiempo fijo."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Por qué la aviación los mantiene"}>
-<p>{"La aviación heredó la milla náutica y el nudo porque la navegación de larga distancia usa el mismo sistema de latitud y longitud. El control aéreo, los planes de vuelo y los anemómetros usan nudos en todo el mundo."}</p>
+<p>{"La aviación heredó la milla náutica y el nudo porque la navegación de larga distancia usa el mismo sistema de latitud y longitud. El control aéreo, los planes de vuelo y los indicadores de velocidad aerodinámica suelen usar nudos."}</p>
 </ArticleSection>
 
 <ArticleSection title={"En carretera: mph o km/h"}>
-<p>{"La mayoría de los países expresan los límites en km/h y Estados Unidos en mph. El Reino Unido es una excepción parcial: es mayormente métrico, pero mantuvo las millas en carretera, sobre todo por el coste de cambiar las señales."}</p>
+<p>{"La mayoría de los países expresan los límites en km/h y Estados Unidos en mph. El Reino Unido es una excepción parcial: es mayormente métrico, pero mantuvo las millas en carretera, sobre todo por el costo de cambiar las señales."}</p>
 <DefinitionTable
 caption={"Conversiones de unidades de velocidad"}
 head={<>

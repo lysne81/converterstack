@@ -24,7 +24,7 @@ const CELSIUS_FAHRENHEIT_FAQ: ArticleFaqItem[] = [
   {
     question: "Hvorfor fryser vann ved 32 °F og ikke ved 0 °F?",
     answer:
-      "Daniel Fahrenheit bygde skalaen rundt en saltlake i laboratoriet (0 °F) og, uavhengig av det, kroppstemperaturen hos mennesker (opprinnelig satt til rundt 96 °F). At vannets fryse- og kokepunkt havnet på 32 °F og 212 °F, var nærmest tilfeldig. Celsius valgte derimot de runde tallene 0 og 100.",
+      "Daniel Fahrenheit bygde skalaen rundt en saltlake i laboratoriet (0 °F) og kroppstemperaturen (opprinnelig satt til omtrent 96 °F), og dermed havnet vannets frysepunkt og kokepunkt på 32 °F og 212 °F. Celsius tok i stedet utgangspunkt i vannet selv: først 0 for koking og 100 for frysing, senere byttet om.",
   },
   {
     question: "Finnes det en temperatur der celsius og fahrenheit er like?",
@@ -41,7 +41,7 @@ const CELSIUS_FAHRENHEIT_FAQ: ArticleFaqItem[] = [
 const TZ_FAQ: ArticleFaqItem[] = [
   {
     "question": "Hva er UTC?",
-    "answer": "UTC (koordinert universaltid) er den globale tidsreferansen som erstattet Greenwich middeltid som grunnlag for sivil tid. Alle tidssoner defineres som en fast forskjell fra UTC, for eksempel UTC−5 eller UTC+9, og forskjellen endres med én time i soner med sommertid."
+    "answer": "UTC (koordinert universaltid) er den globale tidsreferansen som erstattet Greenwich middeltid som grunnlag for sivil tid. Normaltiden i hver sone er definert som et avvik fra UTC, for eksempel UTC−5 eller UTC+9, og soner med sommertid stiller vanligvis klokka én time fram deler av året."
   },
   {
     "question": "Hvorfor følger tidssonene grenser i stedet for rette linjer?",
@@ -49,7 +49,7 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Har alle land sommertid?",
-    "answer": "Nei. Det meste av Europa og Nord-Amerika har sommertid, men de fleste land i Afrika og Asia har det ikke. Også blant land med sommertid varierer start- og sluttdato, og noen områder, som Arizona i USA, står helt utenfor."
+    "answer": "Nei. Det meste av Europa og Nord-Amerika har sommertid, men de fleste land i Afrika og Asia har det ikke. Datoene varierer, og noen områder står utenfor, for eksempel det meste av Arizona i USA (Navajo Nation har sommertid)."
   },
   {
     "question": "Hvorfor endrer tidsforskjellen mellom to byer seg gjennom året?",
@@ -57,18 +57,18 @@ const TZ_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Hvem bestemte hvordan tidssonene skulle deles inn?",
-    "answer": "Rammeverket for dagens tidssoner stammer fra den internasjonale meridiankonferansen i Washington i 1884, der 25 nasjoner ble enige om å bruke Greenwich-meridianen som nullpunkt. Siden har hvert land og område justert sonegrenser og sommertidsregler av politiske og økonomiske grunner."
+    "answer": "Rammeverket går tilbake til den internasjonale meridiankonferansen i Washington i 1884, med utsendinger fra 25 nasjoner, som anbefalte Greenwich som nullmeridian. Den fastsatte ikke dagens tidssoner: Landene innførte dem hver for seg og har siden justert grenser og sommertidsregler."
   }
 ];
 
 const MI_FAQ: ArticleFaqItem[] = [
   {
     "question": "Hvilke land bruker fortsatt de britisk-amerikanske enhetene?",
-    "answer": "USA er det tydeligste eksempelet, med miles, pund og fahrenheit til daglig. Liberia og Myanmar nevnes også ofte, selv om begge har innført metriske enheter i varierende grad. Storbritannia bruker en blanding, med miles på veiskiltene og metriske enheter i det meste ellers."
+    "answer": "USA er det tydeligste eksempelet, med engelske mil, pund og fahrenheit til daglig. Liberia og Myanmar nevnes også ofte, selv om begge har innført metriske enheter i varierende grad. Storbritannia bruker en blanding, med engelske mil på veiskiltene og metriske enheter i det meste ellers."
   },
   {
     "question": "Har USA prøvd å gå over til det metriske systemet?",
-    "answer": "Ja. Metric Conversion Act fra 1975 erklærte metriske enheter som foretrukket og oppfordret til frivillig omlegging, men satte ingen frister eller påbud, og arbeidet stanset i stor grad opp. Metriske enheter er likevel standard i amerikansk vitenskap, medisin, forsvar og eksportindustri."
+    "answer": "Ja. Metric Conversion Act fra 1975 la opp til frivillig omlegging uten frister, og arbeidet stoppet i stor grad opp. En endring i 1988 gjorde metriske enheter til det foretrukne systemet for handel og næringsliv. De er allerede standard i amerikansk forskning, medisin, forsvar og eksportindustri."
   },
   {
     "question": "Hva er grunnenhetene i det metriske systemet?",
@@ -83,7 +83,7 @@ const MI_FAQ: ArticleFaqItem[] = [
 const BK_FAQ: ArticleFaqItem[] = [
   {
     "question": "Hvor mange gram er det i en kopp?",
-    "answer": "Det kommer helt an på ingrediensen, fordi en kopp måler volum og gram måler vekt. En amerikansk kopp hvetemel er omtrent 120–125 g, en kopp sukker omtrent 200 g og en kopp vann nesten nøyaktig 240 g, siden vann har en tetthet nær 1 g/ml."
+    "answer": "Det kommer an på ingrediensen, for en kopp måler volum og gram måler masse. En amerikansk kopp hvetemel er omtrent 120–125 g, en kopp sukker omtrent 200 g og en kopp vann omtrent 237 g."
   },
   {
     "question": "Hvor mange spiseskjeer er det i en kopp?",
@@ -91,7 +91,7 @@ const BK_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Er en amerikansk kopp like stor som en metrisk kopp?",
-    "answer": "Nei. En amerikansk kopp er 240 ml, mens den metriske koppen i Australia, New Zealand og Storbritannia er 250 ml. Det holder i vanlig matlaging, men kan ha noe å si i nøyaktig baking."
+    "answer": "Nei. Den amerikanske koppen rommer omtrent 237 ml (avrundet til 240 ml på amerikanske næringsdeklarasjoner), mens den metriske koppen i Australia, New Zealand og noen britiske oppskrifter er 250 ml, omtrent 6 % mer. Det betyr sjelden noe i vanlig matlaging, men kan gjøre det i presis baking."
   },
   {
     "question": "Hvorfor veier profesjonelle bakere ingrediensene i stedet for å bruke kopper?",
@@ -114,7 +114,7 @@ const MW_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Hvorfor kan både kilogram og pund brukes som vektenheter til daglig?",
-    "answer": "På jordoverflaten er tyngdekraften nesten konstant, så masse og vekt er proporsjonale. Derfor kan kilogram og pund brukes om hverandre, selv om kilogram strengt tatt måler masse og pound-force måler vekt."
+    "answer": "På jordoverflaten er tyngdekraften nesten konstant, så vekten er proporsjonal med massen. Både kilogram og pund (lb) måler masse, som vi til daglig kaller vekt. Pund-kraft (lbf) er, i likhet med newton, en egen enhet for kraft."
   }
 ];
 
@@ -182,7 +182,7 @@ const BP_FAQ: ArticleFaqItem[] = [
   },
   {
     "question": "Hva er en pascal, enkelt forklart?",
-    "answer": "Pascal er SI-enheten for trykk, definert som én newton på én kvadratmeter. Den er svært liten til daglig bruk, derfor bruker værmeldinger hektopascal og ingeniører ofte megapascal."
+    "answer": "SI-enheten for trykk: én newton på én kvadratmeter. Den er svært liten, så værmeldinger bruker vanligvis hektopascal (hPa), eller kilopascal (kPa) i noen land, og teknikken ofte megapascal (MPa)."
   },
   {
     "question": "Hvilket dekktrykk bør jeg ha?",
@@ -197,19 +197,19 @@ const BP_FAQ: ArticleFaqItem[] = [
 const KN_FAQ: ArticleFaqItem[] = [
   {
     "question": "Hvorfor bruker skip og fly knop i stedet for mph?",
-    "answer": "En knop er én nautisk mil i timen, og en nautisk mil tilsvarer ett bueminutt i breddegrad. Fart knyttes dermed direkte til posisjon på kartet. Det gjør knop mye mer praktisk til navigasjon, og skikken har holdt seg til sjøs og i lufta."
+    "answer": "En knop er én nautisk mil i timen, og en nautisk mil er omtrent ett bueminutt i breddegrad. Dermed er farten lett å knytte til posisjoner på sjøkartet, og derfor har enheten holdt seg til sjøs og i lufta."
   },
   {
     "question": "Hvor mange mph er én knop?",
-    "answer": "Én knop er omtrent 1,15 mph (ca. 1,852 km/t)."
+    "answer": "Omtrent 1,15 mph, eller nøyaktig 1,852 km/t."
   },
   {
     "question": "Hvorfor bruker Storbritannia mph på veiskilt, men metriske enheter ellers?",
     "answer": "Storbritannia la delvis om til metriske enheter sent på 1900-tallet, men beholdt miles på veiene på grunn av kostnaden og bryet med å bytte skilt. Det meste av resten av verden bruker km/t."
   },
   {
-    "question": "Hva er forskjellen på en nautisk mil og en vanlig mil?",
-    "answer": "En nautisk mil (ca. 1,852 km) er lengre enn en engelsk landmil (ca. 1,609 km). Den nautiske bygger på jordas omkrets, mens landmilen har røtter i romerske og engelske landmål."
+    "question": "Hva er forskjellen på en nautisk mil og en engelsk mil?",
+    "answer": "En nautisk mil (nøyaktig 1852 m) er lengre enn en engelsk landmil (ca. 1,609 km). Den nautiske bygger på jordas omkrets, mens landmilen har røtter i gamle romerske og engelske flatemål."
   }
 ];
 
@@ -327,15 +327,15 @@ export const NB_ARTICLES: TranslationsFor<"nb"> = {
 <>
 <p>{"En tidssone er et område som bruker ett felles klokkeslett, vanligvis definert som en fast forskjell fra koordinert universaltid (UTC). Verden er delt inn i omtrent 24 slike soner fordi jorda roterer 360 grader på 24 timer, altså 15 lengdegrader i timen. Steder på ulike lengdegrader ser derfor sola til ulike tider og trenger ulike klokkeslett for at «kl. 12» skal ligge nær tidspunktet da sola står høyest. Sommertid legger i noen områder til en sesongbestemt time på toppen av dette, og derfor kan tidsforskjellen mellom to byer endre seg to ganger i året."}</p>
 
-<ArticleSection title={"Hva er en tidssone, og hvorfor trenger vi dem?"}>
-<ArticleSubsection title={"Lokal middeltid"}>
-<p>{"I det meste av historien var tid noe lokalt. Byene stilte klokkene etter sola: Når den sto høyest på himmelen, slo rådhusklokken 12.00. Dette systemet, kalt lokal middeltid, fungerte i jordbrukssamfunn der folk reiste sakte, og noen minutters forskjell mellom to byer betydde ingenting."}</p>
+<ArticleSection title={"Hva er tidssoner, og hvorfor trenger vi dem?"}>
+<ArticleSubsection title={"Lokal soltid"}>
+<p>{"I det meste av historien var tid noe lokalt. Byene stilte klokkene etter sola: Når den sto høyest (sann middag), slo klokka tolv. Denne lokale soltiden holdt i jordbrukssamfunn der man reiste sakte og noen minutters forskjell mellom to byer ikke betydde noe."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Jernbaneproblemet"}>
 <p>{"Jernbanen endret dette. Tog kunne bevege seg så langt at rutetabeller basert på hver stasjons egen middagstid fort ble umulige å bruke. På 1800-tallet brukte jernbaneselskapene i USA flere titalls ulike lokale «standardtider», noe som førte til forvirring og noen ganger kollisjoner."}</p>
 </ArticleSubsection>
 <ArticleSubsection title={"Greenwich-meridianen og UTC"}>
-<p>{"Løsningen var å erstatte lokal soltid med standardiserte soner. På den internasjonale meridiankonferansen i Washington i 1884 ble representanter fra 25 nasjoner enige om at nullmeridianen (0° lengde) skulle gå gjennom observatoriet i Greenwich i England. Kloden ble delt i 24 felt på 15 lengdegrader, med én times mellomrom. Referansepunktet ble kalt Greenwich middeltid (GMT) og kalles i dag koordinert universaltid (UTC). Alle tidssoner kan defineres som en forskjell fra UTC, for eksempel UTC−5 eller UTC+9."}</p>
+<p>{"Løsningen var standardiserte soner. Den internasjonale meridiankonferansen i Washington i 1884, med utsendinger fra 25 nasjoner, anbefalte Greenwich i England som nullmeridian (0°). I teorien kan kloden deles i 24 belter på 15 grader med én times mellomrom, men statene innførte de offisielle tidssonene hver for seg. Dagens avvik oppgis i forhold til UTC, som har etterfulgt Greenwich middeltid (GMT) som referanse, for eksempel UTC−5 eller UTC+9."}</p>
 </ArticleSubsection>
 </ArticleSection>
 
@@ -343,7 +343,7 @@ export const NB_ARTICLES: TranslationsFor<"nb"> = {
 <p>{"Tidssoner defineres av lengdegradene, linjene fra Nordpolen til Sydpolen, ikke av breddegradene."}</p>
 <ul className="list-disc space-y-1 ps-5">
 <li><strong>{"Hvorfor øst og vest betyr noe:"}</strong>{" Jorda roterer fra vest mot øst, og derfor ser det ut som sola står opp i øst og går ned i vest. Siden ulike lengdegrader vender mot sola til ulike tider, er det middag i London når det er grytidlig morgen i New York og kveld i Tokyo. Det er også derfor du får jetlag av å fly østover eller vestover (for eksempel fra New York til London), men ikke av å fly nesten rett nord eller sør (for eksempel fra New York til Bogotá)."}</li>
-<li><strong>{"Hvorfor nord og sør ikke gjør det:"}</strong>{" Breddegraden bestemmer klimaet og hvor lenge det er dagslys, men ikke klokkeslettet. Alle steder på samme lengdegrad, fra Arktis til tropene, er på samme tid av døgnet samtidig."}</li>
+<li><strong>{"Hvorfor nord og sør ikke gjør det:"}</strong>{" Breddegraden påvirker klimaet og hvor lenge det er dagslys, men ikke soltiden. Steder på samme lengdegrad, fra Arktis til tropene, har omtrent samme soltid, men ikke nødvendigvis samme klokkeslett, dagslys eller soloppgang."}</li>
 </ul>
 </ArticleSection>
 
@@ -364,7 +364,7 @@ export const NB_ARTICLES: TranslationsFor<"nb"> = {
 <li>{"Det meste av Europa og Nord-Amerika har sommertid."}</li>
 <li>{"Det meste av Afrika og Asia har det ikke."}</li>
 <li>{"Land med sommertid stiller klokken på ulike datoer. USA og EU begynner og slutter for eksempel i ulike uker."}</li>
-<li>{"Noen områder i et land står helt utenfor (for eksempel Arizona i USA)."}</li>
+<li>{"Noen områder i et land står utenfor (for eksempel det meste av Arizona i USA)."}</li>
 </ul>
 <p>{"Derfor kan tidsforskjellen mellom to steder endre seg gjennom året. Mellom New York og London er det vanligvis 5 timer, men bare 4 timer i noen uker hver vår, fordi USA starter sommertiden før Storbritannia."}</p>
 </ArticleSubsection>
@@ -373,32 +373,32 @@ export const NB_ARTICLES: TranslationsFor<"nb"> = {
 <ArticleFAQ locale="nb" items={TZ_FAQ} />
 
 <ArticleCallout title={"Slå opp en bestemt tidssone eller sommertidsplan"}>
-<p><Link href="/definitions/timezones/daylight-saving-time" className="underline">{"Definisjonen av sommertid"}</Link>{" viser nøyaktige datoer for når hvert område stiller klokken (på engelsk). Den "}<Link href="/definitions/timezones" className="underline">{"fullstendige listen over tidssoner"}</Link>{" viser forskjellen fra UTC for hver sone."}</p>
+<p><Link href="/definitions/timezones/daylight-saving-time" className="underline">{"Definisjonen av sommertid"}</Link>{" viser reglene og de vanlige skiftedatoene for utvalgte regioner (på engelsk). Den "}<Link href="/definitions/timezones" className="underline">{"fullstendige listen over tidssoner"}</Link>{" viser UTC-avviket for hver sone (på engelsk)."}</p>
 </ArticleCallout>
 
 <ConverterLink
 locale="nb"
 href="/timezone"
 title={"Tidssonekalkulator"}
-description={"Regn om et klokkeslett mellom to soner, med sommertid tatt hensyn til automatisk."}
+description={"Regn om et klokkeslett mellom to soner med dagens avvik, medregnet sommertid."}
 />
 </>
     ),
   },
   "metric-vs-imperial-why-the-us-is-different": {
-    title: "Metrisk mot britisk-amerikansk: hvorfor USA fortsatt bruker miles, pund og fahrenheit",
-    description: "Hvorfor det meste av verden måler i meter, kilogram og celsius, hvorfor USA fortsatt bruker miles, pund og fahrenheit, og hva grunnenhetene i det metriske systemet egentlig er.",
+    title: "Metrisk mot britisk-amerikansk: hvorfor USA fortsatt bruker engelske mil, pund og fahrenheit",
+    description: "Hvorfor det meste av verden måler i meter, kilogram og celsius, hvorfor USA fortsatt bruker engelske mil, pund og fahrenheit, og hva grunnenhetene i det metriske systemet egentlig er.",
     faq: MI_FAQ,
     content: (
 <>
-<p>{"Nesten alle land bruker det metriske systemet (Det internasjonale enhetssystemet, SI) som offisielt målesystem. USA er det mest kjente unntaket og bruker fortsatt miles, pund og fahrenheit til daglig, selv om det metriske systemet har vært offisielt foretrukket siden 1975."}</p>
+<p>{"Nesten alle land bruker offisielt det metriske systemet (Det internasjonale enhetssystemet, SI). USA er det mest kjente unntaket, der miles, pund og fahrenheit fortsatt brukes til daglig, selv om en lov fra 1988 gjorde metriske enheter til det foretrukne systemet for handel og næringsliv."}</p>
 
 <ArticleSection title={"Hvor de britisk-amerikanske enhetene kommer fra"}>
-<p>{"Enhetene som i dag kalles «imperial» – tommer, fot, miles, pund og unser – utviklet seg gjennom århundrer fra romerske, angelsaksiske og engelske middelaldermål, ofte basert på hverdagslige referanser som lengden på en fot eller hvor mye en person kunne bære. Storbritannia formaliserte dem i 1824. USA arvet eldre utgaver av enhetene fra kolonitiden og har beholdt stort sett de samme definisjonene, også etter at Storbritannia selv gikk over mot metriske mål."}</p>
+<p>{"Enhetene som i dag kalles «imperial» – tommer, fot, engelske mil, pund og unser – utviklet seg gjennom århundrer fra romerske, angelsaksiske og engelske middelaldermål, ofte basert på hverdagslige referanser som lengden på en fot eller hvor mye en person kunne bære. Storbritannia formaliserte dem i 1824. USA arvet eldre utgaver av enhetene fra kolonitiden og har beholdt stort sett de samme definisjonene, også etter at Storbritannia selv gikk over mot metriske mål."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Hvorfor USA ikke har gått helt over"}>
-<p>{"Metric Conversion Act fra 1975 gjorde det metriske systemet til foretrukket system for handel og næringsliv og opprettet et råd for frivillig omlegging. I motsetning til lignende tiltak i andre land satte loven ingen frister eller krav. Motstand fra folk og næringsliv, sammen med kostnaden ved å bytte verktøy, skilt og produksjonsstandarder, gjorde at arbeidet stoppet opp på 1980-tallet."}</p>
+<p>{"Metric Conversion Act fra 1975 opprettet et råd for frivillig omlegging, men satte ingen frister eller krav. Motstand i befolkningen og industrien, sammen med kostnadene ved å bytte verktøy, skilt og standarder, gjorde at arbeidet rant ut i sanden på 1980-tallet. En endring i 1988 utpekte det metriske systemet som foretrukket for handel og næringsliv og påla føderale etater å bruke det, med unntak."}</p>
 <p>{"I praksis bruker USA allerede metriske enheter mye: i vitenskap, medisin, forsvaret og eksportindustrien. Metriske mål står også på amerikanske varer ved siden av de tradisjonelle. Det er særlig i hverdagen – veiskilt, oppskrifter, værmeldinger og kroppsvekt – at de gamle enhetene lever videre."}</p>
 </ArticleSection>
 
@@ -421,23 +421,23 @@ description={"Regn om et klokkeslett mellom to soner, med sommertid tatt hensyn 
 <ConverterLink
 locale="nb"
 href="/km-miles"
-title={"Kalkulator fra kilometer til miles"}
-description={"Regn om en bestemt avstand mellom kilometer og miles."}
+title={"Kalkulator fra kilometer til engelske mil"}
+description={"Regn om en bestemt avstand mellom kilometer og engelske mil."}
 />
 </>
     ),
   },
   "baking-conversions-cups-tablespoons-grams": {
     title: "Målenheter i baking: kopper, spiseskjeer og gram",
-    description: "Slik regner du mellom kopper, spiseskjeer og gram når du baker, hvorfor en kopp kan veie ulikt for ulike ingredienser, og hvorfor veiing gir jevnere resultat.",
+    description: "Slik regner du mellom kopper, spiseskjeer og gram når du baker, hvorfor vekten av en kopp avhenger av hva du fyller den med, og hvorfor veiing gir jevnere resultat.",
     faq: BK_FAQ,
     howTo: {"name":"Regn om fra kopper til gram når du baker","steps":[{"name":"Finn ingrediensen","text":"Merk deg hva du måler, siden gram per kopp varierer med tettheten (mel, sukker og smør er alle forskjellige)."},{"name":"Bruk riktig omregningsfaktor","text":"Gang antall kopper med ingrediensens gram per kopp, for eksempel rundt 120 g per kopp hvetemel."},{"name":"Vei for å være nøyaktig","text":"Bruk kjøkkenvekt når oppskriften krever presise forhold, siden volummål varierer mer enn én faktor kan rette opp."}]},
     content: (
 <>
-<p>{"Kopper og spiseskjeer måler volum, mens gram måler vekt. Derfor finnes det ingen felles omregning mellom dem – svaret avhenger av tettheten til ingrediensen. En kopp mel og en kopp sukker har samme volum, men ulik vekt. Derfor oppgir nøyaktige oppskrifter, særlig for baking, oftere vekt enn volum."}</p>
+<p>{"Kopper og spiseskjeer måler volum, mens gram måler masse (kalt vekt i oppskrifter). Derfor finnes det ingen felles omregning – svaret avhenger av tettheten til ingrediensen. En kopp mel og en kopp sukker har samme volum, men veier ulikt, og derfor oppgir presise oppskrifter, særlig for baking, stadig oftere vekt."}</p>
 
 <ArticleSection title={"Volum og vekt på kjøkkenet"}>
-<p>{"Målebeger og måleskjeer (kopper, spiseskjeer, teskjeer og fluid ounces) måler hvor mye plass en ingrediens tar. En kjøkkenvekt måler hvor mye den veier, vanligvis i gram eller unser. For væsker som vann og melk er de nesten det samme, fordi tettheten er nær 1 gram per milliliter. For tørre eller luftige ingredienser som mel, sukker og smør kommer det an på hvor tett de er pakket."}</p>
+<p>{"Målebeger og måleskjeer måler hvor mye plass en ingrediens tar. En kjøkkenvekt måler massen, vanligvis i gram eller unser. For vann og melk er antall gram omtrent lik antall milliliter; det gjelder ikke mel, sukker eller olje."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Vanlige omregninger"}>
@@ -445,15 +445,15 @@ description={"Regn om en bestemt avstand mellom kilometer og miles."}
 <ul className="list-disc space-y-1 ps-5">
 <li>{"1 amerikansk kopp = 16 spiseskjeer = 48 teskjeer"}</li>
 <li>{"1 spiseskje = 3 teskjeer"}</li>
-<li>{"1 amerikansk kopp vann ≈ 240 g"}</li>
-<li>{"1 amerikansk kopp hvetemel (skjeet opp, ikke pakket) ≈ 120–125 g"}</li>
+<li>{"1 amerikansk kopp vann ≈ 237 g"}</li>
+<li>{"1 amerikansk kopp hvetemel (fylt med skje, ikke pakket) ≈ 120–125 g"}</li>
 <li>{"1 amerikansk kopp sukker ≈ 200 g"}</li>
 </ul>
-<p>{"Tallene varierer med merke, hvor finmalt ingrediensen er, og hvordan den måles (øst rett fra posen eller skjeet opp og strøket av). Det er en av grunnene til at bakere som vil ha jevne resultater, foretrekker vekt."}</p>
+<p>{"Tallene varierer med merke, hvor finmalt ingrediensen er, og hvordan den måles (øst rett fra posen eller fylt med skje og strøket av). Det er en av grunnene til at bakere som vil ha jevne resultater, bruker kjøkkenvekt."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Amerikanske og metriske kopper"}>
-<p>{"En amerikansk kopp er 240 ml. Den «metriske koppen» i australske, newzealandske og noen britiske oppskrifter er 250 ml, altså omtrent 4 % forskjell. Det betyr sjelden noe i vanlig matlaging, men kan påvirke oppskrifter som krever presise forhold, som brød og kaker."}</p>
+<p>{"Den amerikanske koppen er 236,6 ml (amerikanske næringsdeklarasjoner bruker 240 ml). Den «metriske koppen» i australske, newzealandske og noen britiske oppskrifter er 250 ml, omtrent 6 % større. Det betyr sjelden noe til daglig, men kan påvirke oppskrifter med nøyaktige forhold, som brød og bakverk."}</p>
 </ArticleSection>
 
 <ArticleFAQ locale="nb" items={BK_FAQ} />
@@ -477,7 +477,7 @@ description={"Regn om et bestemt volum mellom kopper og spiseskjeer."}
 <p>{"Masse og vekt brukes ofte om hverandre, men måler ulike ting. Massen er mengden stoff i en gjenstand og er den samme uansett hvor gjenstanden er. Vekten er kraften tyngdekraften utøver på massen, og den avhenger av stedet. Den samme gjenstanden veier mindre på månen enn på jorda, selv om massen er uendret."}</p>
 
 <ArticleSection title={"Hvorfor forskjellen sjelden betyr noe til daglig"}>
-<p>{"På jordoverflaten er tyngdeakselerasjonen så jevn at vekten er proporsjonal med massen nesten overalt der folk bor. Derfor kan kilogram (en masseenhet) og pund (som har vært brukt både om masse og kraft) brukes om hverandre til kroppsvekt, matvarer og frakt uten praktiske problemer."}</p>
+<p>{"På jordoverflaten er tyngdeakselerasjonen nesten konstant, så vekten er proporsjonal med massen nesten overalt der folk bor. Både kilogram og pund (lb) måler masse og fungerer derfor for kroppsvekt, matvarer og frakt. Pund-kraft (lbf) er en egen enhet for kraft."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Kilogram, pund og unser"}>
@@ -542,7 +542,7 @@ description={"Regn om et bestemt areal mellom acre og hektar."}
     title: "Hestekrefter mot kilowatt: sammenlign motoreffekt på tvers av land",
     description: "Hvordan hestekrefter og kilowatt begge måler effekt, hvorfor europeiske bilspesifikasjoner oppgir kilowatt, og hvorfor ulike definisjoner av hestekraft gir litt ulike tall.",
     faq: HP_FAQ,
-    howTo: {"name":"Regn om fra hestekrefter til kilowatt","steps":[{"name":"Gang med 0,746","text":"Gang verdien i mekaniske hestekrefter med 0,746 for å få kilowatt."},{"name":"Sjekk hvilken definisjon som gjelder","text":"Finn ut om kilden bruker mekaniske, metriske (PS/CV) eller elektriske hestekrefter, siden de har litt ulike faktorer."}]},
+    howTo: {"name":"Regn om fra hestekrefter til kilowatt","steps":[{"name":"Sjekk hvilken hestekraft det er","text":"Finn ut om det er mekaniske (hp), metriske (PS/CV/hk) eller elektriske hestekrefter."},{"name":"Gang med riktig faktor","text":"Regn omtrent 0,7457 kW per mekanisk hp, 0,7355 kW per metrisk hestekraft og nøyaktig 0,746 kW per elektrisk hestekraft."}]},
     content: (
 <>
 <p>{"Hestekrefter og kilowatt måler begge effekt – hvor raskt arbeid utføres eller energi overføres – ikke energi. Én mekanisk hestekraft er omtrent 0,746 kilowatt. At bilannonser noen ganger viser den ene enheten og noen ganger den andre, skyldes hvilket målesystem landets kjøretøyregler bygger på."}</p>
@@ -697,23 +697,23 @@ description={"Regn om et bestemt trykk mellom bar og PSI."}
   },
   "knots-mph-kmh-speed-units-explained": {
     title: "Knop, mph og km/t: hvorfor fartsenhetene er ulike på land, i lufta og til sjøs",
-    description: "Hvorfor skip og fly måler fart i knop, hvordan knop henger sammen med mph og km/t, og hvorfor noen land fortsatt bruker miles i timen på veiene.",
+    description: "Hvorfor skip og fly måler fart i knop, hvordan knop henger sammen med mph og km/t, og hvorfor noen land fortsatt bruker engelske mil i timen på veiene.",
     faq: KN_FAQ,
-    howTo: {"name":"Regn om fra knop til mph","steps":[{"name":"Gang med 1,15078","text":"Gang farten i knop med omtrent 1,15078 for å få miles i timen."},{"name":"Regn om til km/t ved behov","text":"Gang farten i knop med omtrent 1,852 for å få kilometer i timen."}]},
+    howTo: {"name":"Regn om fra knop til mph","steps":[{"name":"Gang med 1,15078","text":"Gang farten i knop med omtrent 1,15078 for å få engelske mil i timen (mph)."},{"name":"Regn om til km/t ved behov","text":"Gang farten i knop med omtrent 1,852 for å få kilometer i timen."}]},
     content: (
 <>
 <p>{"Fart måles i ulike enheter etter bruksområde: mph eller km/t på veien og knop til sjøs og i lufta. Én knop er én nautisk mil i timen, omtrent 1,15 mph eller 1,852 km/t. Enheten lever videre i skip og fly mest fordi den henger direkte sammen med navigasjonskartene."}</p>
 
 <ArticleSection title={"Hvorfor vi har knop"}>
-<p>{"Den nautiske milen ble definert slik at ett bueminutt i breddegrad på jordoverflaten tilsvarer én nautisk mil. Dermed henger avstanden direkte sammen med skipets posisjon på kartet, og sjøfolk kunne sammenligne farten i knop med tilbakelagt distanse uten å regne om. Navnet kommer fra en gammel målemetode der man lot et tau med knuter løpe ut over en bestemt tid."}</p>
+<p>{"Den nautiske milen er nøyaktig 1852 m, omtrent ett bueminutt i breddegrad, noe som knytter avstand til posisjonen på kartet. Fart i nautiske mil i timen (knop) kan derfor overføres direkte til kartet. Navnet kommer fra en gammel målemetode der man lot en line med knuter løpe ut i en bestemt tid."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Hvorfor luftfarten beholdt knop"}>
-<p>{"Moderne luftfart overtok nautiske mil og knop fra sjøfarten, siden navigasjon over lange avstander bruker det samme systemet med bredde- og lengdegrader. Flygeledelse, reiseplaner og fartsmålere over hele verden bruker vanligvis knop, uansett hvilke enheter landet bruker på bakken."}</p>
+<p>{"Moderne luftfart overtok nautiske mil og knop fra sjøfarten, siden navigasjon over lange avstander bruker det samme systemet med bredde- og lengdegrader. Flygeledere, flygeplaner og fartsmålere over hele verden bruker vanligvis knop, uansett hvilke enheter landet bruker på bakken."}</p>
 </ArticleSection>
 
 <ArticleSection title={"Fart på veien: mph eller km/t"}>
-<p>{"På land oppgir de fleste land fartsgrensene i kilometer i timen. USA bruker miles i timen. Storbritannia er et delvis unntak: Landet bruker metriske enheter i det meste, men har beholdt miles på veiene, mest fordi det er dyrt og krevende å bytte alle skiltene."}</p>
+<p>{"På land oppgir de fleste land fartsgrensene i kilometer i timen. USA bruker engelske mil i timen. Storbritannia er et delvis unntak: Landet bruker metriske enheter i det meste, men har beholdt engelske mil på veiene, mest fordi det er dyrt og krevende å bytte alle skiltene."}</p>
 <DefinitionTable
 caption={"Omregning av fartsenheter"}
 head={<>
@@ -738,7 +738,7 @@ head={<>
 locale="nb"
 href="/kmh-mph"
 title={"Kalkulator fra km/t til mph"}
-description={"Regn om en bestemt fart mellom kilometer i timen og miles i timen."}
+description={"Regn om en bestemt fart mellom kilometer i timen og engelske mil i timen."}
 />
 </>
     ),
@@ -768,8 +768,8 @@ description={"Regn om en bestemt fart mellom kilometer i timen og miles i timen.
 <ConverterLink
 locale="nb"
 href="/km-miles"
-title={"Kalkulator fra kilometer til miles"}
-description={"Regn om en bestemt avstand mellom kilometer og miles."}
+title={"Kalkulator fra kilometer til engelske mil"}
+description={"Regn om en bestemt avstand mellom kilometer og engelske mil."}
 />
 </>
     ),
