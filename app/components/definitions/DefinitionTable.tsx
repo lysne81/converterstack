@@ -17,7 +17,7 @@ export function DefinitionTable({
 }) {
   return (
     <div className="overflow-x-auto rounded-2xl bg-white shadow-sm dark:bg-zinc-900">
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+      <table className="w-full min-w-[36rem] border-collapse text-start text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b border-black/[.06] dark:border-white/[.08]">

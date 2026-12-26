@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Locale } from "../../lib/i18n/config";
+import { localizeHref, type Locale } from "../../lib/i18n/config";
 import { getT } from "../../lib/i18n/server";
 import type { ReactNode } from "react";
 
@@ -56,14 +56,16 @@ export function ConverterLink({
   href,
   title,
   description,
+  locale = "en",
 }: {
   href: `/${string}`;
   title: string;
   description: string;
+  locale?: Locale;
 }) {
   return (
     <Link
-      href={href}
+      href={localizeHref(locale, href)}
       className="block rounded-xl border border-black/[.08] p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/[.1] dark:hover:border-blue-800 dark:hover:bg-blue-950/30"
     >
       <span className="font-semibold text-zinc-900 dark:text-zinc-100">
