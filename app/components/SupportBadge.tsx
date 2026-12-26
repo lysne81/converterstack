@@ -1,23 +1,25 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useEffect, useRef, useState } from "react";
 
 import { useConversionSupport } from "../lib/files/support";
 import type { FileConversion } from "../lib/files/types";
 
 function Flag({ conversion }: { conversion: FileConversion }) {
+  const { t } = useI18n();
   const support = useConversionSupport(conversion);
   if (support.state !== "unsupported") return null;
 
   return (
     <span
-      title={support.reason}
-      className="ml-auto rounded-sm border border-amber-600/40 bg-amber-500/10 px-1 py-px text-[10px] font-semibold uppercase tracking-wide text-amber-800 dark:border-amber-400/40 dark:text-amber-200"
+      title={t(support.reason, support.vars)}
+      className="ms-auto rounded-sm border border-amber-600/40 bg-amber-500/10 px-1 py-px text-[10px] font-semibold uppercase tracking-wide text-amber-800 dark:border-amber-400/40 dark:text-amber-200"
     >
-      Not supported here
+      {t("Not supported here")}
       {/* The `title` tooltip is mouse-only, so the reason is repeated for
           screen-reader and keyboard users. */}
-      <span className="sr-only">: {support.reason}</span>
+      <span className="sr-only">: {t(support.reason, support.vars)}</span>
     </span>
   );
 }

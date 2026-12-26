@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import {
   useEffect,
   useId,
@@ -26,6 +27,7 @@ export default function CurrencyCombobox({
   onChange: (code: string) => void;
   label: string;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -134,7 +136,7 @@ export default function CurrencyCombobox({
         className="flex h-11 w-full items-center gap-2 rounded-lg border border-black/15 bg-white px-3 text-base transition-colors hover:bg-black/[.02] focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-white/20 dark:bg-zinc-950 dark:hover:bg-white/[.04]"
       >
         <span className="font-semibold">{selected?.code ?? value}</span>
-        <span className="min-w-0 flex-1 truncate text-left text-sm text-zinc-500 dark:text-zinc-400">
+        <span className="min-w-0 flex-1 truncate text-start text-sm text-zinc-500 dark:text-zinc-400">
           {selected?.name}
         </span>
         <span aria-hidden className="text-xs text-zinc-400">
@@ -157,8 +159,8 @@ export default function CurrencyCombobox({
               setActiveIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search currency…"
-            aria-label="Search currencies"
+            placeholder={t("Search currency…")}
+            aria-label={t("Search currencies")}
             className="h-10 w-full rounded-t-lg border-b border-black/10 bg-transparent px-3 text-sm outline-none dark:border-white/15"
           />
           <ul
@@ -168,7 +170,7 @@ export default function CurrencyCombobox({
             className="max-h-60 overflow-auto py-1"
           >
             {filtered.length === 0 && (
-              <li className="px-3 py-2 text-sm text-zinc-500">No matches</li>
+              <li className="px-3 py-2 text-sm text-zinc-500">{t("No matches")}</li>
             )}
             {filtered.map((c, index) => {
               const active = index === activeIndex;
@@ -185,7 +187,7 @@ export default function CurrencyCombobox({
                     tabIndex={-1}
                     onClick={() => pick(c.code)}
                     onMouseEnter={() => setActiveIndex(index)}
-                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm transition-colors ${
                       active ? "bg-black/[.06] dark:bg-white/[.1]" : ""
                     } ${c.code === value ? "font-semibold" : ""}`}
                   >

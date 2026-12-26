@@ -199,12 +199,12 @@ export function convert(
     return (amount * rt) / rf;
 }
 
-/** Human-readable exchange-rate reference date in the system locale. */
-export function formatRateDate(date: string): string {
+/** Human-readable exchange-rate reference date in `locale`, or the system locale. */
+export function formatRateDate(date: string, locale?: string): string {
     const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(date);
     const d = isDateOnly ? new Date(`${date}T00:00:00`) : new Date(date);
     if (Number.isNaN(d.getTime())) return date;
-    return d.toLocaleString(undefined, {
+    return d.toLocaleString(locale, {
         day: "numeric",
         month: "short",
         year: "numeric",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useState } from "react";
 import PairSelector from "./PairSelector";
 import CurrencyConverter from "./CurrencyConverter";
@@ -45,32 +46,33 @@ function TabLabel({ short, full }: { short: string; full: string }) {
 }
 
 export default function HomeConverter() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<Mode>("units");
 
   return (
     <div className="flex flex-col gap-5">
       <div
         role="group"
-        aria-label="Converter type"
+        aria-label={t("Converter type")}
         className="flex w-full rounded-full border border-black/10 p-1 sm:inline-flex sm:w-auto sm:self-start dark:border-white/15"
       >
         <TabButton active={mode === "units"} onClick={() => setMode("units")}>
-          <TabLabel short="Units" full="Units" />
+          <TabLabel short={t("Units")} full={t("Units")} />
         </TabButton>
         <TabButton
           active={mode === "currency"}
           onClick={() => setMode("currency")}
         >
-          <TabLabel short="Rates" full="Exchange rates" />
+          <TabLabel short={t("Rates")} full={t("Exchange rates")} />
         </TabButton>
         <TabButton
           active={mode === "timezone"}
           onClick={() => setMode("timezone")}
         >
-          <TabLabel short="Zones" full="Time zones" />
+          <TabLabel short={t("Zones")} full={t("Time zones")} />
         </TabButton>
         <TabButton active={mode === "file"} onClick={() => setMode("file")}>
-          <TabLabel short="Files" full="Files" />
+          <TabLabel short={t("Files")} full={t("Files")} />
         </TabButton>
       </div>
 

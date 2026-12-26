@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useI18n} from "./i18n/client";
+import { useEffect, useMemo, useState } from "react";
 import { getCurrencies, type Currency } from "./currency";
 
 const EMPTY: readonly Currency[] = [];
@@ -11,6 +12,7 @@ const EMPTY: readonly Currency[] = [];
  * so any number of mounted components share a single request.
  */
 export function useCurrencies(): readonly Currency[] {
+    const {locale, intl} = useI18n();
     const [currencies, setCurrencies] = useState<readonly Currency[]>(EMPTY);
 
     useEffect(() => {
@@ -27,5 +29,9 @@ export function useCurrencies(): readonly Currency[] {
         };
     }, []);
 
-    return currencies;
+    return useMemo(() => {
+        if (locale === "en") return currencies;
+        const names = new Intl.DisplayNames(intl, {type: "currency", fallback: "none"});
+        return currencies.map((c) => ({...c, name: names.of(c.code) ?? c.name}));
+    }, [currencies, locale, intl]);
 }

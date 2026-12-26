@@ -1,5 +1,8 @@
 "use client";
 
+import { useI18n } from "../../lib/i18n/client";
+import type { MessageKey } from "../../lib/i18n/messages";
+import type { T } from "../../lib/i18n/translate";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -36,11 +39,13 @@ import {
 import { addRecent } from "../../lib/recent";
 import SwapButton from "../SwapButton";
 import Combobox, { type ComboOption } from "../Combobox";
-import ConverterCard, { KIND_STYLE } from "../ConverterCard";
+import ConverterCard from "../ConverterCard";
+import { KIND_STYLE } from "../ConverterIcons";
 
 /** Trigger reads "HEIC (.heic)"; the list adds the full format name. */
 function comboOption(
   format: FileFormat,
+  t: T,
   extra?: { disabled?: boolean; disabledNote?: string },
 ): ComboOption {
   return {
@@ -48,7 +53,7 @@ function comboOption(
     symbol: format.label,
     detail: `(.${format.extensions[0]})`,
     label: format.name,
-    meta: `${FORMAT_KIND_LABELS[format.kind]} · ${format.extensions
+    meta: `${t(FORMAT_KIND_LABELS[format.kind])} · ${format.extensions
       .map((ext) => `.${ext}`)
       .join(", ")}`,
     keywords: [...format.extensions],
@@ -75,13 +80,15 @@ type Item = {
 
 const MAX_FILES = 50;
 
+type Preset = { value: number; label: MessageKey };
+
 /** Above this the browser has to hold a lot in memory, so we warn (not block). */
 const LARGE_FILE_BYTES = 250 * 1024 * 1024;
 
 /** Outputs listed before the "show all" affordance kicks in. */
 const OUTPUT_PREVIEW = 8;
 
-const SIZE_PRESETS = [
+const SIZE_PRESETS: Preset[] = [
   { value: 0, label: "Original size" },
   { value: 4096, label: "Max 4096 px" },
   { value: 2048, label: "Max 2048 px" },
@@ -93,7 +100,7 @@ const AUDIO_BITRATES = [96_000, 128_000, 192_000, 256_000, 320_000];
 
 const VIDEO_BITRATES = [1_000_000, 2_500_000, 4_000_000, 8_000_000, 16_000_000];
 
-const HEIGHT_PRESETS = [
+const HEIGHT_PRESETS: Preset[] = [
   { value: 0, label: "Original height" },
   { value: 2160, label: "2160p (4K)" },
   { value: 1080, label: "1080p" },
@@ -101,7 +108,7 @@ const HEIGHT_PRESETS = [
   { value: 480, label: "480p" },
 ];
 
-const DPI_PRESETS = [
+const DPI_PRESETS: Preset[] = [
   { value: 72, label: "72 DPI — screen" },
   { value: 96, label: "96 DPI" },
   { value: 150, label: "150 DPI — recommended" },
@@ -110,9 +117,9 @@ const DPI_PRESETS = [
 ];
 
 const PAGE_SIZES = [
-  { value: "fit" as const, label: "Fit to image" },
-  { value: "a4" as const, label: "A4 (210 × 297 mm)" },
-  { value: "letter" as const, label: "Letter (8.5 × 11 in)" },
+  { value: "fit" as const, label: "Fit to image" as const },
+  { value: "a4" as const, label: "A4 (210 × 297 mm)" as const },
+  { value: "letter" as const, label: "Letter (8.5 × 11 in)" as const },
 ];
 
 /** Bits per second as the units people actually recognise. */
@@ -144,6 +151,7 @@ export default function FileConverter({
   recordRecent?: boolean;
 } = {}) {
   const router = useRouter();
+  const { t, href } = useI18n();
   const locked = conversion !== undefined;
 
   const [fromId, setFromId] = useState(conversion?.from.id ?? "heic");
@@ -251,8 +259,8 @@ export default function FileConverter({
   }, [recordRecent, from, to]);
 
   const sourceOptions = useMemo(
-    () => SOURCE_FORMATS.map((format) => comboOption(format)),
-    [],
+    () => SOURCE_FORMATS.map((format) => comboOption(format, t)),
+    [t],
   );
 
   // Unsupported targets stay in the list but are disabled, so people can see
@@ -263,12 +271,13 @@ export default function FileConverter({
         const state = targetSupport.get(format.id);
         return comboOption(
           format,
+          t,
           state?.state === "unsupported"
-            ? { disabled: true, disabledNote: "not supported in this browser" }
+            ? { disabled: true, disabledNote: t("not supported in this browser") }
             : undefined,
         );
       }),
-    [from, targetSupport],
+    [from, targetSupport, t],
   );
 
   // Conversions out of the same source that this device can actually run.
@@ -503,7 +512,7 @@ export default function FileConverter({
     const reverse = getFileConversion(to.id, from.id);
     if (!reverse) return;
     if (locked) {
-      router.push(`/files/${fileSlugFor(to, from)}`);
+      router.push(href(`/files/${fileSlugFor(to, from)}`));
       return;
     }
     setFromId(to.id);
@@ -549,14 +558,16 @@ export default function FileConverter({
       item.status === "converting",
   );
   const swappable = getFileConversion(to.id, from.id) !== null;
-  const notes = conversionNotes(active);
+  const notes = conversionNotes(active, t);
   const theme = KIND_STYLE.file;
   const qualityPercent = Math.round(options.image.quality * 100);
 
   // "checking" is treated as neutral so the page never flashes an error while
   // the codec probes are still running.
   const blockedReason =
-    support.state === "unsupported" ? support.reason : null;
+    support.state === "unsupported"
+      ? t(support.reason, support.vars)
+      : null;
   // When this device cannot run the conversion, every control that exists to
   // convert something is hidden — offering settings and a file picker for a
   // conversion that can only fail is worse than offering nothing.
@@ -583,7 +594,12 @@ export default function FileConverter({
     showDpi ||
     showPageSize;
 
-  const plural = (n: number) => (n === 1 ? "" : "s");
+  const count = (
+    n: number,
+    one: MessageKey,
+    many: MessageKey,
+    vars?: Record<string, string | number>,
+  ) => t(n === 1 ? one : many, { n, ...vars });
 
   // A single summary for the whole batch: the text is identical for every
   // per-file update while work is running, so a screen reader announces once
@@ -593,50 +609,56 @@ export default function FileConverter({
     ? // Routed through the persistent live region rather than announced by the
       // panel itself: a region that only mounts once it has something to say is
       // not reliably read out.
-      `${conversionTitle(active)} is not supported on this device. ${blockedReason}`
+      t("{title} is not supported on this device.", {
+        title: conversionTitle(active),
+      }) + ` ${blockedReason}`
     : items.length === 0
       ? ""
       : busy
-        ? `Converting ${queuedCount} file${plural(queuedCount)} to ${to.label}.`
+        ? count(queuedCount, "Converting {n} file to {to}.", "Converting {n} files to {to}.", { to: to.label })
         : queuedCount === 0
           ? // Nothing has been converted yet — the files are just waiting on
             // the Convert button.
-            `${readyCount} file${plural(readyCount)} added. Press Convert to start.`
-          : `${doneCount} of ${queuedCount} file${plural(queuedCount)} converted to ${to.label}` +
-            (errorCount > 0
-              ? `. ${errorCount} file${plural(errorCount)} failed — see the list for details.`
-              : // Promising download links when nothing succeeded (everything
-                // was cancelled) would send a screen-reader user looking for
-                // controls that are not there.
-                doneCount > 0
-                ? ". Download links are ready."
-                : ".") +
-            (readyCount > 0
-              ? ` ${readyCount} more file${plural(readyCount)} added — press Convert to start.`
-              : "");
+            count(readyCount, "{n} file added. Press Convert to start.", "{n} files added. Press Convert to start.")
+          : [
+              count(queuedCount, "{done} of {n} file converted to {to}.", "{done} of {n} files converted to {to}.", { done: doneCount, to: to.label }),
+              // Promising download links when nothing succeeded (everything
+              // was cancelled) would send a screen-reader user looking for
+              // controls that are not there.
+              errorCount > 0
+                ? count(errorCount, "{n} file failed — see the list for details.", "{n} files failed — see the list for details.")
+                : doneCount > 0
+                  ? t("Download links are ready.")
+                  : "",
+              readyCount > 0
+                ? count(readyCount, "{n} more file added — press Convert to start.", "{n} more files added — press Convert to start.")
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" ");
 
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         {locked ? (
           <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
-            <span>From</span>
+            <span>{t("From")}</span>
             <div className="flex h-11 items-center truncate rounded-lg border border-black/10 bg-black/[.03] px-3 text-base dark:border-white/15 dark:bg-white/[.04]">
               {from.label} (.{from.extensions[0]})
             </div>
           </div>
         ) : (
           <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
-            From
+            {t("From")}
             <Combobox
-              label="From — source format"
+              label={t("From — source format")}
               value={from.id}
               options={sourceOptions}
               onChange={changeFrom}
-              placeholder="Select format"
-              searchPlaceholder="Search formats…"
-              searchLabel="Search source formats"
-              emptyLabel="No formats match"
+              placeholder={t("Select format")}
+              searchPlaceholder={t("Search formats…")}
+              searchLabel={t("Search source formats")}
+              emptyLabel={t("No formats match")}
             />
           </label>
         )}
@@ -645,31 +667,31 @@ export default function FileConverter({
           {swappable && (
             <SwapButton
               onClick={handleSwap}
-              label={`Swap formats — convert ${to.label} to ${from.label} instead`}
-              title={`Swap to ${to.label} → ${from.label}`}
+              label={t("Swap formats — convert {from} to {to} instead", { from: to.label, to: from.label })}
+              title={t("Swap to {formats}", { formats: `${to.label} → ${from.label}` })}
             />
           )}
         </div>
 
         {locked ? (
           <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
-            <span>To</span>
+            <span>{t("To")}</span>
             <div className="flex h-11 items-center truncate rounded-lg border border-black/10 bg-black/[.03] px-3 text-base dark:border-white/15 dark:bg-white/[.04]">
               {to.label} (.{to.extensions[0]})
             </div>
           </div>
         ) : (
           <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
-            To
+            {t("To")}
             <Combobox
-              label="To — target format"
+              label={t("To — target format")}
               value={to.id}
               options={targetOptions}
               onChange={changeTo}
-              placeholder="Select format"
-              searchPlaceholder="Search formats…"
-              searchLabel="Search target formats"
-              emptyLabel="No formats match"
+              placeholder={t("Select format")}
+              searchPlaceholder={t("Search formats…")}
+              searchLabel={t("Search target formats")}
+              emptyLabel={t("No formats match")}
             />
           </label>
         )}
@@ -680,22 +702,20 @@ export default function FileConverter({
           <div className="flex flex-col gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4">
             <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
               <span aria-hidden>⚠ </span>
-              {conversionTitle(active)} is not supported on this device
+              {t("{title} is not supported on this device", { title: conversionTitle(active) })}
             </p>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">
               {blockedReason}
             </p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              Files are converted entirely on your device, so this conversion
-              depends on what this browser can encode. It may work in a
-              different browser or on another device.
+              {t("Files are converted entirely on your device, so this conversion depends on what this browser can encode. It may work in a different browser or on another device.")}
             </p>
           </div>
 
           {alternatives.length > 0 ? (
             <section className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold">
-                {from.label} conversions that work on this device
+                {t("{from} conversions that work on this device", { from: from.label })}
               </h3>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {alternatives.map((candidate) => (
@@ -703,9 +723,9 @@ export default function FileConverter({
                     <ConverterCard
                       href={`/files/${fileSlugFor(candidate.from, candidate.to)}`}
                       kind="file"
-                      eyebrow="File"
+                      eyebrow={t("File")}
                       title={conversionTitle(candidate)}
-                      subtitle={describeFileConversion(candidate)}
+                      subtitle={describeFileConversion(candidate, t)}
                     />
                   </li>
                 ))}
@@ -713,14 +733,13 @@ export default function FileConverter({
             </section>
           ) : (
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              No other {from.label} conversions run on this device either.{" "}
+              {t("No other {from} conversions run on this device either.", { from: from.label })}{" "}
               <Link
-                href="/files"
+                href={href("/files")}
                 className="rounded font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
-                Browse all file converters
+                {t("Browse all file converters")}
               </Link>
-              .
             </p>
           )}
         </div>
@@ -729,13 +748,13 @@ export default function FileConverter({
       {!blocked && (hasOptions || notes.length > 0) ? (
         <details className="rounded-lg border border-black/10 px-4 py-3 dark:border-white/15">
           <summary className="cursor-pointer rounded text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-            Advanced options
+            {t("Advanced options")}
           </summary>
           <div className="mt-4 flex flex-col gap-4">
             {showDpi && (
               <div className="flex flex-col gap-1 text-sm">
                 <label htmlFor={dpiId} className="font-medium">
-                  Render resolution
+                  {t("Render resolution")}
                 </label>
                 <select
                   id={dpiId}
@@ -747,7 +766,7 @@ export default function FileConverter({
                 >
                   {DPI_PRESETS.map((preset) => (
                     <option key={preset.value} value={preset.value}>
-                      {preset.label}
+                      {t(preset.label)}
                     </option>
                   ))}
                 </select>
@@ -757,7 +776,7 @@ export default function FileConverter({
             {showQuality && (
               <div className="flex flex-col gap-1 text-sm">
                 <span className="flex items-center justify-between font-medium">
-                  <label htmlFor={qualityId}>Quality</label>
+                  <label htmlFor={qualityId}>{t("Quality")}</label>
                   <span aria-hidden className="tabular-nums">
                     {qualityPercent}%
                   </span>
@@ -769,7 +788,7 @@ export default function FileConverter({
                   max={100}
                   step={5}
                   value={qualityPercent}
-                  aria-valuetext={`${qualityPercent} percent`}
+                  aria-valuetext={t("{n} percent", { n: qualityPercent })}
                   onChange={(e) =>
                     changeOptions("image", {
                       quality: Number(e.target.value) / 100,
@@ -783,7 +802,7 @@ export default function FileConverter({
             {showResize && (
               <div className="flex flex-col gap-1 text-sm">
                 <label htmlFor={resizeId} className="font-medium">
-                  {from.id === "svg" ? "Render size" : "Resize"}
+                  {t(from.id === "svg" ? "Render size" : "Resize")}
                 </label>
                 <select
                   id={resizeId}
@@ -797,7 +816,7 @@ export default function FileConverter({
                 >
                   {SIZE_PRESETS.map((preset) => (
                     <option key={preset.value} value={preset.value}>
-                      {preset.label}
+                      {t(preset.label)}
                     </option>
                   ))}
                 </select>
@@ -807,7 +826,7 @@ export default function FileConverter({
             {showBackground && (
               <div className="flex items-center gap-3 text-sm">
                 <label htmlFor={backgroundId} className="font-medium">
-                  Background for transparency
+                  {t("Background for transparency")}
                 </label>
                 <input
                   id={backgroundId}
@@ -824,7 +843,7 @@ export default function FileConverter({
             {showPageSize && (
               <div className="flex flex-col gap-1 text-sm">
                 <label htmlFor={pageSizeId} className="font-medium">
-                  Page size
+                  {t("Page size")}
                 </label>
                 <select
                   id={pageSizeId}
@@ -839,7 +858,7 @@ export default function FileConverter({
                 >
                   {PAGE_SIZES.map((preset) => (
                     <option key={preset.value} value={preset.value}>
-                      {preset.label}
+                      {t(preset.label)}
                     </option>
                   ))}
                 </select>
@@ -850,7 +869,7 @@ export default function FileConverter({
               (to.lossy ? (
                 <div className="flex flex-col gap-1 text-sm">
                   <label htmlFor={audioBitrateId} className="font-medium">
-                    Audio bitrate
+                    {t("Audio bitrate")}
                   </label>
                   <select
                     id={audioBitrateId}
@@ -865,15 +884,14 @@ export default function FileConverter({
                     {AUDIO_BITRATES.map((bitrate) => (
                       <option key={bitrate} value={bitrate}>
                         {formatBitrate(bitrate)}
-                        {bitrate === 192_000 ? " — recommended" : ""}
+                        {bitrate === 192_000 ? ` — ${t("recommended")}` : ""}
                       </option>
                     ))}
                   </select>
                 </div>
               ) : (
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {to.label} is lossless, so there is no bitrate to choose — the
-                  audio is stored at full quality.
+                  {t("{to} is lossless, so there is no bitrate to choose — the audio is stored at full quality.", { to: to.label })}
                 </p>
               ))}
 
@@ -881,7 +899,7 @@ export default function FileConverter({
               <>
                 <div className="flex flex-col gap-1 text-sm">
                   <label htmlFor={videoBitrateId} className="font-medium">
-                    Video bitrate
+                    {t("Video bitrate")}
                   </label>
                   <select
                     id={videoBitrateId}
@@ -896,7 +914,7 @@ export default function FileConverter({
                     {VIDEO_BITRATES.map((bitrate) => (
                       <option key={bitrate} value={bitrate}>
                         {formatBitrate(bitrate)}
-                        {bitrate === 4_000_000 ? " — recommended" : ""}
+                        {bitrate === 4_000_000 ? ` — ${t("recommended")}` : ""}
                       </option>
                     ))}
                   </select>
@@ -904,7 +922,7 @@ export default function FileConverter({
 
                 <div className="flex flex-col gap-1 text-sm">
                   <label htmlFor={maxHeightId} className="font-medium">
-                    Maximum height
+                    {t("Maximum height")}
                   </label>
                   <select
                     id={maxHeightId}
@@ -918,21 +936,20 @@ export default function FileConverter({
                   >
                     {HEIGHT_PRESETS.map((preset) => (
                       <option key={preset.value} value={preset.value}>
-                        {preset.label}
+                        {t(preset.label)}
                       </option>
                     ))}
                   </select>
                 </div>
 
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Files whose codec {to.label} already supports are repackaged
-                  losslessly and ignore both settings.
+                  {t("Files whose codec {to} already supports are repackaged losslessly and ignore both settings.", { to: to.label })}
                 </p>
               </>
             )}
 
             {notes.length > 0 && (
-              <ul className="flex list-disc flex-col gap-1 border-t border-black/10 pl-5 pt-3 text-xs text-zinc-600 dark:border-white/15 dark:text-zinc-400">
+              <ul className="flex list-disc flex-col gap-1 border-t border-black/10 ps-5 pt-3 text-xs text-zinc-600 dark:border-white/15 dark:text-zinc-400">
                 {notes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
@@ -985,24 +1002,24 @@ export default function FileConverter({
             </svg>
           </span>
           <p id={dropHintId} className="text-sm font-medium">
-            Drop {from.label} files here, or use the button below
+            {t("Drop {from} files here, or use the button below", { from: from.label })}
           </p>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            Choose files
+            {t("Choose files")}
             <span className="sr-only">
               {" "}
-              to convert from {from.label} to {to.label}
+              {t("to convert from {from} to {to}", { from: from.label, to: to.label })}
             </span>
           </button>
           <p
             id={privacyHintId}
             className="text-xs text-zinc-600 dark:text-zinc-400"
           >
-            Converted on your device — your files are never uploaded.
+            {t("Converted on your device — your files are never uploaded.")}
           </p>
           <input
             ref={inputRef}
@@ -1010,7 +1027,7 @@ export default function FileConverter({
             type="file"
             multiple
             tabIndex={-1}
-            aria-label={`${from.label} files to convert`}
+            aria-label={t("{from} files to convert", { from: from.label })}
             accept={acceptFor(from)}
             className="sr-only"
             onChange={(e) => {
@@ -1032,10 +1049,9 @@ export default function FileConverter({
         >
           <span aria-hidden>⚠ </span>
           {oversized.length === 1
-            ? `${oversized[0]} is larger than ${formatBytes(LARGE_FILE_BYTES)}.`
-            : `${oversized.length} files are larger than ${formatBytes(LARGE_FILE_BYTES)}.`}{" "}
-          Converting in the browser may take several minutes and use a lot of
-          memory — keep this tab open.
+            ? t("{name} is larger than {size}.", { name: oversized[0], size: formatBytes(LARGE_FILE_BYTES) })
+            : t("{n} files are larger than {size}.", { n: oversized.length, size: formatBytes(LARGE_FILE_BYTES) })}{" "}
+          {t("Converting in the browser may take several minutes and use a lot of memory — keep this tab open.")}
         </p>
       )}
 
@@ -1045,8 +1061,8 @@ export default function FileConverter({
           onClick={convertReady}
           className="w-fit rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
-          Convert {readyCount} file{plural(readyCount)}
-          <span className="sr-only"> to {to.label}</span>
+          {count(readyCount, "Convert {n} file", "Convert {n} files")}
+          <span className="sr-only"> → {to.label}</span>
         </button>
       )}
 
@@ -1056,8 +1072,7 @@ export default function FileConverter({
           onClick={reconvert}
           className="w-fit rounded-full border border-black/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.08]"
         >
-          Apply new settings to {queuedCount} file
-          {plural(queuedCount)}
+          {count(queuedCount, "Apply new settings to {n} file", "Apply new settings to {n} files")}
         </button>
       )}
 
@@ -1065,7 +1080,7 @@ export default function FileConverter({
         <div className="flex flex-col gap-2">
           <ul
             className="flex flex-col gap-2"
-            aria-label="Selected files"
+            aria-label={t("Selected files")}
             aria-busy={busy}
           >
             {items.map((item) => {
@@ -1099,7 +1114,7 @@ export default function FileConverter({
                               {formatBytes(outputSize(item))}
                             </span>
                             {many
-                              ? ` · ${item.outputs.length} files`
+                              ? ` · ${t("{n} files", { n: item.outputs.length })}`
                               : single?.width && single.height
                                 ? ` · ${single.width}×${single.height}`
                                 : ""}
@@ -1109,20 +1124,20 @@ export default function FileConverter({
                           // not signalled by colour alone.
                           <span className="font-medium text-red-700 dark:text-red-400">
                             <span aria-hidden>⚠ </span>
-                            Failed: {item.error}
+                            {t("Failed:")} {t(item.error as MessageKey)}
                           </span>
                         ) : item.status === "cancelled" ? (
-                          "Cancelled"
+                          t("Cancelled")
                         ) : item.status === "converting" ? (
                           item.progress > 0 ? (
-                            `Converting… ${Math.round(item.progress * 100)}%`
+                            `${t("Converting…")} ${Math.round(item.progress * 100)}%`
                           ) : (
-                            "Converting…"
+                            t("Converting…")
                           )
                         ) : item.queued ? (
-                          "Waiting…"
+                          t("Waiting…")
                         ) : (
-                          "Ready to convert"
+                          t("Ready to convert")
                         )}
                       </span>
                     </div>
@@ -1143,7 +1158,7 @@ export default function FileConverter({
                           }}
                           className="rounded-full border border-black/15 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-black/[.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.1]"
                         >
-                          {item.queued ? "Cancel" : "Remove"}
+                          {t(item.queued ? "Cancel" : "Remove")}
                           <span className="sr-only"> {item.file.name}</span>
                         </button>
                       )}
@@ -1153,7 +1168,7 @@ export default function FileConverter({
                           onClick={() => saveBlob(single.blob, single.name)}
                           className="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         >
-                          Download<span className="sr-only"> {single.name}</span>
+                          {t("Download")}<span className="sr-only"> {single.name}</span>
                         </button>
                       )}
                       {many && (
@@ -1168,11 +1183,10 @@ export default function FileConverter({
                           disabled={zipping}
                           className="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60"
                         >
-                          Download .zip
+                          {t("Download .zip")}
                           <span className="sr-only">
                             {" "}
-                            — all {item.outputs.length} files from{" "}
-                            {item.file.name}
+                            {t("— all {n} files from {name}", { n: item.outputs.length, name: item.file.name })}
                           </span>
                         </button>
                       )}
@@ -1186,14 +1200,14 @@ export default function FileConverter({
                       className="h-1.5 w-full accent-blue-600"
                       max={1}
                       value={item.progress > 0 ? item.progress : undefined}
-                      aria-label={`Converting ${item.file.name}`}
+                      aria-label={t("Converting {name}", { name: item.file.name })}
                     />
                   )}
 
                   {many && (
                     <details className="text-xs">
                       <summary className="cursor-pointer rounded font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                        {item.outputs.length} files from {item.file.name}
+                        {t("{n} files from {name}", { n: item.outputs.length, name: item.file.name })}
                       </summary>
                       <ul
                         ref={(el) => {
@@ -1201,7 +1215,7 @@ export default function FileConverter({
                           else outputListRefs.current.delete(item.id);
                         }}
                         tabIndex={-1}
-                        aria-label={`Files converted from ${item.file.name}`}
+                        aria-label={t("Files converted from {name}", { name: item.file.name })}
                         className="mt-2 flex flex-col gap-1"
                       >
                         {visible.map((output) => (
@@ -1217,7 +1231,7 @@ export default function FileConverter({
                               onClick={() => saveBlob(output.blob, output.name)}
                               className="shrink-0 rounded-full border border-black/15 px-2.5 py-1 font-medium transition-colors hover:bg-black/[.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.1]"
                             >
-                              Download
+                              {t("Download")}
                               <span className="sr-only"> {output.name}</span>
                             </button>
                           </li>
@@ -1232,7 +1246,7 @@ export default function FileConverter({
                           }}
                           className="mt-2 rounded font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                         >
-                          Show all {item.outputs.length} files
+                          {t("Show all {n} files", { n: item.outputs.length })}
                         </button>
                       )}
                     </details>
@@ -1251,8 +1265,8 @@ export default function FileConverter({
                 className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60"
               >
                 {merging
-                  ? "Combining…"
-                  : `Download as one PDF (${allOutputs.length} pages)`}
+                  ? t("Combining…")
+                  : t("Download as one PDF ({n} pages)", { n: allOutputs.length })}
               </button>
             )}
             {allOutputs.length > 1 && (
@@ -1272,10 +1286,10 @@ export default function FileConverter({
                 }
               >
                 {zipping
-                  ? "Packing…"
+                  ? t("Packing…")
                   : canMergePdf
-                    ? `Download separate PDFs as .zip`
-                    : `Download all (${allOutputs.length}) as .zip`}
+                    ? t("Download separate PDFs as .zip")
+                    : t("Download all ({n}) as .zip", { n: allOutputs.length })}
               </button>
             )}
             <button
@@ -1283,7 +1297,7 @@ export default function FileConverter({
               onClick={clearItems}
               className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.08]"
             >
-              Clear<span className="sr-only"> the file list</span>
+              {t("Clear")}<span className="sr-only"> {t("the file list")}</span>
             </button>
           </div>
         </div>

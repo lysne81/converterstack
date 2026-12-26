@@ -1,3 +1,5 @@
+import type { MessageKey } from "../i18n/messages";
+import { englishT, type T } from "../i18n/translate";
 import { FILE_FORMATS, FORMAT_KIND_ORDER, getFormat } from "./formats";
 import type {
   EngineId,
@@ -215,122 +217,131 @@ export function conversionTitle({ from, to }: FileConversion): string {
 }
 
 /** One-line description of what a conversion does, for cards and meta tags. */
-export function describeFileConversion({ from, to }: FileConversion): string {
+export function describeFileConversion(
+  { from, to }: FileConversion,
+  t: T = englishT,
+): string {
+  const vars = { from: from.label, to: to.label };
   if (from.kind === "document") {
-    return `Turn every page of a ${from.label} into a separate ${to.label} image.`;
+    return t("Turn every page of a {from} into a separate {to} image.", vars);
   }
   if (to.kind === "document") {
-    return `Combine ${from.label} images into a single ${to.label} document.`;
+    return t("Combine {from} images into a single {to} document.", vars);
   }
   if (from.kind === "video" && to.kind === "audio") {
-    return `Extract the soundtrack from ${from.label} video as ${to.label} audio.`;
+    return t("Extract the soundtrack from {from} video as {to} audio.", vars);
   }
   if (from.kind === "video") {
-    return `Re-encode ${from.label} video to ${to.label} in your browser.`;
+    return t("Re-encode {from} video to {to} in your browser.", vars);
   }
   if (from.kind === "audio") {
     if (!from.lossy && to.lossy) {
-      return `Compress ${from.label} audio into smaller ${to.label} files.`;
+      return t("Compress {from} audio into smaller {to} files.", vars);
     }
     if (from.lossy && !to.lossy) {
-      return `Convert ${from.label} audio to lossless ${to.label}.`;
+      return t("Convert {from} audio to lossless {to}.", vars);
     }
-    return `Convert ${from.label} audio to ${to.label} in your browser.`;
+    return t("Convert {from} audio to {to} in your browser.", vars);
   }
   if (from.id === "svg") {
-    return `Rasterise ${from.label} vectors to ${to.label} at any size.`;
+    return t("Rasterise {from} vectors to {to} at any size.", vars);
   }
   if (from.id === "heic") {
-    return `Turn iPhone ${from.label} photos into universally supported ${to.label}.`;
+    return t("Turn iPhone {from} photos into universally supported {to}.", vars);
   }
   if (!from.lossy && to.lossy) {
-    return `Shrink ${from.label} images into smaller ${to.label} files.`;
+    return t("Shrink {from} images into smaller {to} files.", vars);
   }
   if (from.lossy && !to.lossy) {
-    return `Convert ${from.label} images to lossless ${to.label}.`;
+    return t("Convert {from} images to lossless {to}.", vars);
   }
-  return `Convert ${from.label} images to ${to.label} in your browser.`;
+  return t("Convert {from} images to {to} in your browser.", vars);
 }
 
 /** Caveats worth telling the user about on the conversion page. */
-export function conversionNotes(conversion: FileConversion): string[] {
+export function conversionNotes(
+  conversion: FileConversion,
+  t: T = englishT,
+): string[] {
   const { from, to } = conversion;
+  const vars = { from: from.label, to: to.label };
   const notes: string[] = [];
+  const add = (key: MessageKey) => notes.push(t(key, vars));
 
   if (from.kind === "document") {
-    notes.push(
+    add(
       "Each page becomes its own image, so a ten-page PDF produces ten files. Use “Download all” to get them as a ZIP.",
     );
-    notes.push(
+    add(
       "Raise the resolution for sharper text, but expect larger files and a slower conversion.",
     );
   }
 
   if (to.kind === "document") {
-    notes.push(
+    add(
       "Each image becomes a one-page PDF. Add several and use “Download as one PDF” to combine them into a single document, with pages in the order the files are listed.",
     );
   }
 
   if (from.kind === "video" && to.kind === "audio") {
-    notes.push(
+    add(
       "Only the soundtrack is kept — the video track is discarded, which makes this much faster than a full conversion.",
     );
   }
 
   if (from.kind === "video" && to.kind === "video") {
-    notes.push(
+    add(
       "When the source already uses a codec the target container supports, the file is repackaged rather than re-encoded — that is near-instant and completely lossless.",
     );
-    notes.push(
+    add(
       "Otherwise the video is re-encoded using your device's hardware encoder. Large files can take several minutes, so keep this tab open.",
     );
   }
 
   if (from.kind === "audio" || to.kind === "audio") {
     if (!from.lossy && to.lossy) {
-      notes.push(
-        `${to.label} is a lossy format, so some audio detail is discarded. Raise the bitrate to keep more of it.`,
+      add(
+        "{to} is a lossy format, so some audio detail is discarded. Raise the bitrate to keep more of it.",
       );
     }
     if (from.lossy && !to.lossy) {
-      notes.push(
-        `Converting to ${to.label} cannot restore detail that ${from.label} already discarded — it only stops further loss.`,
+      add(
+        "Converting to {to} cannot restore detail that {from} already discarded — it only stops further loss.",
       );
     }
   }
 
   if (from.alpha && !to.alpha && from.kind === "image" && to.kind === "image") {
-    notes.push(
-      `${to.label} has no transparency, so transparent areas are filled with the background colour you choose.`,
+    add(
+      "{to} has no transparency, so transparent areas are filled with the background colour you choose.",
     );
   }
   if (from.id === "gif") {
-    notes.push(
+    add(
       "Animated GIFs are not animated in the target format — only the first frame is converted.",
     );
   }
   if (from.id === "svg") {
-    notes.push(
+    add(
       "Vectors become pixels: pick an output size before converting. Images and fonts loaded from other domains inside the SVG cannot be rendered.",
     );
   }
   if (from.id === "ico") {
-    notes.push("Multi-size icon files are converted using their largest frame.");
+    add("Multi-size icon files are converted using their largest frame.");
   }
   if (to.lossy && to.kind === "image") {
-    notes.push(
-      `${to.label} is a lossy format — lower the quality for smaller files, raise it to keep detail.`,
+    add(
+      "{to} is a lossy format — lower the quality for smaller files, raise it to keep detail.",
     );
   }
   if (from.id === "heic") {
-    notes.push(
+    add(
       "HEIC decoding runs in your browser the first time you convert, so the first file may take a few seconds.",
     );
   }
 
   if (from.kind === "audio" || from.kind === "video") {
-    notes.push(
+    add(
       "Conversion uses the audio and video codecs built into your browser, so results depend on your device. Unsupported targets are greyed out.",
     );
   }

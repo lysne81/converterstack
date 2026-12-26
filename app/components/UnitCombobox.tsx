@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useMemo } from "react";
 import type { Unit } from "../lib/units";
 import { CATEGORY_LABELS } from "../lib/units";
@@ -16,15 +17,17 @@ export default function UnitCombobox({
   onChange: (id: string) => void;
   label: string;
 }) {
+  const { t } = useI18n();
   const comboOptions = useMemo(
     () =>
       options.map((unit) => ({
         id: unit.id,
         symbol: unit.symbol,
-        label: unit.label,
-        meta: CATEGORY_LABELS[unit.category],
+        label: t(unit.label),
+        keywords: [unit.label],
+        meta: t(CATEGORY_LABELS[unit.category]),
       })),
-    [options],
+    [options, t],
   );
 
   return (
@@ -33,9 +36,9 @@ export default function UnitCombobox({
       options={comboOptions}
       onChange={onChange}
       label={label}
-      placeholder="Select unit"
-      searchPlaceholder="Search units…"
-      searchLabel="Search units"
+      placeholder={t("Select unit")}
+      searchPlaceholder={t("Search units…")}
+      searchLabel={t("Search units")}
     />
   );
 }

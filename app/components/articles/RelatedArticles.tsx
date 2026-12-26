@@ -1,7 +1,15 @@
+import type { Locale } from "../../lib/i18n/config";
+import { getT } from "../../lib/i18n/server";
 import Link from "next/link";
 import { getPublishedArticlesForRoute } from "../../articles/articles";
 
-export default function RelatedArticles({ route }: { route: string }) {
+export default function RelatedArticles({
+  route,
+  locale = "en",
+}: {
+  route: string;
+  locale?: Locale;
+}) {
   const articles = getPublishedArticlesForRoute(route);
   if (articles.length === 0) return null;
 
@@ -14,9 +22,9 @@ export default function RelatedArticles({ route }: { route: string }) {
         id="related-articles-heading"
         className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"
       >
-        Related guides
+        {getT(locale)("Related guides")}
       </h2>
-      <ul className="flex flex-col gap-2">
+      <ul lang="en" dir="ltr" className="flex flex-col gap-2">
         {articles.map((article) => (
           <li key={article.slug}>
             <Link

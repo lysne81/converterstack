@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useEffect, useRef, useState } from "react";
 import { minutesToTime, timeToMinutes } from "../lib/timezone";
 
@@ -35,6 +36,7 @@ export default function TimeField({
   ariaLabel,
   className = "",
 }: Props) {
+  const { t } = useI18n();
   const is12 = mode === "12h";
   const initial = decompose(value, mode);
 
@@ -139,11 +141,12 @@ export default function TimeField({
   return (
     <div
       role="group"
+      dir="ltr"
       aria-label={ariaLabel}
       className={`flex h-12 min-w-0 items-center justify-center gap-0.5 rounded-lg border border-black/15 bg-white px-3 text-lg tabular-nums focus-within:border-black/40 dark:border-white/20 dark:bg-zinc-950 dark:focus-within:border-white/50 ${className}`}
     >
       <input
-        aria-label="Hours"
+        aria-label={t("Hours")}
         inputMode="numeric"
         value={hour}
         onChange={(e) => onHourChange(e.target.value)}
@@ -157,7 +160,7 @@ export default function TimeField({
       </span>
       <input
         ref={minuteRef}
-        aria-label="Minutes"
+        aria-label={t("Minutes")}
         inputMode="numeric"
         value={minute}
         onChange={(e) => onMinuteChange(e.target.value)}
@@ -170,8 +173,8 @@ export default function TimeField({
         <button
           type="button"
           onClick={togglePeriod}
-          aria-label={`Toggle AM/PM, currently ${period}`}
-          className="ml-1 flex h-9 items-center rounded-md bg-black/[.05] px-2.5 text-sm font-medium transition-colors hover:bg-black/[.1] dark:bg-white/[.08] dark:hover:bg-white/[.14]"
+          aria-label={t("Toggle AM/PM, currently {period}", { period })}
+          className="ms-1 flex h-9 items-center rounded-md bg-black/[.05] px-2.5 text-sm font-medium transition-colors hover:bg-black/[.1] dark:bg-white/[.08] dark:hover:bg-white/[.14]"
         >
           {period}
         </button>

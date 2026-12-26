@@ -1,3 +1,4 @@
+import type { MessageKey } from "./i18n/messages";
 export type Category =
   | "length"
   | "mass"
@@ -12,7 +13,7 @@ export type Category =
 
 export type Unit = {
   id: string;
-  label: string;
+  label: MessageKey;
   symbol: string;
   category: Category;
 };
@@ -91,7 +92,7 @@ export const UNITS: Unit[] = [
 
 const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 
-export const CATEGORY_LABELS: Record<Category, string> = {
+export const CATEGORY_LABELS: Record<Category, MessageKey> = {
   length: "Length",
   mass: "Mass",
   temperature: "Temperature",
@@ -233,9 +234,9 @@ export function slugFor(from: Unit, to: Unit): string {
 }
 
 /** A "1 <from> = <n> <to>" worked example for previews (significant-digit trimmed). */
-export function exampleFor(from: Unit, to: Unit): string {
+export function exampleFor(from: Unit, to: Unit, locale = "en-US"): string {
   const value = convert(1, from, to);
-  const formatted = new Intl.NumberFormat("en-US", {
+  const formatted = new Intl.NumberFormat(locale, {
     maximumSignificantDigits: 4,
   }).format(value);
   return `1 ${from.symbol} = ${formatted} ${to.symbol}`;

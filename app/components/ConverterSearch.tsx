@@ -1,5 +1,6 @@
 "use client";
 
+import {useI18n} from "../lib/i18n/client";
 import {useRouter} from "next/navigation";
 import {
     useEffect,
@@ -13,6 +14,7 @@ import {
     CATEGORY_LABELS,
     getConversionPairs,
     slugFor,
+    type Unit,
 } from "../lib/units";
 import {ZONES, getBase, cityForOffset, BASES, type Base} from "../lib/timezone";
 import {useCurrencies} from "../lib/useCurrencies";
@@ -167,6 +169,7 @@ function firstConversion(
 
 export default function ConverterSearch() {
     const router = useRouter();
+    const {t: tr, href: localize} = useI18n();
     const currencies = useCurrencies();
     const pairs = useMemo(() => getConversionPairs(), []);
     const [query, setQuery] = useState("");
@@ -185,48 +188,36 @@ export default function ConverterSearch() {
         return () => document.removeEventListener("mousedown", onPointerDown);
     }, []);
 
-    const indexed = useMemo(
-        () =>
-            pairs.map((pair) => ({
+    const indexed = useMemo(() => {
+        // Both the English and the localized names are searchable.
+        const fromTerms = (unit: Unit) =>
+            [
+                unit.label,
+                unit.symbol,
+                unit.id,
+                CATEGORY_LABELS[unit.category],
+                tr(unit.label),
+                tr(CATEGORY_LABELS[unit.category]),
+                CATEGORY_SYNONYMS[unit.category] ?? "",
+            ]
+                .join(" ")
+                .toLowerCase();
+        return pairs.map((pair) => ({
                 pair,
-                fromWords: new Set(
-                    [
-                        pair.from.label,
-                        pair.from.symbol,
-                        pair.from.id,
-                        CATEGORY_LABELS[pair.from.category],
-                        CATEGORY_SYNONYMS[pair.from.category] ?? "",
-                    ]
-                        .join(" ")
-                        .toLowerCase()
-                        .split(/\s+/)
-                        .filter(Boolean),
-                ),
-                fromHay: [
-                    pair.from.label,
-                    pair.from.symbol,
-                    pair.from.id,
-                    CATEGORY_LABELS[pair.from.category],
-                    CATEGORY_SYNONYMS[pair.from.category] ?? "",
-                ]
-                    .join(" ")
-                    .toLowerCase(),
+                fromWords: new Set(fromTerms(pair.from).split(/\s+/).filter(Boolean)),
+                fromHay: fromTerms(pair.from),
                 haystack: [
-                    pair.from.label,
-                    pair.from.symbol,
-                    pair.from.id,
+                    fromTerms(pair.from),
                     pair.to.label,
                     pair.to.symbol,
                     pair.to.id,
-                    CATEGORY_LABELS[pair.from.category],
-                    CATEGORY_SYNONYMS[pair.from.category] ?? "",
+                    tr(pair.to.label),
                     `${pair.from.label} to ${pair.to.label}`,
                 ]
                     .join(" ")
                     .toLowerCase(),
-            })),
-        [pairs],
-    );
+            }));
+    }, [pairs, tr]);
 
     const q = query.trim().toLowerCase();
     const tokens = q.split(/\s+/).filter((t) => t && t !== "to");
@@ -397,7 +388,7 @@ export default function ConverterSearch() {
             key: `tz-${from.param}-${toParam}`,
             href: `/timezone?from=${encodeURIComponent(from.param)}&to=${encodeURIComponent(toParam)}`,
             kind: "timezone",
-            eyebrow: "Time zone",
+            eyebrow: tr("Time zone"),
             title: `${from.abbrev} → ${to?.abbrev ?? toParam}`,
             subtitle: `${from.label} → ${to?.label ?? toParam}`,
         };
@@ -408,7 +399,7 @@ export default function ConverterSearch() {
             key: `tz-${zone.param}`,
             href: `/timezone?from=${encodeURIComponent(zone.param)}`,
             kind: "timezone",
-            eyebrow: "Time zone",
+            eyebrow: tr("Time zone"),
             title: zone.abbrev,
             subtitle: zone.label,
         };
@@ -421,9 +412,9 @@ export default function ConverterSearch() {
             key: `currency-${from}-${to}`,
             href: `/exchangerate?from=${from}&to=${to}`,
             kind: "currency",
-            eyebrow: "Exchange rates",
+            eyebrow: tr("Exchange rates"),
             title: `${from} → ${to}`,
-            subtitle: `${fromName} to ${toName}`,
+            subtitle: tr("{from} to {to}", {from: fromName, to: toName}),
         };
     }
 
@@ -432,7 +423,7 @@ export default function ConverterSearch() {
             key: `currency-${code}`,
             href: `/exchangerate?from=${code}`,
             kind: "currency",
-            eyebrow: "Exchange rates",
+            eyebrow: tr("Exchange rates"),
             title: code,
             subtitle: currencies.find(c => c.code == code)?.name ?? code
         }
@@ -444,9 +435,9 @@ export default function ConverterSearch() {
             key: `file-${fileSlugFor(conversion.from, conversion.to)}`,
             href: `/files/${fileSlugFor(conversion.from, conversion.to)}`,
             kind: "file",
-            eyebrow: "File",
+            eyebrow: tr("File"),
             title: conversionTitle(conversion),
-            subtitle: describeFileConversion(conversion),
+            subtitle: describeFileConversion(conversion, tr),
         };
     }
 
@@ -475,9 +466,9 @@ export default function ConverterSearch() {
             key: "timezone",
             href: "/timezone",
             kind: "timezone",
-            eyebrow: "Time zone",
-            title: "Time zones",
-            subtitle: "Convert time between zones and cities",
+            eyebrow: tr("Time zone"),
+            title: tr("Time zones"),
+            subtitle: tr("Convert time between zones and cities"),
         });
     }
 
@@ -504,9 +495,9 @@ export default function ConverterSearch() {
             key: "currency",
             href: "/exchangerate",
             kind: "currency",
-            eyebrow: "Exchange rates",
-            title: "Exchange rates",
-            subtitle: "Convert money at daily exchange rates",
+            eyebrow: tr("Exchange rates"),
+            title: tr("Exchange rates"),
+            subtitle: tr("Convert money at daily exchange rates"),
         });
     }
     // File formats: two matched tokens → the exact conversion (in either
@@ -524,9 +515,9 @@ export default function ConverterSearch() {
                 key: `tool-${tool.slug}`,
                 href: tool.href,
                 kind: "file",
-                eyebrow: "PDF tool",
-                title: tool.title,
-                subtitle: tool.subtitle,
+                eyebrow: tr("PDF tool"),
+                title: tr(tool.title),
+                subtitle: tr(tool.subtitle),
             });
         }
     }
@@ -551,9 +542,9 @@ export default function ConverterSearch() {
             key: "files",
             href: "/files",
             kind: "file",
-            eyebrow: "File",
-            title: "File converter",
-            subtitle: "Convert images, audio, video and PDF without uploading",
+            eyebrow: tr("File"),
+            title: tr("File converter"),
+            subtitle: tr("Convert images, audio, video and PDF without uploading"),
         });
     }
 
@@ -614,7 +605,7 @@ export default function ConverterSearch() {
             case "Enter": {
                 e.preventDefault();
                 if (activeIndex < specialCount) {
-                    router.push(specials[activeIndex].href);
+                    router.push(localize(specials[activeIndex].href));
                     break;
                 }
                 const pair = results[activeIndex - specialCount];
@@ -634,13 +625,13 @@ export default function ConverterSearch() {
     return (
         <section ref={sectionRef} className="relative flex flex-col gap-3">
             <label htmlFor="converter-search" className="sr-only">
-                Search converters
+                {tr("Search converters")}
             </label>
             <div className="relative">
                 <svg
                     aria-hidden
                     viewBox="0 0 24 24"
-                    className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
+                    className="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -665,8 +656,8 @@ export default function ConverterSearch() {
                     }}
                     onFocus={() => setOpen(true)}
                     onKeyDown={handleKeyDown}
-                    placeholder="Search (e.g. “kg to lb”, “USD to EUR”, “time zones”)"
-                    className="h-14 w-full rounded-xl border border-black/15 bg-white pl-12 pr-4 text-base shadow-sm transition-shadow focus:border-blue-500/60 focus:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-white/20 dark:bg-zinc-950 dark:focus:border-blue-400/60 dark:focus:ring-blue-400/25"
+                    placeholder={tr("Search (e.g. “kg to lb”, “USD to EUR”, “time zones”)")}
+                    className="h-14 w-full rounded-xl border border-black/15 bg-white ps-12 pe-4 text-base shadow-sm transition-shadow focus:border-blue-500/60 focus:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-white/20 dark:bg-zinc-950 dark:focus:border-blue-400/60 dark:focus:ring-blue-400/25"
                 />
             </div>
 
@@ -677,7 +668,7 @@ export default function ConverterSearch() {
                 >
                     {total === 0 ? (
                         <p className="px-1 py-2 text-sm text-zinc-500">
-                            No converters match “{query}”.
+                            {tr("No converters match “{query}”.", {query})}
                         </p>
                     ) : (
                         <ul

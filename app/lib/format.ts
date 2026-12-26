@@ -53,10 +53,14 @@ export function setClock(value: ClockFormat): void {
  * Format a number to a fixed number of decimals with locale grouping,
  * trimming insignificant trailing zeros. Returns "—" for non-finite input.
  */
-export function formatNumber(value: number, decimals: number): string {
+export function formatNumber(
+  value: number,
+  decimals: number,
+  locale = "en-US",
+): string {
   if (!Number.isFinite(value)) return "—";
   const clamped = Math.min(Math.max(decimals, MIN_DECIMALS), MAX_DECIMALS);
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat(locale, {
     minimumFractionDigits: 0,
     maximumFractionDigits: clamped,
   }).format(value);

@@ -1,20 +1,22 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useEffect, useState } from "react";
 
 export default function CopyButton({
   value,
-  label = "Copy value",
+  label,
 }: {
   value: string;
   label?: string;
 }) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(timer);
   }, [copied]);
 
   async function handleCopy() {
@@ -33,13 +35,13 @@ export default function CopyButton({
           aria-hidden
           className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-xs font-medium text-white shadow-md after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:after:border-t-zinc-100"
         >
-          Copied!
+          {t("Copied!")}
         </span>
       )}
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={copied ? "Copied" : label}
+        aria-label={copied ? t("Copied") : (label ?? t("Copy value"))}
         className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
           copied
             ? "border-green-500/40 bg-green-500/10 text-green-600 dark:text-green-400"
@@ -75,7 +77,7 @@ export default function CopyButton({
           </svg>
         )}
         <span className="sr-only" aria-live="polite">
-          {copied ? "Copied to clipboard" : ""}
+          {copied ? t("Copied to clipboard") : ""}
         </span>
       </button>
     </div>

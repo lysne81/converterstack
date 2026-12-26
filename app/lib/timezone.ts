@@ -617,17 +617,22 @@ export function nowTimeAtOffset(offsetMinutes: number): string {
   return minutesToTime(utcMinutes + offsetMinutes);
 }
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
-
 /**
- * Short weekday name ("Mon", "Tue", …) at a fixed UTC offset, shifted by
+ * Weekday name in `locale` at a fixed UTC offset, shifted by
  * `dayShift` whole days. Used to date the destination time relative to the
- * source zone's current day. Jan 1 1970 (UTC day 0) was a Thursday (index 4).
+ * source zone's current day.
  */
-export function weekdayAtOffset(offsetMinutes: number, dayShift = 0): string {
+export function weekdayAtOffset(
+  offsetMinutes: number,
+  dayShift = 0,
+  locale = "en-US",
+): string {
   const utcMinutes = Math.floor(Date.now() / 60000);
   const dayNumber = Math.floor((utcMinutes + offsetMinutes) / 1440) + dayShift;
-  return WEEKDAYS[(((dayNumber + 4) % 7) + 7) % 7];
+  return new Intl.DateTimeFormat(locale, {
+    weekday: "short",
+    timeZone: "UTC",
+  }).format(dayNumber * 86_400_000);
 }
 
 /**

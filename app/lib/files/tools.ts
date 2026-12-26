@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n/messages";
 /**
  * File tools that are not a one-format-to-another conversion, so they live
  * outside the conversion registry but are listed alongside it.
@@ -5,8 +6,8 @@
 export type FileTool = {
   slug: string;
   href: string;
-  title: string;
-  subtitle: string;
+  title: MessageKey;
+  subtitle: MessageKey;
   /** Extra search words that should surface the tool. */
   keywords: string[];
 };

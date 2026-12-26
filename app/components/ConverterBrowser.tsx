@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
+import type { MessageKey } from "../lib/i18n/messages";
 import { useMemo, useState } from "react";
 import {
   getConversionPairs,
@@ -18,7 +20,7 @@ import ConverterCard from "./ConverterCard";
 
 type TabValue = Category | "timezone" | "currency" | "file";
 
-const TABS: { value: TabValue; label: string }[] = [
+const TABS: { value: TabValue; label: MessageKey }[] = [
   { value: "length", label: "Length" },
   { value: "mass", label: "Mass" },
   { value: "temperature", label: "Temperature" },
@@ -35,11 +37,13 @@ const TABS: { value: TabValue; label: string }[] = [
 ];
 
 export default function ConverterBrowser() {
+  const { t } = useI18n();
   const pairs = useMemo(() => getConversionPairs(), []);
   const fileGroups = useMemo(() => getFileConversionsByKind(), []);
   const [active, setActive] = useState<TabValue>("length");
   const activeLabel =
     TABS.find((t) => t.value === active)?.label ?? "Converters";
+  const categoryLabel = t("{category} converters", { category: t(activeLabel) });
 
   const visible =
     active === "timezone" || active === "currency" || active === "file"
@@ -49,14 +53,14 @@ export default function ConverterBrowser() {
   return (
     <section className="flex flex-col gap-4">
       <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500">
-        Browse converters
+        {t("Browse converters")}
       </h2>
 
       {/* Filter buttons, not tabs: the control narrows one list of links rather
           than swapping panels, so `aria-pressed` describes it honestly. */}
       <div
         role="group"
-        aria-label="Converter categories"
+        aria-label={t("Converter categories")}
         className="flex flex-wrap gap-2"
       >
         {TABS.map((tab) => (
@@ -71,7 +75,7 @@ export default function ConverterBrowser() {
                 : "bg-black/[.05] text-zinc-600 hover:bg-black/[.1] dark:bg-white/[.08] dark:text-zinc-400 dark:hover:bg-white/[.14]"
             }`}
           >
-            {tab.label}
+            {t(tab.label)}
           </button>
         ))}
       </div>
@@ -79,14 +83,14 @@ export default function ConverterBrowser() {
       {active === "file" ? (
         <div
           role="group"
-          aria-label={`${activeLabel} converters`}
+          aria-label={categoryLabel}
           tabIndex={0}
           className="flex h-96 flex-col gap-4 overflow-auto"
         >
           {fileGroups.map(({ kind, conversions }) => (
             <div key={kind} className="flex flex-col gap-2">
               <h3 className="text-sm font-semibold">
-                {FORMAT_KIND_HEADINGS[kind]}{" "}
+                {t(FORMAT_KIND_HEADINGS[kind])}{" "}
                 <span className="font-normal text-zinc-500 dark:text-zinc-400">
                   ({conversions.length + (kind === "document" ? FILE_TOOLS.length : 0)})
                 </span>
@@ -98,9 +102,9 @@ export default function ConverterBrowser() {
                       <ConverterCard
                         href={tool.href}
                         kind="file"
-                        eyebrow="PDF tool"
-                        title={tool.title}
-                        subtitle={tool.subtitle}
+                        eyebrow={t("PDF tool")}
+                        title={t(tool.title)}
+                        subtitle={t(tool.subtitle)}
                       />
                     </li>
                   ))}
@@ -109,9 +113,9 @@ export default function ConverterBrowser() {
                     <ConverterCard
                       href={`/files/${fileSlugFor(conversion.from, conversion.to)}`}
                       kind="file"
-                      eyebrow="File"
+                      eyebrow={t("File")}
                       title={conversionTitle(conversion)}
-                      subtitle={describeFileConversion(conversion)}
+                      subtitle={describeFileConversion(conversion, t)}
                     />
                   </li>
                 ))}
@@ -121,7 +125,7 @@ export default function ConverterBrowser() {
         </div>
       ) : (
         <ul
-          aria-label={`${activeLabel} converters`}
+          aria-label={categoryLabel}
           tabIndex={0}
           className="grid h-96 auto-rows-min grid-cols-2 gap-2 overflow-auto sm:grid-cols-3"
         >
@@ -130,9 +134,9 @@ export default function ConverterBrowser() {
               <ConverterCard
                 href="/timezone"
                 kind="timezone"
-                eyebrow="Time zone"
-                title="Time zones"
-                subtitle="Convert time between zones and cities"
+                eyebrow={t("Time zone")}
+                title={t("Time zones")}
+                subtitle={t("Convert time between zones and cities")}
               />
             </li>
           )}
@@ -141,9 +145,9 @@ export default function ConverterBrowser() {
               <ConverterCard
                 href="/exchangerate"
                 kind="currency"
-                eyebrow="Exchange rates"
-                title="Exchange rates"
-                subtitle="Convert money at daily exchange rates"
+                eyebrow={t("Exchange rates")}
+                title={t("Exchange rates")}
+                subtitle={t("Convert money at daily exchange rates")}
               />
             </li>
           )}

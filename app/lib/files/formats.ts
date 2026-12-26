@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n/messages";
 import type { FileFormat, FormatKind } from "./types";
 
 /**
@@ -261,7 +262,7 @@ export const FILE_FORMATS: FileFormat[] = [
   },
 ];
 
-export const FORMAT_KIND_LABELS: Record<FormatKind, string> = {
+export const FORMAT_KIND_LABELS: Record<FormatKind, MessageKey> = {
   image: "Image",
   audio: "Audio",
   video: "Video",
@@ -269,7 +270,7 @@ export const FORMAT_KIND_LABELS: Record<FormatKind, string> = {
 };
 
 /** Plural heading used for the grouped sections of the /files hub. */
-export const FORMAT_KIND_HEADINGS: Record<FormatKind, string> = {
+export const FORMAT_KIND_HEADINGS: Record<FormatKind, MessageKey> = {
   image: "Image converters",
   audio: "Audio converters",
   video: "Video converters",

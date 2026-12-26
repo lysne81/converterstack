@@ -1,5 +1,6 @@
 "use client";
 
+import type { MessageKey } from "../i18n/messages";
 import { useEffect, useMemo, useState } from "react";
 import { detectBrowserName } from "../browser";
 import { canEncodeMime } from "./converters/canvas-image";
@@ -23,8 +24,15 @@ import type {
 const CHECKING: SupportState = { state: "checking" };
 const OK: SupportState = { state: "ok" };
 
-function unsupported(reason: string): SupportState {
-  return { state: "unsupported", reason };
+function unsupported(
+  reason: MessageKey,
+  vars: { to: string; from?: string },
+): SupportState {
+  return {
+    state: "unsupported",
+    reason,
+    vars: { browser: detectBrowserName(), ...vars },
+  };
 }
 
 const resolved = new Map<string, SupportState>();
@@ -52,7 +60,8 @@ export function probeConversion(
   const probe = runProbe(conversion)
     .catch(() =>
       unsupported(
-        `${detectBrowserName()} cannot create ${conversion.to.label} files from ${conversion.from.label}.`,
+        "{browser} cannot create {to} files from {from}.",
+        { to: conversion.to.label, from: conversion.from.label },
       ),
     )
     .then((state) => {
@@ -76,7 +85,7 @@ async function runProbe(conversion: FileConversion): Promise<SupportState> {
       // pdf-render is pure wasm, but its output is still a canvas-encoded image.
       return (await canEncodeMime(to.mime))
         ? OK
-        : unsupported(`${detectBrowserName()} cannot save ${to.label} images.`);
+        : unsupported("{browser} cannot save {to} images.", { to: to.label });
     case "pdf-build":
       return OK;
     case "media":
@@ -111,7 +120,7 @@ async function probeMedia(conversion: FileConversion): Promise<SupportState> {
   const { to } = conversion;
   const media = to.media;
   if (!media) {
-    return unsupported(`${to.label} cannot be written by this site.`);
+    return unsupported("{to} cannot be written by this site.", { to: to.label });
   }
 
   // Loaded lazily so image-only pages never pay for the media library.
@@ -134,8 +143,9 @@ async function probeMedia(conversion: FileConversion): Promise<SupportState> {
     if (!videoCodec) {
       return unsupported(
         typeof VideoEncoder === "undefined"
-          ? `${detectBrowserName()} does not support video encoding (WebCodecs).`
-          : `${detectBrowserName()} cannot encode ${to.label} video.`,
+          ? "{browser} does not support video encoding (WebCodecs)."
+          : "{browser} cannot encode {to} video.",
+        { to: to.label },
       );
     }
     // A missing audio codec only costs the soundtrack, so it does not block.
@@ -153,8 +163,9 @@ async function probeMedia(conversion: FileConversion): Promise<SupportState> {
   if (!audioCodec) {
     return unsupported(
       typeof AudioEncoder === "undefined"
-        ? `${detectBrowserName()} does not support audio encoding (WebCodecs).`
-        : `${detectBrowserName()} cannot encode ${to.label} audio.`,
+        ? "{browser} does not support audio encoding (WebCodecs)."
+        : "{browser} cannot encode {to} audio.",
+      { to: to.label },
     );
   }
   return OK;

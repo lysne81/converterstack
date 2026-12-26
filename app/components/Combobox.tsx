@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import {
   useEffect,
   useId,
@@ -55,11 +56,11 @@ export default function Combobox({
   options,
   onChange,
   label,
-  placeholder = "Select an option",
-  searchPlaceholder = "Search…",
-  searchLabel = "Search options",
-  emptyLabel = "No matches",
-  noneSelectableLabel = "None of these are available in this browser",
+  placeholder,
+  searchPlaceholder,
+  searchLabel,
+  emptyLabel,
+  noneSelectableLabel,
 }: {
   value: string;
   options: ComboOption[];
@@ -72,6 +73,7 @@ export default function Combobox({
   /** Shown when the filtered list has options but every one of them is disabled. */
   noneSelectableLabel?: string;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -201,18 +203,18 @@ export default function Combobox({
             <span className="min-w-0 truncate font-semibold">
               {selected.symbol}
             </span>
-            <span className="min-w-0 flex-1 truncate text-left text-sm text-zinc-500 dark:text-zinc-400">
+            <span className="min-w-0 flex-1 truncate text-start text-sm text-zinc-500 dark:text-zinc-400">
               {selected.detail ?? selected.label}
             </span>
           </>
         ) : (
-          <span className="min-w-0 flex-1 truncate text-left text-zinc-600 dark:text-zinc-400">
-            {placeholder}
+          <span className="min-w-0 flex-1 truncate text-start text-zinc-600 dark:text-zinc-400">
+            {placeholder ?? t("Select an option")}
           </span>
         )}
         <span
           aria-hidden
-          className="ml-auto text-xs text-zinc-500 dark:text-zinc-400"
+          className="ms-auto text-xs text-zinc-500 dark:text-zinc-400"
         >
           ▾
         </span>
@@ -235,8 +237,8 @@ export default function Combobox({
               setActiveIndex(enabledIndex(filterOptions(options, next), 0, 1));
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder={searchPlaceholder}
-            aria-label={searchLabel}
+            placeholder={searchPlaceholder ?? t("Search…")}
+            aria-label={searchLabel ?? t("Search options")}
             className="h-10 w-full rounded-t-lg border-b border-black/10 bg-transparent px-3 text-sm outline-none dark:border-white/15"
           />
           {/* Kept outside the listbox: `option` is the only valid child role,
@@ -245,12 +247,13 @@ export default function Combobox({
           <div role="status" aria-live="polite">
             {filtered.length === 0 && (
               <p className="px-3 py-2 text-sm text-zinc-600 dark:text-zinc-400">
-                {emptyLabel}
+                {emptyLabel ?? t("No matches")}
               </p>
             )}
             {filtered.length > 0 && noneSelectable && (
               <p className="px-3 pb-1 pt-2 text-xs text-zinc-600 dark:text-zinc-400">
-                {noneSelectableLabel}
+                {noneSelectableLabel ??
+                  t("None of these are available in this browser")}
               </p>
             )}
           </div>
@@ -282,7 +285,7 @@ export default function Combobox({
                   }}
                 >
                   <div
-                    className={`flex w-full select-none items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors ${
+                    className={`flex w-full select-none items-center justify-between gap-2 px-3 py-2 text-start text-sm transition-colors ${
                       active ? "bg-black/[.06] dark:bg-white/[.1]" : ""
                     } ${option.id === value && !disabled ? "font-semibold" : ""} ${
                       disabled

@@ -1,22 +1,25 @@
 "use client";
 
+import { useI18n } from "../../lib/i18n/client";
+import type { MessageKey } from "../../lib/i18n/messages";
+import type { T } from "../../lib/i18n/translate";
 import { useEffect, useId, useRef, useState } from "react";
 import { formatBytes, saveBlob } from "../../lib/files/download";
 import type { MergePageSize } from "../../lib/files/pdf-merge";
 import { addRecent } from "../../lib/recent";
-import { KIND_STYLE } from "../ConverterCard";
+import { KIND_STYLE } from "../ConverterIcons";
 
 type Item = {
   id: string;
   file: File;
   status: "reading" | "ready" | "error";
   pages?: number;
-  error?: string;
+  error?: MessageKey;
 };
 
 const MAX_FILES = 50;
 
-const PAGE_SIZES: { value: MergePageSize; label: string }[] = [
+const PAGE_SIZES: { value: MergePageSize; label: MessageKey }[] = [
   { value: "first", label: "Same as the first page" },
   { value: "a4", label: "A4" },
   { value: "letter", label: "US Letter" },
@@ -30,8 +33,13 @@ function isPdf(file: File): boolean {
   return file.type === "application/pdf" || /\.pdf$/i.test(file.name);
 }
 
-function plural(n: number, word: string): string {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
+function count(
+  t: T,
+  n: number,
+  one: MessageKey,
+  many: MessageKey,
+): string {
+  return t(n === 1 ? one : many, { n });
 }
 
 /** Keep only characters that are safe in a file name on every OS. */
@@ -50,6 +58,7 @@ function safeFileName(name: string): string {
  * quality is untouched.
  */
 export default function PdfMerger() {
+  const { t } = useI18n();
   const [items, setItems] = useState<Item[]>([]);
   const [dragging, setDragging] = useState(false);
   const [dragRowId, setDragRowId] = useState<string | null>(null);
@@ -57,7 +66,7 @@ export default function PdfMerger() {
   const [pageSize, setPageSize] = useState<MergePageSize>("first");
   const [merging, setMerging] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [mergeError, setMergeError] = useState<string | null>(null);
+  const [mergeError, setMergeError] = useState<MessageKey | null>(null);
   const [rejected, setRejected] = useState<string[]>([]);
   const [announcement, setAnnouncement] = useState("");
 
@@ -126,7 +135,9 @@ export default function PdfMerger() {
     if (added.length === 0) return;
 
     setItems((prev) => [...prev, ...added]);
-    setAnnouncement(`${plural(added.length, "PDF")} added.`);
+    setAnnouncement(
+      count(t, added.length, "{n} PDF added.", "{n} PDFs added."),
+    );
 
     // Reading each file up front shows its page count and catches damaged or
     // password-protected PDFs before the user presses Merge.
@@ -156,7 +167,11 @@ export default function PdfMerger() {
     moveFocusRef.current = { id, direction };
     setItems(next);
     setAnnouncement(
-      `${items[index].file.name} moved to position ${target + 1} of ${items.length}.`,
+      t("{name} moved to position {position} of {total}.", {
+        name: items[index].file.name,
+        position: target + 1,
+        total: items.length,
+      }),
     );
   }
 
@@ -179,14 +194,14 @@ export default function PdfMerger() {
   function remove(id: string) {
     const item = items.find((entry) => entry.id === id);
     setItems((prev) => prev.filter((entry) => entry.id !== id));
-    if (item) setAnnouncement(`${item.file.name} removed.`);
+    if (item) setAnnouncement(t("{name} removed.", { name: item.file.name }));
   }
 
   function clear() {
     setItems([]);
     setRejected([]);
     setMergeError(null);
-    setAnnouncement("File list cleared.");
+    setAnnouncement(t("File list cleared."));
   }
 
   async function merge() {
@@ -195,7 +210,9 @@ export default function PdfMerger() {
     setMerging(true);
     setProgress(0);
     setMergeError(null);
-    setAnnouncement(`Merging ${plural(sources.length, "PDF")}…`);
+    setAnnouncement(
+      count(t, sources.length, "Merging {n} PDF…", "Merging {n} PDFs…"),
+    );
     try {
       const { mergePdfs } = await pdfMerge();
       const merged = await mergePdfs(
@@ -204,12 +221,12 @@ export default function PdfMerger() {
       );
       const name = safeFileName(fileName);
       saveBlob(merged, name);
-      setAnnouncement(`${name} is ready and downloading.`);
+      setAnnouncement(t("{name} is ready and downloading.", { name }));
     } catch {
       setMergeError(
         "The PDFs could not be merged. Try removing the file that was added last.",
       );
-      setAnnouncement("Merging failed.");
+      setAnnouncement(t("Merging failed."));
     } finally {
       setMerging(false);
     }
@@ -267,7 +284,7 @@ export default function PdfMerger() {
           </svg>
         </span>
         <p id={dropHintId} className="text-sm font-medium">
-          Drop PDF files here, or use the button below
+          {t("Drop PDF files here, or use the button below")}
         </p>
         <button
           type="button"
@@ -275,21 +292,21 @@ export default function PdfMerger() {
           disabled={full}
           className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60"
         >
-          {items.length > 0 ? "Add more PDFs" : "Choose PDFs"}
-          <span className="sr-only"> to merge</span>
+          {t(items.length > 0 ? "Add more PDFs" : "Choose PDFs")}
+          <span className="sr-only"> {t("to merge")}</span>
         </button>
         <p
           id={privacyHintId}
           className="text-xs text-zinc-600 dark:text-zinc-400"
         >
-          Merged on your device — your files are never uploaded.
+          {t("Merged on your device — your files are never uploaded.")}
         </p>
         <input
           ref={inputRef}
           type="file"
           multiple
           tabIndex={-1}
-          aria-label="PDF files to merge"
+          aria-label={t("PDF files to merge")}
           accept=".pdf,application/pdf"
           className="sr-only"
           onChange={(e) => {
@@ -310,27 +327,26 @@ export default function PdfMerger() {
         >
           <span aria-hidden>⚠ </span>
           {rejected.length === 1
-            ? `${rejected[0]} is not a PDF and was left out.`
-            : `${rejected.length} files are not PDFs and were left out.`}
+            ? t("{name} is not a PDF and was left out.", { name: rejected[0] })
+            : t("{n} files are not PDFs and were left out.", { n: rejected.length })}
         </p>
       )}
 
       {full && (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          You can merge up to {MAX_FILES} files at a time.
+          {t("You can merge up to {n} files at a time.", { n: MAX_FILES })}
         </p>
       )}
 
       {items.length > 0 && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Pages are combined top to bottom. Drag a file, or use the arrows,
-            to change the order.
+            {t("Pages are combined top to bottom. Drag a file, or use the arrows, to change the order.")}
           </p>
 
           <ol
             ref={listRef}
-            aria-label="PDFs to merge, in order"
+            aria-label={t("PDFs to merge, in order")}
             className="flex flex-col gap-2"
           >
             {items.map((item, index) => (
@@ -374,15 +390,15 @@ export default function PdfMerger() {
                     {item.status === "error" ? (
                       <span className="font-medium text-red-700 dark:text-red-400">
                         <span aria-hidden>⚠ </span>
-                        Skipped: {item.error}
+                        {t("Skipped:")} {item.error && t(item.error)}
                       </span>
                     ) : (
                       <>
                         {formatBytes(item.file.size)}
                         {" · "}
                         {item.status === "reading"
-                          ? "Reading…"
-                          : plural(item.pages ?? 0, "page")}
+                          ? t("Reading…")
+                          : count(t, item.pages ?? 0, "{n} page", "{n} pages")}
                       </>
                     )}
                   </span>
@@ -407,7 +423,7 @@ export default function PdfMerger() {
                     >
                       <path d="m18 15-6-6-6 6" />
                     </svg>
-                    <span className="sr-only">Move {item.file.name} up</span>
+                    <span className="sr-only">{t("Move {name} up", { name: item.file.name })}</span>
                   </button>
                   <button
                     type="button"
@@ -428,14 +444,14 @@ export default function PdfMerger() {
                     >
                       <path d="m6 9 6 6 6-6" />
                     </svg>
-                    <span className="sr-only">Move {item.file.name} down</span>
+                    <span className="sr-only">{t("Move {name} down", { name: item.file.name })}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => remove(item.id)}
-                    className="ml-1 rounded-full border border-black/15 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-black/[.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.1]"
+                    className="ms-1 rounded-full border border-black/15 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-black/[.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/20 dark:hover:bg-white/[.1]"
                   >
-                    Remove<span className="sr-only"> {item.file.name}</span>
+                    {t("Remove")}<span className="sr-only"> {item.file.name}</span>
                   </button>
                 </div>
               </li>
@@ -444,7 +460,7 @@ export default function PdfMerger() {
 
           <div className="flex flex-col gap-1 text-sm">
             <label htmlFor={pageSizeId} className="font-medium">
-              Page size
+              {t("Page size")}
             </label>
             <select
               id={pageSizeId}
@@ -455,7 +471,7 @@ export default function PdfMerger() {
             >
               {PAGE_SIZES.map((preset) => (
                 <option key={preset.value} value={preset.value}>
-                  {preset.label}
+                  {t(preset.label)}
                 </option>
               ))}
             </select>
@@ -463,9 +479,11 @@ export default function PdfMerger() {
               id={pageSizeHintId}
               className="text-zinc-600 dark:text-zinc-400"
             >
-              {pageSize === "original"
-                ? "Every page keeps its own size, so pages may look larger or smaller when you scroll."
-                : "Pages are scaled to the same size and centred. Portrait and landscape pages keep their orientation, and text stays selectable."}
+              {t(
+                pageSize === "original"
+                  ? "Every page keeps its own size, so pages may look larger or smaller when you scroll."
+                  : "Pages are scaled to the same size and centred. Portrait and landscape pages keep their orientation, and text stays selectable.",
+              )}
             </p>
           </div>
 
@@ -473,7 +491,7 @@ export default function PdfMerger() {
             htmlFor={fileNameId}
             className="flex flex-col gap-1 text-sm font-medium"
           >
-            File name
+            {t("File name")}
             <span className="flex items-center gap-1">
               <input
                 id={fileNameId}
@@ -492,7 +510,7 @@ export default function PdfMerger() {
               className="h-1.5 w-full accent-blue-600"
               max={1}
               value={progress > 0 ? progress : undefined}
-              aria-label="Merging PDFs"
+              aria-label={t("Merging PDFs")}
             />
           )}
 
@@ -502,7 +520,7 @@ export default function PdfMerger() {
               className="text-sm font-medium text-red-700 dark:text-red-400"
             >
               <span aria-hidden>⚠ </span>
-              {mergeError}
+              {t(mergeError)}
             </p>
           )}
 
@@ -514,10 +532,13 @@ export default function PdfMerger() {
               className="rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60"
             >
               {merging
-                ? "Merging…"
+                ? t("Merging…")
                 : ready.length >= 2
-                  ? `Merge ${plural(ready.length, "PDF")} (${plural(totalPages, "page")}) and download`
-                  : "Add at least two PDFs to merge"}
+                  ? t("Merge {pdfs} ({pages}) and download", {
+                      pdfs: count(t, ready.length, "{n} PDF", "{n} PDFs"),
+                      pages: count(t, totalPages, "{n} page", "{n} pages"),
+                    })
+                  : t("Add at least two PDFs to merge")}
             </button>
             <button
               type="button"
@@ -525,14 +546,18 @@ export default function PdfMerger() {
               disabled={merging}
               className="rounded-full border border-black/15 px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/[.08]"
             >
-              Clear<span className="sr-only"> the file list</span>
+              {t("Clear")}<span className="sr-only"> {t("the file list")}</span>
             </button>
           </div>
 
           {skipped > 0 && (
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
-              {plural(skipped, "file")} will be skipped because{" "}
-              {skipped === 1 ? "it" : "they"} could not be read.
+              {count(
+                t,
+                skipped,
+                "{n} file will be skipped because it could not be read.",
+                "{n} files will be skipped because they could not be read.",
+              )}
             </p>
           )}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import {useI18n} from "../lib/i18n/client";
 import {useEffect, useState, useSyncExternalStore} from "react";
 import {useSearchParams} from "next/navigation";
 import {
@@ -25,7 +26,7 @@ import CurrencyCombobox from "./CurrencyCombobox";
 import SwapButton from "./SwapButton";
 import CopyButton from "./CopyButton";
 import PrecisionControl from "./PrecisionControl";
-import {KIND_STYLE} from "./ConverterCard";
+import {KIND_STYLE} from "./ConverterIcons";
 
 type Status = "loading" | "ready" | "error";
 
@@ -44,6 +45,7 @@ export default function CurrencyConverter({
     recordRecent?: boolean;
 } = {}) {
     const searchParams = useSearchParams();
+    const {t, locale, intl} = useI18n();
 
     const fromParam = searchParams.get("from");
     const toParam = searchParams.get("to");
@@ -110,13 +112,13 @@ export default function CurrencyConverter({
     const converted =
         hasAmount && rateMap ? convert(parsed, fromCode, toCode, rateMap) : NaN;
     const resultValue = Number.isFinite(converted)
-        ? formatNumber(converted, decimals)
+        ? formatNumber(converted, decimals, intl)
         : "";
 
     // Unit-rate line: 1 FROM = X TO.
     const unitRate = rateMap ? convert(1, fromCode, toCode, rateMap) : NaN;
     const unitRateText = Number.isFinite(unitRate)
-        ? `1 ${fromCode} = ${formatNumber(unitRate, Math.max(decimals, 4))} ${toCode}`
+        ? `1 ${fromCode} = ${formatNumber(unitRate, Math.max(decimals, 4), intl)} ${toCode}`
         : "";
 
     function handleSwap() {
@@ -128,10 +130,10 @@ export default function CurrencyConverter({
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-3">
                 <label className="flex flex-1 flex-col gap-1 text-sm font-medium">
-                    From
+                    {t("From")}
                     <CurrencyCombobox
                         currencies={currencies}
-                        label="From currency"
+                        label={t("From currency")}
                         value={fromCode}
                         onChange={setFromCode}
                     />
@@ -142,10 +144,10 @@ export default function CurrencyConverter({
                 </div>
 
                 <label className="flex flex-1 flex-col gap-1 text-sm font-medium">
-                    To
+                    {t("To")}
                     <CurrencyCombobox
                         currencies={currencies}
-                        label="To currency"
+                        label={t("To currency")}
                         value={toCode}
                         onChange={setToCode}
                     />
@@ -154,7 +156,7 @@ export default function CurrencyConverter({
 
             <div className="flex flex-col gap-1">
                 <label htmlFor="currency-amount" className="text-sm font-semibold">
-                    Amount in {from.name}
+                    {t("Amount in {name}", {name: from.name})}
                 </label>
                 <div className="relative">
                     <input
@@ -163,12 +165,12 @@ export default function CurrencyConverter({
                         inputMode="decimal"
                         value={raw}
                         onChange={(e) => setRaw(e.target.value)}
-                        placeholder={`Amount in ${fromCode}`}
-                        className="h-12 w-full rounded-lg border border-black/15 bg-white pl-4 pr-16 text-lg tabular-nums dark:border-white/20 dark:bg-zinc-950"
+                        placeholder={t("Amount in {name}", {name: fromCode})}
+                        className="h-12 w-full rounded-lg border border-black/15 bg-white ps-4 pe-16 text-lg tabular-nums dark:border-white/20 dark:bg-zinc-950"
                     />
                     <span
                         aria-hidden
-                        className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-lg font-medium text-zinc-500 dark:text-zinc-400"
+                        className="pointer-events-none absolute inset-y-0 end-4 flex items-center text-lg font-medium text-zinc-500 dark:text-zinc-400"
                     >
             {from.symbol}
           </span>
@@ -176,17 +178,17 @@ export default function CurrencyConverter({
             </div>
 
             <div
-                className="relative flex items-center justify-between gap-3 overflow-hidden rounded-lg bg-black/[.04] p-4 pl-5 dark:bg-white/[.06]"
+                className="relative flex items-center justify-between gap-3 overflow-hidden rounded-lg bg-black/[.04] p-4 ps-5 dark:bg-white/[.06]"
                 aria-live="polite"
             >
-                <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${theme.bar}`}/>
+                <span aria-hidden className={`absolute inset-y-0 start-0 w-1 ${theme.bar}`}/>
                 <div className="flex min-w-0 flex-col">
           <span className="text-sm text-zinc-600 dark:text-zinc-400">
             {to.name} ({to.code})
           </span>
                     {status === "error" ? (
                         <span className="text-base font-medium text-red-600 dark:text-red-400">
-              Couldn’t load exchange rates. Check your connection and refresh.
+              {t("Couldn’t load exchange rates. Check your connection and refresh.")}
             </span>
                     ) : (
                         <output
@@ -206,16 +208,16 @@ export default function CurrencyConverter({
                     )}
                     {unitRateText && (
                         <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              {unitRateText}
+              <bdi dir="ltr">{unitRateText}</bdi>
             </span>
                     )}
                 </div>
-                <CopyButton value={resultValue} label={`Copy ${to.name} amount`}/>
+                <CopyButton value={resultValue} label={t("Copy {name} amount", {name: to.name})}/>
             </div>
 
             {status !== "error" && rates && (
                 <p className="text-center text-xs text-zinc-500 dark:text-zinc-400">
-                    Rates as of {formatRateDate(rates.date)}
+                    {t("Rates as of {date}", {date: formatRateDate(rates.date, locale === "en" ? undefined : intl)})}
                 </p>
             )}
 

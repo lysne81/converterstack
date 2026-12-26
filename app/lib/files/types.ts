@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n/messages";
 /** Shared types for the file-conversion registry and engines. */
 
 /** Top-level family a format belongs to. */
@@ -173,4 +174,4 @@ export type Drawable = {
 export type SupportState =
   | { state: "checking" }
   | { state: "ok" }
-  | { state: "unsupported"; reason: string };
+  | { state: "unsupported"; reason: MessageKey; vars?: Record<string, string> };

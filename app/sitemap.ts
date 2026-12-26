@@ -7,6 +7,8 @@ import { SITE_URL } from "./lib/site";
 import { getConversionPairs, slugFor } from "./lib/units";
 import { fileSlugFor, getFileConversions } from "./lib/files/registry";
 import { FILE_TOOLS } from "./lib/files/tools";
+import { LOCALES, LOCALIZED_PATHS } from "./lib/i18n/config";
+import { languageAlternates, localizedUrl } from "./lib/i18n/metadata";
 
 export const dynamic = "force-static";
 
@@ -171,8 +173,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  // Translated pages list every language version of themselves.
+  const localizedRoutes: MetadataRoute.Sitemap = staticRoutes.flatMap(
+    (route) => {
+      const path = route.url.slice(SITE_URL.length) || "/";
+      if (!LOCALIZED_PATHS.includes(path)) return [route];
+      const alternates = { languages: languageAlternates(path) };
+      return [
+        { ...route, alternates },
+        ...LOCALES.map((locale) => ({
+          ...route,
+          url: localizedUrl(locale, path),
+          alternates,
+        })),
+      ];
+    },
+  );
+
   return [
-    ...staticRoutes,
+    ...localizedRoutes,
     ...converterRoutes,
     ...fileRoutes,
     ...articleRoutes,

@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useI18n } from "../lib/i18n/client";
+import { stripLocale } from "../lib/i18n/config";
 
 const NAV_LINKS = [
   { href: "/browse", label: "Browse" },
@@ -17,6 +20,7 @@ function isActive(pathname: string, href: string) {
 }
 
 function NavPills({ pathname }: { pathname: string }) {
+  const { t, href } = useI18n();
   return (
     <>
       {NAV_LINKS.map((link) => {
@@ -24,7 +28,7 @@ function NavPills({ pathname }: { pathname: string }) {
         return (
           <Link
             key={link.href}
-            href={link.href}
+            href={href(link.href)}
             aria-current={active ? "page" : undefined}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               active
@@ -32,7 +36,7 @@ function NavPills({ pathname }: { pathname: string }) {
                 : "text-zinc-600 hover:bg-black/[.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[.06] dark:hover:text-white"
             }`}
           >
-            {link.label}
+            {t(link.label)}
           </Link>
         );
       })}
@@ -41,14 +45,15 @@ function NavPills({ pathname }: { pathname: string }) {
 }
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
+  const { href } = useI18n();
 
   return (
     <header className="py-6 sm:py-8">
       <div className="mx-auto w-full max-w-2xl px-6 md:max-w-4xl">
         <div className="flex items-center justify-between gap-4">
           <Link
-            href="/"
+            href={href("/")}
             className="flex items-center gap-3 text-xl font-semibold tracking-tight sm:gap-4 sm:text-2xl"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,6 +74,7 @@ export default function SiteHeader() {
               aria-hidden
               className="hidden h-6 w-px bg-black/10 md:block dark:bg-white/15"
             />
+            <LanguageSwitcher />
             <ThemeToggle />
           </div>
         </div>

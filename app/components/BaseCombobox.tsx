@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import {
   useEffect,
   useId,
@@ -25,6 +26,7 @@ export default function BaseCombobox({
   onChange: (key: string) => void;
   label: string;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -155,8 +157,8 @@ export default function BaseCombobox({
               setActiveIndex(0);
             }}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search zone or city…"
-            aria-label="Search time zones and cities"
+            placeholder={t("Search zone or city…")}
+            aria-label={t("Search time zones and cities")}
             className="h-10 w-full rounded-t-lg border-b border-black/10 bg-transparent px-3 text-sm outline-none dark:border-white/15"
           />
           <ul
@@ -166,7 +168,7 @@ export default function BaseCombobox({
             className="max-h-60 overflow-auto py-1"
           >
             {filtered.length === 0 && (
-              <li className="px-3 py-2 text-sm text-zinc-500">No matches</li>
+              <li className="px-3 py-2 text-sm text-zinc-500">{t("No matches")}</li>
             )}
             {filtered.map((o, index) => {
               const active = index === activeIndex;
@@ -185,7 +187,7 @@ export default function BaseCombobox({
                     tabIndex={-1}
                     onClick={() => pick(o.key)}
                     onMouseEnter={() => setActiveIndex(index)}
-                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-sm transition-colors ${
                       active ? "bg-black/[.06] dark:bg-white/[.1]" : ""
                     } ${o.key === value ? "font-semibold" : ""}`}
                   >

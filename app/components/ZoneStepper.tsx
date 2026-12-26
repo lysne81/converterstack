@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import {
   effectiveOffset,
   formatIncrement,
@@ -29,6 +30,7 @@ export default function ZoneStepper({
   onIncrementChange: (increment: number) => void;
   label: string;
 }) {
+  const { t } = useI18n();
   const offset = effectiveOffset(baseKey, increment);
   const dst = isDstActive(baseKey);
 
@@ -46,17 +48,17 @@ export default function ZoneStepper({
         aria-label={label}
       >
         <BaseCombobox
-          label={`${label}: base zone`}
+          label={t("{name}: base zone", { name: label })}
           value={baseKey}
           onChange={onBaseChange}
         />
-        <div className="ml-auto flex items-center rounded-full border border-black/10 dark:border-white/15">
+        <div className="ms-auto flex items-center rounded-full border border-black/10 dark:border-white/15">
           <button
             type="button"
-            aria-label={`${label}: increment offset`}
+            aria-label={t("{name}: increment offset", { name: label })}
             onClick={() => onIncrementChange(increment + 1)}
             disabled={atMax}
-            className={`${stepBtn} rounded-l-full`}
+            className={`${stepBtn} rounded-s-full`}
           >
             +
           </button>
@@ -68,16 +70,16 @@ export default function ZoneStepper({
           </span>
           <button
             type="button"
-            aria-label={`${label}: decrement offset`}
+            aria-label={t("{name}: decrement offset", { name: label })}
             onClick={() => onIncrementChange(increment - 1)}
             disabled={atMin}
-            className={`${stepBtn} rounded-r-full`}
+            className={`${stepBtn} rounded-e-full`}
           >
             −
           </button>
         </div>
       </div>
-      <span className="flex flex-wrap items-center gap-1.5 pl-1 text-xs text-zinc-500 dark:text-zinc-400">
+      <span className="flex flex-wrap items-center gap-1.5 ps-1 text-xs text-zinc-500 dark:text-zinc-400">
         <span>
           UTC{formatOffset(offset)}
         </span>

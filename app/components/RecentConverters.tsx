@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import { useSyncExternalStore } from "react";
 import { getRecentSnapshot, subscribeRecent } from "../lib/recent";
 import { parseSlug } from "../lib/units";
@@ -11,6 +12,7 @@ import SectionHeading, { HistoryIcon } from "./SectionHeading";
 const EMPTY_SERVER: ReturnType<typeof getRecentSnapshot> = [];
 
 export default function RecentConverters() {
+  const { t } = useI18n();
   const recent = useSyncExternalStore(
     subscribeRecent,
     getRecentSnapshot,
@@ -21,7 +23,7 @@ export default function RecentConverters() {
 
   return (
     <section className="flex flex-col gap-3">
-      <SectionHeading icon={<HistoryIcon />}>Recently used</SectionHeading>
+      <SectionHeading icon={<HistoryIcon />}>{t("Recently used")}</SectionHeading>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {recent.map((entry) => {
           const pair = parseSlug(entry.slug);
@@ -45,9 +47,9 @@ export default function RecentConverters() {
                   <ConverterCard
                     href={tool.href}
                     kind="file"
-                    eyebrow="PDF tool"
-                    title={tool.title}
-                    subtitle={tool.subtitle}
+                    eyebrow={t("PDF tool")}
+                    title={t(tool.title)}
+                    subtitle={t(tool.subtitle)}
                   />
                 </li>
               );
@@ -59,9 +61,9 @@ export default function RecentConverters() {
                 <ConverterCard
                   href={`/${entry.slug}`}
                   kind="file"
-                  eyebrow="File"
+                  eyebrow={t("File")}
                   title={`${entry.fromLabel} → ${entry.toLabel}`}
-                  subtitle="Convert files without uploading them"
+                  subtitle={t("Convert files without uploading them")}
                 />
               </li>
             );
@@ -77,9 +79,9 @@ export default function RecentConverters() {
                 <ConverterCard
                   href={href}
                   kind="currency"
-                  eyebrow="Exchange rates"
+                  eyebrow={t("Exchange rates")}
                   title={`${entry.fromLabel} → ${entry.toLabel}`}
-                  subtitle="Convert money at daily exchange rates"
+                  subtitle={t("Convert money at daily exchange rates")}
                 />
               </li>
             );
@@ -89,9 +91,9 @@ export default function RecentConverters() {
               <ConverterCard
                 href={`/${entry.slug}`}
                 kind="timezone"
-                eyebrow="Time zone"
+                eyebrow={t("Time zone")}
                 title={`${entry.fromLabel} → ${entry.toLabel}`}
-                subtitle="Convert time between zones and cities"
+                subtitle={t("Convert time between zones and cities")}
               />
             </li>
           );

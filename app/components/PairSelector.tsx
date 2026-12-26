@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "../lib/i18n/client";
 import {useEffect, useMemo, useState, useSyncExternalStore} from "react";
 import {useRouter, useSearchParams} from "next/navigation";
 import {convert, getConversionPairs, parseSlug, slugFor, UNITS} from "../lib/units";
@@ -9,7 +10,7 @@ import UnitCombobox from "./UnitCombobox";
 import SwapButton from "./SwapButton";
 import CopyButton from "./CopyButton";
 import PrecisionControl from "./PrecisionControl";
-import { KIND_STYLE } from "./ConverterCard";
+import { KIND_STYLE } from "./ConverterIcons";
 
 export default function PairSelector({
   initialFromId,
@@ -23,6 +24,7 @@ export default function PairSelector({
   showOpenLink?: boolean;
   lockUnits?: boolean;
 } = {}) {
+  const { t, href, intl } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const pairs = useMemo(() => getConversionPairs(), []);
@@ -76,7 +78,7 @@ export default function PairSelector({
   const parsed = Number.parseFloat(raw);
   const hasValue = raw.trim() !== "" && Number.isFinite(parsed);
   const resultValue = hasValue
-    ? formatNumber(convert(parsed, from, to), decimals)
+    ? formatNumber(convert(parsed, from, to), decimals, intl)
     : "";
 
   function handleFromChange(nextFrom: string) {
@@ -89,7 +91,7 @@ export default function PairSelector({
   function handleSwap() {
     if (!pairs.some((p) => p.from.id === toId && p.to.id === fromId)) return;
     if (lockUnits) {
-      router.push(`/${slugFor(to, from)}`);
+      router.push(href(`/${slugFor(to, from)}`));
       return;
     }
     setFromId(toId);
@@ -100,14 +102,14 @@ export default function PairSelector({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1 text-sm font-medium">
-          From
+          {t("From")}
           {lockUnits ? (
             <div className="flex h-11 items-center rounded-lg border border-black/10 bg-black/[.03] px-3 text-base dark:border-white/15 dark:bg-white/[.04]">
-              {from.label} ({from.symbol})
+              {t(from.label)} ({from.symbol})
             </div>
           ) : (
             <UnitCombobox
-              label="From unit"
+              label={t("From unit")}
               value={fromId}
               options={UNITS}
               onChange={handleFromChange}
@@ -120,14 +122,14 @@ export default function PairSelector({
         </div>
 
         <label className="flex flex-1 flex-col gap-1 text-sm font-medium">
-          To
+          {t("To")}
           {lockUnits ? (
             <div className="flex h-11 items-center rounded-lg border border-black/10 bg-black/[.03] px-3 text-base dark:border-white/15 dark:bg-white/[.04]">
-              {to.label} ({to.symbol})
+              {t(to.label)} ({to.symbol})
             </div>
           ) : (
             <UnitCombobox
-              label="To unit"
+              label={t("To unit")}
               value={toId}
               options={compatibleTargets}
               onChange={setToId}
@@ -138,7 +140,7 @@ export default function PairSelector({
 
       <div className="flex flex-col gap-1">
         <label htmlFor="converter-value" className="text-sm font-semibold">
-          Value in {from.label}
+          {t("Value in {name}", { name: t(from.label) })}
         </label>
         <div className="relative">
           <input
@@ -147,12 +149,12 @@ export default function PairSelector({
             inputMode="decimal"
             value={raw}
             onChange={(e) => setRaw(e.target.value)}
-            placeholder={`Value in ${from.label} (${from.symbol})`}
-            className="h-12 w-full rounded-lg border border-black/15 bg-white pl-4 pr-16 text-lg tabular-nums dark:border-white/20 dark:bg-zinc-950"
+            placeholder={`${t("Value in {name}", { name: t(from.label) })} (${from.symbol})`}
+            className="h-12 w-full rounded-lg border border-black/15 bg-white ps-4 pe-16 text-lg tabular-nums dark:border-white/20 dark:bg-zinc-950"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-lg font-medium text-zinc-500 dark:text-zinc-400"
+            className="pointer-events-none absolute inset-y-0 end-4 flex items-center text-lg font-medium text-zinc-500 dark:text-zinc-400"
           >
             {from.symbol}
           </span>
@@ -160,16 +162,16 @@ export default function PairSelector({
       </div>
 
       <div
-        className="relative flex items-center justify-between gap-3 overflow-hidden rounded-lg bg-black/[.04] p-4 pl-5 dark:bg-white/[.06]"
+        className="relative flex items-center justify-between gap-3 overflow-hidden rounded-lg bg-black/[.04] p-4 ps-5 dark:bg-white/[.06]"
         aria-live="polite"
       >
         <span
           aria-hidden
-          className={`absolute inset-y-0 left-0 w-1 ${KIND_STYLE[to.category].bar}`}
+          className={`absolute inset-y-0 start-0 w-1 ${KIND_STYLE[to.category].bar}`}
         />
         <div className="flex min-w-0 flex-col">
           <span className="text-sm text-zinc-600 dark:text-zinc-400">
-            {to.label} ({to.symbol})
+            {t(to.label)} ({to.symbol})
           </span>
           <output
             className={`break-all text-3xl font-semibold tabular-nums ${
@@ -179,7 +181,7 @@ export default function PairSelector({
             {hasValue ? resultValue : "—"}
           </output>
         </div>
-        <CopyButton value={resultValue} label={`Copy ${to.label} value`} />
+        <CopyButton value={resultValue} label={t("Copy {name} value", { name: t(to.label) })} />
       </div>
 
       <PrecisionControl value={decimals} onChange={setDecimals} />
