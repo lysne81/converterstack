@@ -330,6 +330,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "How time zones are defined, why UTC is the global reference point, why zone boundaries follow borders instead of straight lines of longitude, and why daylight saving time changes the time difference between two places during the year.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "time",
     relatedRoutes: ["/timezone"],
@@ -511,6 +512,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "The formula for converting between Celsius and Fahrenheit, how each scale was defined, and why the United States still measures temperature in Fahrenheit while most of the world uses Celsius.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "temperature",
     relatedRoutes: ["/celsius-fahrenheit"],
@@ -624,6 +626,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "Why most of the world measures in meters, kilograms, and Celsius, why the United States still uses miles, pounds, and Fahrenheit, and what the base units of the metric system actually are.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "measurement-systems",
     relatedRoutes: ["/km-miles"],
@@ -715,6 +718,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "How to convert between cups, tablespoons, and grams when baking, why the same cup measurement can weigh differently for different ingredients, and why weighing ingredients gives more consistent results.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "cooking",
     relatedRoutes: ["/cup-tbsp"],
@@ -808,6 +812,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "The physical difference between mass and weight, how kilograms, pounds, and ounces relate to each other, and why everyday scales and recipes can treat mass and weight as interchangeable.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "mass-weight",
     relatedRoutes: ["/kg-lb"],
@@ -972,6 +977,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "How horsepower and kilowatts both measure power, why European car specifications list kilowatts while others list horsepower, and why different definitions of horsepower can give slightly different converted figures.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "power",
     relatedRoutes: ["/hp-kw"],
@@ -1201,6 +1207,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "What a pascal, bar, and PSI each measure, how they relate to one another, and why weather reports, tire gauges, and engineering specifications each favor a different pressure unit.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "pressure",
     relatedRoutes: ["/bar-psi"],
@@ -1307,6 +1314,7 @@ const ARTICLES: ArticleDefinition[] = [
     description:
       "Why ships and aircraft measure speed in knots, how knots relate to mph and km/h, and why some countries still use miles per hour for road speeds while most of the world uses kilometers per hour.",
     publishedAt: "2026-09-14",
+    updatedAt: "2026-12-26",
     status: "published",
     category: "speed",
     relatedRoutes: ["/kmh-mph"],
