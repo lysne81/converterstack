@@ -133,6 +133,23 @@ export default async function ConverterPage({
             />
           </Suspense>
 
+          <div className="flex flex-col gap-4 rounded-xl border border-black/10 bg-black/[.03] p-5 text-sm dark:border-white/15 dark:bg-white/[.04]">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-semibold">
+                {from.label} to {to.label} formula
+              </h2>
+              <p className="font-mono text-xl font-semibold" dir="ltr">
+                {describeConversion(from, to)}
+              </p>
+            </div>
+            <div className="flex flex-col gap-1 border-t border-black/10 pt-4 dark:border-white/15">
+              <h3 className="font-medium">Example: {example.question}</h3>
+              <p className="font-mono" dir="ltr">
+                {example.calculation}
+              </p>
+            </div>
+          </div>
+
           <div className="flex flex-col gap-3 border-t border-black/5 pt-6 dark:border-white/10">
             <SectionHeading
               icon={
@@ -144,19 +161,6 @@ export default async function ConverterPage({
               Quick reference
             </SectionHeading>
             <ReferenceTable from={from} to={to} />
-          </div>
-
-          <div className="flex flex-col gap-2 border-t border-black/5 pt-6 text-sm dark:border-white/10">
-            <h2 className="font-semibold">
-              {from.label} to {to.label} formula
-            </h2>
-            <p className="font-mono" dir="ltr">
-              {describeConversion(from, to)}
-            </p>
-            <h3 className="mt-2 font-medium">Example: {example.question}</h3>
-            <p className="font-mono" dir="ltr">
-              {example.calculation}
-            </p>
           </div>
         </section>
 
