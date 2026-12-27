@@ -32,6 +32,10 @@ import { addRecent } from "../lib/recent";
 const DEFAULT_FROM = "UTC";
 const DEFAULT_TO = "EST-eastern";
 
+function zoneParam(base: string, inc: number) {
+  return inc === 0 ? base : `${base}${inc > 0 ? `+${inc}` : inc}`;
+}
+
 export default function TimeZoneConverter({
   recordRecent = true,
 }: {
@@ -60,6 +64,23 @@ export default function TimeZoneConverter({
     return t && timeToMinutes(t) !== null ? t : nowTimeAtOffset(fromOffset);
   });
 
+  // The search can navigate to this page while it is already open.
+  const query = searchParams.toString();
+  const [seenQuery, setSeenQuery] = useState(query);
+  if (query !== seenQuery) {
+    setSeenQuery(query);
+    if (fromParam) {
+      setFromBase(fromParam.key);
+      setFromInc(fromParam.increment);
+    }
+    if (toParam) {
+      setToBase(toParam.key);
+      setToInc(toParam.increment);
+    }
+    const time = searchParams.get("time");
+    if (time && timeToMinutes(time) !== null) setTimeStr(time);
+  }
+
   const result = convertTime(timeStr, fromOffset, toOffset);
   const clock = useSyncExternalStore(subscribeClock, getClock, () => DEFAULT_CLOCK);
   const outTime = result ? formatTime(result.time, clock) : "—";
@@ -70,13 +91,21 @@ export default function TimeZoneConverter({
   const fromName = `${getOption(fromBase)?.label ?? "UTC"}${fromInc ? formatIncrement(fromInc) : ""}`;
   const toName = `${getOption(toBase)?.label ?? "UTC"}${toInc ? formatIncrement(toInc) : ""}`;
 
+  // Keep an existing query in step with the selection, so that searching for
+  // the previous zone again still changes the URL.
+  useEffect(() => {
+    if (!recordRecent || !window.location.search) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("from", zoneParam(fromBase, fromInc));
+    url.searchParams.set("to", zoneParam(toBase, toInc));
+    window.history.replaceState(null, "", url);
+  }, [recordRecent, fromBase, fromInc, toBase, toInc]);
+
   // Record the timezone tool in the shared "recently used" list. The slug keeps
   // a stable `timezone` path (deduped to one card) while its query preserves the
   // current selection so the card links back to the same conversion.
   useEffect(() => {
     if (!recordRecent) return;
-    const zoneParam = (base: string, inc: number) =>
-      inc === 0 ? base : `${base}${inc > 0 ? `+${inc}` : inc}`;
     addRecent({
       slug: `timezone?from=${encodeURIComponent(
         zoneParam(fromBase, fromInc),

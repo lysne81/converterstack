@@ -61,6 +61,26 @@ export default function CurrencyConverter({
         amountParam && Number.isFinite(Number(amountParam)) ? amountParam : "1",
     );
 
+    // The search can navigate to this page while it is already open.
+    const query = searchParams.toString();
+    const [seenQuery, setSeenQuery] = useState(query);
+    if (query !== seenQuery) {
+        setSeenQuery(query);
+        if (isCurrencyCode(fromParam)) setFromCode(fromParam.toUpperCase());
+        if (isCurrencyCode(toParam)) setToCode(toParam.toUpperCase());
+        if (amountParam && Number.isFinite(Number(amountParam))) setRaw(amountParam);
+    }
+
+    // Keep an existing query in step with the selection, so that searching for
+    // the previous pair again still changes the URL.
+    useEffect(() => {
+        if (!recordRecent || !window.location.search) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set("from", fromCode);
+        url.searchParams.set("to", toCode);
+        window.history.replaceState(null, "", url);
+    }, [recordRecent, fromCode, toCode]);
+
     // Rates are fetched lazily and reused for the lifetime of the page.
     const [rates, setRates] = useState<Rates | null>(null);
     const [status, setStatus] = useState<Status>("loading");
