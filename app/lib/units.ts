@@ -242,32 +242,92 @@ export function exampleFor(from: Unit, to: Unit, locale = "en-US"): string {
   return `1 ${from.symbol} = ${formatted} ${to.symbol}`;
 }
 
+const TEMPERATURE_FORMULAS: Record<string, string> = {
+  "celsius-fahrenheit": "°F = (°C × 9/5) + 32",
+  "fahrenheit-celsius": "°C = (°F − 32) × 5/9",
+  "celsius-kelvin": "K = °C + 273.15",
+  "kelvin-celsius": "°C = K − 273.15",
+  "fahrenheit-kelvin": "K = (°F − 32) × 5/9 + 273.15",
+  "kelvin-fahrenheit": "°F = (K − 273.15) × 9/5 + 32",
+};
+
+function isShortDecimal(n: number): boolean {
+  return Math.abs(Number(n.toPrecision(10)) - n) / n < 1e-12;
+}
+
+/**
+ * The operation that turns `from` into `to`. Divides when that gives the exact
+ * defining constant (cm ÷ 2.54) or avoids a tiny factor.
+ */
+function factorStep(from: Unit, to: Unit) {
+  const factor = TO_BASE_FACTOR[from.id] / TO_BASE_FACTOR[to.id];
+  const inverse = TO_BASE_FACTOR[to.id] / TO_BASE_FACTOR[from.id];
+  const divide =
+    !isShortDecimal(factor) && isShortDecimal(inverse) ? true
+    : isShortDecimal(factor) && factor >= 0.001 ? false
+    : factor < 1;
+  const operand = divide ? inverse : factor;
+  return {
+    operator: divide ? "÷" : "×",
+    operand: formatSignificant(operand, 10),
+    exact: isShortDecimal(operand),
+  };
+}
+
+function formatSignificant(n: number, digits: number): string {
+  return new Intl.NumberFormat("en-US", {
+    maximumSignificantDigits: digits,
+  }).format(n);
+}
+
 /** Human-readable formula describing how to convert `from` into `to`. */
 export function describeConversion(from: Unit, to: Unit): string {
-  if (from.id === to.id) return "Same unit — no conversion.";
   if (from.category === "temperature") {
-    if (from.id === "celsius" && to.id === "fahrenheit") {
-      return "°F = (°C × 9/5) + 32";
-    }
-    if (from.id === "fahrenheit" && to.id === "celsius") {
-      return "°C = (°F − 32) × 5/9";
-    }
-    if (from.id === "celsius" && to.id === "kelvin") {
-      return "K = °C + 273.15";
-    }
-    if (from.id === "kelvin" && to.id === "celsius") {
-      return "°C = K − 273.15";
-    }
-    if (from.id === "fahrenheit" && to.id === "kelvin") {
-      return "K = (°F − 32) × 5/9 + 273.15";
-    }
-    if (from.id === "kelvin" && to.id === "fahrenheit") {
-      return "°F = (K − 273.15) × 9/5 + 32";
-    }
+    return TEMPERATURE_FORMULAS[slugFor(from, to)];
   }
-  const factor = TO_BASE_FACTOR[from.id] / TO_BASE_FACTOR[to.id];
-  const rounded = Math.round(factor * 1e6) / 1e6;
-  return `${to.symbol} = ${from.symbol} × ${rounded}`;
+  const { operator, operand, exact } = factorStep(from, to);
+  return `${to.symbol} ${exact ? "=" : "≈"} ${from.symbol} ${operator} ${operand}`;
+}
+
+const TEMPERATURE_SAMPLES: Record<string, number> = {
+  celsius: 25,
+  fahrenheit: 77,
+  kelvin: 300,
+};
+
+/** A sample calculation showing the formula with a number filled in. */
+export function workedExample(from: Unit, to: Unit) {
+  const factor = convert(1, from, to);
+  // Large enough that very small factors still give a readable result.
+  const value =
+    from.category === "temperature"
+      ? TEMPERATURE_SAMPLES[from.id]
+      : factor < 0.01
+        ? 10 ** Math.ceil(-Math.log10(factor))
+        : 10;
+  const result = convert(value, from, to);
+  const shown = formatSignificant(result, 6);
+  const sign =
+    Math.abs(Number(shown.replaceAll(",", "")) - result) <=
+    Math.abs(result) * 1e-12
+      ? "="
+      : "≈";
+  const input = formatSignificant(value, 10);
+
+  let expression: string;
+  if (from.category === "temperature") {
+    expression = describeConversion(from, to)
+      .split(" = ")[1]
+      .replace(from.symbol, input);
+  } else {
+    const { operator, operand } = factorStep(from, to);
+    expression = `${input} ${operator} ${operand}`;
+  }
+
+  return {
+    question: `${input} ${from.symbol} in ${to.symbol}`,
+    calculation: `${expression} ${sign} ${shown} ${to.symbol}`,
+  };
 }
 
 export type UnitPair = { from: Unit; to: Unit };

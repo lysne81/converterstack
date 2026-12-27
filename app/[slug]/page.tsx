@@ -15,6 +15,7 @@ import {
   getConversionPairs,
   parseSlug,
   slugFor,
+  workedExample,
 } from "../lib/units";
 import { isLocale, localeStaticParams } from "../lib/i18n/config";
 import HomeView, { homeMetadata } from "../views/HomeView";
@@ -78,6 +79,7 @@ export default async function ConverterPage({
   if (!parsed) notFound();
   const { from, to } = parsed;
   const theme = KIND_STYLE[from.category];
+  const example = workedExample(from, to);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,6 +134,19 @@ export default async function ConverterPage({
               Quick reference
             </SectionHeading>
             <ReferenceTable from={from} to={to} />
+          </div>
+
+          <div className="flex flex-col gap-2 border-t border-black/5 pt-6 text-sm dark:border-white/10">
+            <h2 className="font-semibold">
+              {from.label} to {to.label} formula
+            </h2>
+            <p className="font-mono" dir="ltr">
+              {describeConversion(from, to)}
+            </p>
+            <h3 className="mt-2 font-medium">Example: {example.question}</h3>
+            <p className="font-mono" dir="ltr">
+              {example.calculation}
+            </p>
           </div>
 
           <Link
