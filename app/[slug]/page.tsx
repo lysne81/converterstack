@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import PairSelector from "../components/PairSelector";
 import ConverterSearch from "../components/ConverterSearch";
 import ReferenceTable from "../components/ReferenceTable";
+import ConverterCard from "../components/ConverterCard";
 import RecentConverters from "../components/RecentConverters";
 import SectionHeading from "../components/SectionHeading";
 import RelatedArticles from "../components/articles/RelatedArticles";
@@ -14,6 +14,7 @@ import {
   describeConversion,
   exampleFor,
   getConversionPairs,
+  getRelatedPairs,
   parseSlug,
   searchName,
   slugFor,
@@ -157,12 +158,29 @@ export default async function ConverterPage({
               {example.calculation}
             </p>
           </div>
+        </section>
 
-          <Link
-            href={`/${slugFor(to, from)}`}
-            className="text-sm font-medium text-zinc-600 hover:underline dark:text-zinc-400"
+        <section className="flex flex-col gap-3">
+          <SectionHeading
+            icon={
+              <span className={theme.text}>
+                <CategoryIcon kind={from.category} />
+              </span>
+            }
           >
-          </Link>
+            Related converters
+          </SectionHeading>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {getRelatedPairs(from, to).map((pair) => (
+              <li key={slugFor(pair.from, pair.to)}>
+                <ConverterCard
+                  href={`/${slugFor(pair.from, pair.to)}`}
+                  from={pair.from}
+                  to={pair.to}
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <RecentConverters />

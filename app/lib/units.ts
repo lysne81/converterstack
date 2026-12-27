@@ -370,6 +370,14 @@ export function getConversionPairs(): UnitPair[] {
   return pairs;
 }
 
+/** The reverse pair first, then the other conversions from the same unit. */
+export function getRelatedPairs(from: Unit, to: Unit): UnitPair[] {
+  const others = UNITS.filter(
+    (u) => u.category === from.category && u.id !== from.id && u.id !== to.id,
+  );
+  return [{ from: to, to: from }, ...others.map((u) => ({ from, to: u }))];
+}
+
 /** Curated list of the most commonly used converters, in display order. */
 export const POPULAR_SLUGS = [
   "cm-inches",
