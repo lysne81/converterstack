@@ -12,8 +12,10 @@ import UnitDefinitionLinks from "../components/definitions/UnitDefinitionLinks";
 import { CategoryIcon, KIND_STYLE } from "../components/ConverterIcons";
 import {
   describeConversion,
+  exampleFor,
   getConversionPairs,
   parseSlug,
+  searchName,
   slugFor,
   workedExample,
 } from "../lib/units";
@@ -45,8 +47,14 @@ export async function generateMetadata({
   const parsed = parseSlug(slug);
   if (!parsed) return { title: "Unit Converter" };
   const { from, to } = parsed;
-  const title = `Convert ${from.label} to ${to.label}`;
-  const description = `${title} (${from.symbol} to ${to.symbol}).`;
+  const names = `${searchName(from)} to ${searchName(to)}`;
+  // Leave unit symbols such as "cm" or "mmHg" in their own casing.
+  const heading =
+    searchName(from) === from.symbol
+      ? names
+      : names.charAt(0).toUpperCase() + names.slice(1);
+  const title = `${heading} converter (with formula)`;
+  const description = `Convert ${names}: ${exampleFor(from, to)}. See the formula ${describeConversion(from, to)}, a worked example and a quick reference table.`;
   const canonical = `${SITE_URL}/${slugFor(from, to)}`;
   return {
     title,

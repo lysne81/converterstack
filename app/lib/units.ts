@@ -330,6 +330,20 @@ export function workedExample(from: Unit, to: Unit) {
   };
 }
 
+// Units people usually search for by abbreviation rather than by name.
+const ABBREVIATED_NAMES = new Set([
+  "cm", "dm", "km", "kg", "lb", "ml", "kmh", "mph", "psi", "mmhg", "kwh", "kw",
+]);
+
+/** The name of a unit as it reads mid-sentence, e.g. "cm" or "square feet". */
+export function searchName(unit: Unit): string {
+  if (ABBREVIATED_NAMES.has(unit.id)) return unit.symbol;
+  if (unit.category === "temperature") return unit.label;
+  const name = unit.label.replace(/ \((US|mechanical)\)$/, "");
+  const usPrefix = unit.label.endsWith("(US)") ? "US " : "";
+  return usPrefix + (name.startsWith("US ") ? name : name.toLowerCase());
+}
+
 export type UnitPair = { from: Unit; to: Unit };
 
 export function parseSlug(slug: string): UnitPair | null {
