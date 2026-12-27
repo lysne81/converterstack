@@ -57,7 +57,8 @@ export async function generateMetadata({
   const description = `Convert ${names}: ${exampleFor(from, to)}. See the formula ${describeConversion(from, to)}, a worked example and a quick reference table.`;
   const canonical = `${SITE_URL}/${slugFor(from, to)}`;
   return {
-    title,
+    // The layout's title template does not reach the page in its own segment.
+    title: { absolute: `${title} · ConverterStack` },
     description,
     alternates: { canonical },
     openGraph: {
