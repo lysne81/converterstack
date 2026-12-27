@@ -325,7 +325,7 @@ export function workedExample(from: Unit, to: Unit) {
   }
 
   return {
-    question: `${input} ${from.symbol} in ${to.symbol}`,
+    question: `${input} ${from.symbol} to ${searchName(to)}`,
     calculation: `${expression} ${sign} ${shown} ${to.symbol}`,
   };
 }
